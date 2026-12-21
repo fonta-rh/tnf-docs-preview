@@ -1,0 +1,2565 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+
+  <title>Troubleshooting and recovering a two-node OpenShift cluster with fencing - Installing a Two Node OpenShift Cluster | Installing | OpenShift Container Platform Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://console.redhat.com/openshift" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+      <span>
+        <div class="alert alert-info" role="primary" id="support-info">
+          <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+          </strong>
+        </div>
+      </span>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+          
+            <a href="https://docs.openshift.com/container-platform/Branch Build/welcome/index.html">
+              OpenShift Container Platform
+            </a>
+          
+          <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.19">4.19</option>
+              <option value="4.18">4.18</option>
+              <option value="4.17">4.17</option>
+              <option value="4.16">4.16</option>
+              <option value="4.15">4.15</option>
+              <option value="4.14">4.14</option>
+              <option value="4.13">4.13</option>
+              <option value="4.12">4.12</option>
+              <option value="4.11">4.11</option>
+              <option value="4.10">4.10</option>
+              <option value="4.9">4.9</option>
+              <option value="4.8">4.8</option>
+              <option value="4.7">4.7</option>
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="3.11">3.11</option>
+              <option value="3.10">3.10</option>
+              <option value="3.9">3.9</option>
+              <option value="3.7">3.7</option>
+              <option value="3.6">3.6</option>
+              <option value="3.5">3.5</option>
+              <option value="3.4">3.4</option>
+              <option value="3.3">3.3</option>
+              <option value="3.2">3.2</option>
+              <option value="3.1">3.1</option>
+              <option value="3.0">3.0</option>
+          </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        Installing
+      </li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Installing a Two Node OpenShift Cluster</a></li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html">Two-node with Fencing</a></li>
+      <li class="hidden-xs active">
+        Troubleshooting and recovering a two-node OpenShift cluster with fencing
+      </li>
+      
+      <span text-align="right" style="float: right !important">
+        <a href="https://github.com/openshift/openshift-docs/commits/enterprise-Branch Build/installing/installing_two_node_cluster/installing_tnf/install-post-tnf.adoc"><span class="material-icons-outlined" title="Page history">history</span></a>
+        
+        <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12332330&issuetype=1&components=12367614&priority=4&summary=[enterprise-Branch Build]+Issue+in+file+installing/installing_two_node_cluster/installing_tnf/install-post-tnf.adoc">
+          <span class="material-icons-outlined" title="Open an issue">bug_report</span>
+        </a>
+        <a href="javascript: void(0);" onclick="window.print()"><span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span></a>
+        
+        
+      </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-down"></span>Installing</a>
+      <ul id="topicGroup0" class="collapse in list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-0-0"><span id="sgSpan-0-0" class="fa fa-caret-down"></span>&nbsp;Installing a Two Node OpenShift Cluster</a>
+              <ul id="topicSubGroup-0-0" class="nav-tertiary list-unstyled collapse in">
+
+                  <li><a class="" href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Two-Node with Arbiter</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-0-0-1"><span id="ssgSpan-0-0-1" class="fa fa-caret-down"></span>&nbsp;Two-node with Fencing</a>
+                  <ul id="topicSubSubGroup-0-0-1" class="nav-tertiary list-unstyled collapse in">
+
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html" style="padding-left: 70px;">Preparing to install a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/networking-tnf.html" style="padding-left: 70px;">Network configuration for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-tnf.html" style="padding-left: 70px;">Installing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.html" style="padding-left: 70px;">Operating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/updating-tnf.html" style="padding-left: 70px;">Updating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/tuning-fencing-parameters-tnf.html" style="padding-left: 70px;">Tuning the fencing parameters for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/monitoring-two-node-fencing.html" style="padding-left: 70px;">Monitoring a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.html" style="padding-left: 70px;">Diagnosing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class=" active" href="../../../installing/installing_two_node_cluster/installing_tnf/install-post-tnf.html" style="padding-left: 70px;">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></li>                  </ul>
+                  </li>
+              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Troubleshooting and recovering a two-node OpenShift cluster with fencing
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#tnf-recovery-fencing-problems_install-post-tnf">Fencing problems</a>
+<ul class="sectlevel2">
+<li><a href="#troubleshooting-fencing-issues_install-post-tnf">Why fencing might not occur</a></li>
+<li><a href="#troubleshooting-fencing-credential-updates_install-post-tnf">Troubleshooting fencing credential updates</a></li>
+<li><a href="#tnf-updating-fencing-credentials-manually_install-post-tnf">Manually updating fencing credentials</a></li>
+<li><a href="#resolving-a-fencing-failure-in-tnf_install-post-tnf">Resolving a fencing failure in TNF</a></li>
+</ul>
+</li>
+<li><a href="#tnf-recovery-one-node-down_install-post-tnf">One node is down</a>
+<ul class="sectlevel2">
+<li><a href="#tnf-recovering-single-node-failure_install-post-tnf">Recovering from a single-node failure in a TNF cluster</a></li>
+<li><a href="#resolving-etcd-not-recovering-on-the-surviving-node_install-post-tnf">Resolving etcd not recovering on the surviving node</a></li>
+<li><a href="#resolving-a-failed-node-not-rejoining-after-power-on_install-post-tnf">Resolving a failed node not rejoining after power-on</a></li>
+</ul>
+</li>
+<li><a href="#tnf-recovery-both-nodes-down_install-post-tnf">Both nodes lost power</a>
+<ul class="sectlevel2">
+<li><a href="#tnf-recovering-dual-node-power-loss_install-post-tnf">Recovering from dual node power loss in a TNF cluster</a></li>
+</ul>
+</li>
+<li><a href="#tnf-recovery-corosync-quorum_install-post-tnf">Corosync quorum is lost and only one node can restart</a>
+<ul class="sectlevel2">
+<li><a href="#tnf-understanding-c-quorum_install-post-tnf">Understanding corosync quorum in a two-node cluster with fencing</a></li>
+<li><a href="#tnf-restoring-c-quorum-manual_install-post-tnf">Manually restoring corosync quorum after dual node power loss</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>You can restore a two-node OpenShift Container Platform cluster with fencing (TNF) when automatic recovery does not resolve a disruption. Each procedure in this section applies to one scenario. Identify your scenario first by following "Diagnosing a two-node OpenShift cluster with fencing", and then follow only the procedure that the recovery table points to.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not work through the procedures in sequence. Running a procedure for a different scenario can make recovery harder.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The procedures in this section require SSH access to the control plane nodes.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-recovery-fencing-problems_install-post-tnf"><a class="anchor" href="#tnf-recovery-fencing-problems_install-post-tnf"></a>Fencing problems</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If fencing is unavailable, repair it before you attempt any other recovery. An unavailable fence device blocks automatic recovery in every other scenario.</p>
+</div>
+<div class="sect2">
+<h3 id="troubleshooting-fencing-issues_install-post-tnf"><a class="anchor" href="#troubleshooting-fencing-issues_install-post-tnf"></a>Why fencing might not occur</h3>
+<div class="paragraph _abstract">
+<p>In a two-node OpenShift Container Platform cluster with fencing (TNF), several distinct conditions can each prevent Pacemaker from fencing a failed control plane node. Identifying which condition applies determines whether you resolve a configuration issue or follow a different recovery procedure. Use the commands in "Manually verifying fencing status" to gather the evidence referenced in this table, or the <code>fencing_validator</code> script, whose exit codes map to the first three scenarios below.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Reasons fencing might not occur</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Scenario</th>
+<th class="tableblock halign-left valign-top">How to confirm</th>
+<th class="tableblock halign-left valign-top">Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fencing is disabled cluster-wide.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pcs property show stonith-enabled</code> returns <code>false</code>. The <code>fencing_validator</code> script returns exit code <code>20</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Confirm that no maintenance window is active, then re-enable fencing with <code>sudo pcs property set stonith-enabled=true</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A fencing device failed to start.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pcs stonith status</code> shows the device <code>Stopped</code>, often with a <code>Failed Resource Actions</code> entry. The <code>fencing_validator</code> script returns exit code <code>20</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Baseboard Management Controller (BMC) endpoint is usually unreachable or the credentials are wrong. See <a href="../installing_tnf/install-post-tnf.html#troubleshooting-fencing-credential-updates_install-post-tnf">Troubleshooting fencing credential updates</a> to distinguish a connectivity failure from an authentication failure.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A cluster daemon is not running.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>systemctl status corosync pacemaker pcsd</code> shows <code>corosync</code>, <code>pacemaker</code>, or <code>pcsd</code> is not <code>active (running)</code>. The <code>fencing_validator</code> script returns exit code <code>22</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Restart the affected daemon, for example <code>sudo systemctl restart pacemaker</code>. Pacemaker cannot evaluate fencing or quorum on a node where these daemons are down.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The control plane nodes lost corosync quorum.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pcs quorum status</code> reports <code>Quorate: No</code>. The <code>fencing_validator</code> script does not detect this case directly, because it checks etcd quorum, not corosync quorum.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Both control plane nodes likely lost power or network connectivity at the same time, so the surviving node does not have enough votes to fence its peer unilaterally. See <a href="../installing_tnf/install-post-tnf.html#tnf-restoring-c-quorum-manual_install-post-tnf">Manually restoring corosync quorum after dual node power loss</a> to restore corosync quorum.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fencing already completed.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pcs stonith history show</code> lists a recent fence event for the node in question.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fencing worked as expected. If the cluster has not recovered yet, proceed to the recovery scenario that matches your situation instead of investigating fencing further.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The failed resource has not been detected yet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pcs status</code> still shows the resource <code>Started</code> on the node you expect to have failed.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker has not run its next monitor interval yet, or the failure is at a layer Pacemaker does not monitor, for example an application-level fault with no corresponding resource agent. Wait for the next monitor interval, or confirm the failure manually, before assuming fencing should have triggered.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="troubleshooting-fencing-credential-updates_install-post-tnf"><a class="anchor" href="#troubleshooting-fencing-credential-updates_install-post-tnf"></a>Troubleshooting fencing credential updates</h3>
+<div class="paragraph _abstract">
+<p>When updating Baseboard Management Controller (BMC) credentials for fencing in a two-node OpenShift Container Platform cluster, issues can occur during credential updates, validation, or Pacemaker synchronization.</p>
+</div>
+<div class="paragraph">
+<p>This reference describes common error messages, diagnostic procedures, and recovery steps to resolve credential-related failures.</p>
+</div>
+<div class="paragraph">
+<p>The following table describes common error messages and their causes when updating fencing credentials:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. common error messages</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 42.8571%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Error Message</th>
+<th class="tableblock halign-left valign-top">Cause</th>
+<th class="tableblock halign-left valign-top">Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Authentication failed connecting to BMC</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrong Redfish API endpoint, username, or password.
+The BMC credentials do not match the actual BMC configuration.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check that credentials are correct.
+Verify BMC connection settings and that the Redfish endpoint is reachable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Connection timeout to BMC at &lt;endpoint&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Redfish API endpoint is not reachable or the network is down.
+The BMC is not responding within the expected timeout.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check the endpoint is correct and reachable.
+Verify network connectivity from the control plane nodes.
+Confirm the BMC is on and responding.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Script execution failed with code &lt;exit_code&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The credential update script hit an error or stopped before completion.
+This can occur if you interrupted the script or the Kubernetes cluster is down.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check script output for specific error messages.
+Ensure the cluster is running and healthy.
+Check Pacemaker logs with <code>journalctl -u pacemaker</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Secret update failed: openshift-etcd secret not found</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Kubernetes secret for credentials does not exist.
+You deleted it, or the cluster API is down.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verify the <code>openshift-etcd</code> namespace exists with <code>oc get ns openshift-etcd</code>.
+Check cluster connectivity and API availability.
+Check Pacemaker credentials with <code>sudo pcs resource status</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Invalid credential format: expected Redfish endpoint URL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Redfish API endpoint is not a valid URL.
+Common issues: missing protocol (<code>http://</code> or <code>https://</code>), wrong IP or hostname, or port issues.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check the Redfish endpoint follows this format: <code><a href="https://&lt;bmc_ip_or_hostname&gt;/redfish/v1/" class="bare">https://&lt;bmc_ip_or_hostname&gt;/redfish/v1/</a></code>.
+Verify the endpoint has the correct protocol, hostname or IP, and port.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BMC username or password contains unsupported characters</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special characters in credentials are not properly escaped or encoded.
+Quotes, backslashes, or pipes can break script processing.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check credentials for special characters.
+Escape special characters or create new credentials without these characters.
+Contact your BMC administrator or Red Hat support if you must use special characters.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="tnf-updating-fencing-credentials-manually_install-post-tnf"><a class="anchor" href="#tnf-updating-fencing-credentials-manually_install-post-tnf"></a>Manually updating fencing credentials</h3>
+<div class="paragraph _abstract">
+<p>If the credential update script is unavailable, for example because the cluster API is not reachable, you can update the Baseboard Management Controller (BMC) credentials that Pacemaker uses for fencing directly on a control plane node, and then synchronize the fencing secrets in the cluster.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrative access to the control plane nodes.</p>
+</li>
+<li>
+<p>You can connect to the nodes by using SSH.</p>
+</li>
+<li>
+<p>You have the new BMC credentials for the fencing devices.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>If the cluster API is unavailable, update the fencing credentials on a control plane node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs stonith update &lt;node_name&gt;_redfish <span class="nv">username</span><span class="o">=</span>&lt;user_name&gt; <span class="nv">password</span><span class="o">=</span>&lt;password&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;node_name&gt;</code> with the name of the control plane node, and <code>&lt;user_name&gt;</code> and <code>&lt;password&gt;</code> with the new BMC credentials.</p>
+</div>
+</li>
+<li>
+<p>After the cluster API recovers, or if it is already available, update the fencing secrets in the cluster so that the stored credentials stay in sync. Edit the fencing secrets for the control plane node by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc project openshift-etcd</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc edit secret fencing-credentials-&lt;node_name&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The secret contains the following data keys:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Data keys</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Changes during credential rotation?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>username</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BMC username</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>password</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BMC password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>address</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Full Redfish URL, for example <code>redfish+https://192.168.1.10:443/redfish/v1/Systems/1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only if the BMC address changed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certificateVerification</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Disabled</code> or <code>Enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only if TLS settings changed</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>oc edit secret</code> command displays base64-encoded values. If you modify any of the values, the new values must also be base64-encoded.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Alternatively, you can update the secret with literal strings by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc create secret generic fencing-credentials-&lt;node_name&gt; <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">address</span><span class="o">=</span><span class="s1">'&lt;redfish_address&gt;'</span> <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">username</span><span class="o">=</span><span class="s1">'&lt;new_username&gt;'</span> <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">password</span><span class="o">=</span><span class="s1">'&lt;new_password&gt;'</span> <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">certificateVerification</span><span class="o">=</span><span class="s1">'&lt;Disabled_or_Enabled&gt;'</span> <span class="se">\</span>
+  <span class="nt">--dry-run</span><span class="o">=</span>client <span class="nt">-o</span> yaml | oc apply <span class="nt">-f</span> -</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>All four keys must be present. The cluster etcd Operator rejects secrets with missing keys.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Verify that the new credentials can reach the BMC by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>fence_redfish <span class="nt">--action</span> status <span class="nt">--ip</span><span class="o">=</span>&lt;bmc_address&gt; <span class="nt">--ipport</span><span class="o">=</span>&lt;bmc_port&gt; <span class="nt">--systems-uri</span><span class="o">=</span>&lt;systems_uri&gt; <span class="nt">--username</span><span class="o">=</span>&lt;user_name&gt; <span class="nt">--password</span><span class="o">=</span>&lt;password&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;bmc_port&gt;</code> and <code>&lt;systems_uri&gt;</code> with the values from the fencing configuration, for example <code>443</code> and <code>/redfish/v1/Systems/1</code>. If the <code>certificateVerification</code> key in the fencing secret is set to <code>Disabled</code>, add the <code>--ssl-insecure</code> option to the command.</p>
+</div>
+<div class="paragraph">
+<p>This is the same validation that the cluster etcd Operator performs when it applies credentials from the fencing secret.</p>
+</div>
+</li>
+<li>
+<p>Verify that no STONITH resources are blocked by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status <span class="nt">--full</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resolving-a-fencing-failure-in-tnf_install-post-tnf"><a class="anchor" href="#resolving-a-fencing-failure-in-tnf_install-post-tnf"></a>Resolving a fencing failure in TNF</h3>
+<div class="paragraph _abstract">
+<p>You must manually intervene when a cluster cannot automatically fence a failed node. Use the following procedure to safely power off the unresponsive hardware and clear the <code>UNCLEAN (offline)</code> state to allow the surviving node to resume cluster operations.</p>
+</div>
+<div class="paragraph">
+<p>If the <code>pcs status</code> command shows the failed node as <code>UNCLEAN (offline)</code>, the automated fencing sequence did not succeed, and manual recovery is required.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Verify that the failed node is powered off using the BMC console or physical inspection.</p>
+</li>
+<li>
+<p>Confirm the fencing manually by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;surviving-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host pcs stonith confirm &lt;failed_node_name&gt; <span class="nt">--force</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-recovery-one-node-down_install-post-tnf"><a class="anchor" href="#tnf-recovery-one-node-down_install-post-tnf"></a>One node is down</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When one control plane node fails, the surviving node keeps corosync quorum and runs the cluster in a degraded state. Use these procedures when the cluster does not recover automatically within the window in the recovery table.</p>
+</div>
+<div class="sect2">
+<h3 id="tnf-recovering-single-node-failure_install-post-tnf"><a class="anchor" href="#tnf-recovering-single-node-failure_install-post-tnf"></a>Recovering from a single-node failure in a TNF cluster</h3>
+<div class="paragraph _abstract">
+<p>When one control plane node fails while its peer keeps running, the surviving node holds corosync quorum and continues to serve the cluster in degraded mode. Use this procedure to diagnose the failure, repair fencing credentials if they are the cause, and, only when the failed node is verified to be permanently down, confirm the fencing so that the surviving node can recover etcd.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not use this procedure if both control plane nodes lost power. See <a href="../installing_tnf/diagnosing-tnf.html#tnf-choosing-a-recovery-path_diagnosing-tnf">Choosing a recovery path</a> to identify your scenario.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrative access to the control plane nodes.</p>
+</li>
+<li>
+<p>You can connect to the nodes by using SSH.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Diagnose the current cluster and resource states by running the following command on the surviving node:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status <span class="nt">--full</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output shows the failed node as <code>Offline</code> and the surviving node as <code>Online</code>. Use the output to identify issues with fencing or etcd startup.</p>
+</div>
+</li>
+<li>
+<p>Review Pacemaker activity and etcd resource startup by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>journalctl <span class="nt">-u</span> pacemaker</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>journalctl <span class="nt">-u</span> pacemaker | <span class="nb">grep </span>podman-etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the output, look for the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fencing results for the failed node, reported by <code>stonith-ng</code> and <code>fence_redfish</code> entries. A successful fence reports that the node was powered off. Authentication errors or connection timeouts that point at the BMC indicate a fencing problem; repair the credentials as described in the next step.</p>
+</li>
+<li>
+<p>Decisions made by the <code>podman-etcd</code> resource agent, such as <code>peer is active standalone: joining as learner</code>, and revision comparison messages, for example <code>revision '&lt;N&gt;' is newer than peer revision '&lt;N&gt;'</code>. An <code>ADMIN</code> verdict means that the agent could not determine which node holds the more recent etcd data and stopped instead of guessing.</p>
+</li>
+<li>
+<p>Start and stop failures for the <code>kubelet</code> resource, if the failure is not related to etcd.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>If fencing is failing with authentication errors, the BMC credentials are wrong or outdated. Repair them as described in <a href="../installing_tnf/install-post-tnf.html#tnf-updating-fencing-credentials-manually_install-post-tnf">Manually updating fencing credentials</a> or <a href="../installing_tnf/operating-a-degraded-tnf.html#updating-fencing-credentials-script_operating-a-degraded-tnf">Updating fencing credentials by using the script</a>. If the cluster recovers after the credentials are repaired, no further action is required.</p>
+</li>
+<li>
+<p>If fencing is required but cannot function, and you have verified that the failed node is permanently inaccessible, confirm that the failed node is fenced.</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Before you confirm fencing, the failed node must meet all of the following conditions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The node is powered off and cannot be restarted. Verify this at the BMC, not by attempting to reach the node over the network.</p>
+</li>
+<li>
+<p>The node cannot access any shared storage or cluster resources.</p>
+</li>
+<li>
+<p>The node is completely isolated from the cluster network.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If the failed node is accessible or can access shared resources, do not confirm fencing. Confirming fencing for a node that is still active can cause data corruption and cluster failure.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Run the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs stonith confirm &lt;failed_node_name&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;failed_node_name&gt;</code> with the name of the failed control plane node.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>If etcd does not start on the surviving node although fencing is operational, reset the etcd resource state and instruct Pacemaker to attempt to start it again by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs resource cleanup etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wait up to 5 minutes for etcd to start, checking the status periodically with <code>sudo pcs resource status etcd</code>.</p>
+</div>
+<div class="paragraph">
+<p>If etcd still does not start, see <a href="../installing_tnf/install-post-tnf.html#resolving-etcd-not-recovering-on-the-surviving-node_install-post-tnf">Resolving etcd not recovering on the surviving node</a>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Next steps</div>
+<ul>
+<li>
+<p>If the failed node can be repaired and restarted, allow it to rejoin the cluster, and verify that etcd resynchronizes and is promoted back to a voting member.</p>
+</li>
+<li>
+<p>If the failed node cannot be recovered, replace it as described in <a href="../installing_tnf/install-post-tnf.html#installation-replacing-control-plane-nodes_install-post-tnf">Replacing control plane nodes in a two-node OpenShift Container Platform cluster with fencing</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resolving-etcd-not-recovering-on-the-surviving-node_install-post-tnf"><a class="anchor" href="#resolving-etcd-not-recovering-on-the-surviving-node_install-post-tnf"></a>Resolving etcd not recovering on the surviving node</h3>
+<div class="paragraph _abstract">
+<p>If the surviving node does not automatically restart etcd after a successful fencing operation, reset the resource state to restore service.
+.Prerequisites</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ensure that you run the following <code>oc debug</code> commands in the two-node OpenShift cluster with fencing (TNF).</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Clean up the etcd resource by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;surviving_node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host bash <span class="nt">-c</span> <span class="s1">'
+</span><span class="go">  pcs resource cleanup etcd
+'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output is similar to the following example:</p>
+</div>
+<div class="listingblock">
+<div class="title">Example</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">sudo  pcs resource cleanup etcd
++
+Cleaned up etcd:0 on e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com
++
+Cleaned up etcd:1 on e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com
++
+Waiting for 1 reply from the controller
++
+... got reply (done)
+</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify Pacemaker status by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;surviving_node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host bash <span class="nt">-c</span> <span class="s1">' \
+  pcs status
+</span><span class="go">'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output is similar to the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Cluster name: TNF
++
+Cluster Summary:
++
+Stack: corosync (Pacemaker is running)
++
+Current DC: e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com (version 2.1.10-2.el9-5693eaeee) - partition with quorum
++
+Last updated: Wed May 20 17:36:23 2026 on e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com
++
+Last change:  Wed May 20 17:36:22 2026 by root via root on e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com
++
+2 nodes configured
++
+6 resource instances configured
++
+Node List:
++
+Online: [ e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com ]
++
+Full List of Resources:
++
+Clone Set: kubelet-clone [kubelet]:
++
+Started: [ e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com ]
++
+e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com_redfish	(stonith:fence_redfish):	 Started e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com
++
+e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com_redfish	(stonith:fence_redfish):	 Started e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com
++
+Clone Set: etcd-clone [etcd]:
++
+Started: [ e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com ]
++
+Failed Resource Actions:
++
+e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com_redfish 1m-interval monitor on e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com could not be executed (Timed Out: Fence agent did not complete within 20s) at Sun May 17 12:50:32 2026 after 20.003s
++
+Daemon Status:
++
+corosync: active/enabled
++
+pacemaker: active/enabled
++
+pcsd: active/enabled</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resolving-a-failed-node-not-rejoining-after-power-on_install-post-tnf"><a class="anchor" href="#resolving-a-failed-node-not-rejoining-after-power-on_install-post-tnf"></a>Resolving a failed node not rejoining after power-on</h3>
+<div class="paragraph _abstract">
+<p>If the failed node does not rejoin the cluster after being powered on, verify Corosync connectivity and service health.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Verify Corosync and cluster service status on the returning node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;returning-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host bash <span class="nt">-c</span> <span class="s1">'\
+  corosync-cfgtool -s\
+  systemctl status corosync pacemaker pcsd
+</span><span class="go">'</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify network connectivity between both nodes.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For a  Cluster Network (Corosync), ping an adjacent node to check the peer node on the cluster network by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>ping <span class="nt">-c</span> 3 &lt;peer_node_ip&gt;</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>For a Management or BMC Network (Fencing Path), run the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>ping <span class="nt">-c</span> 3</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output is similar to the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">HTTP_CODE: 401
+TIME_TOTAL: 0.224628s
+TIME_CONNECT: 0.000322s</span></code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>HTTP 401</code> code is expected because the curl command does not pass credentials (no --user Administrator:password). It confirms the Redfish API is listening and rejecting unauthenticated requests.</p>
+</div>
+<div class="paragraph">
+<p>TIME_CONNECT value is approximately 0.322ms which shows the fast connectivity.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>For an Application Network (OpenShift/etcd), perform the following tasks:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Check API server health on the local node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>curl <span class="nt">-sk</span> https://localhost:6443/healthz</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Check API server health on the peer node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>curl <span class="nt">-sk</span> https://&lt;peer-node-ip&gt;:6443/healthz</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List etcd cluster members by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>podman <span class="nb">exec </span>etcd etcdctl member list <span class="nt">--write-out</span><span class="o">=</span>table</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Check etcd endpoint health across the cluster by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>podman <span class="nb">exec </span>etcd etcdctl endpoint health <span class="nt">--cluster</span></code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-recovery-both-nodes-down_install-post-tnf"><a class="anchor" href="#tnf-recovery-both-nodes-down_install-post-tnf"></a>Both nodes lost power</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="tnf-recovering-dual-node-power-loss_install-post-tnf"><a class="anchor" href="#tnf-recovering-dual-node-power-loss_install-post-tnf"></a>Recovering from dual node power loss in a TNF cluster</h3>
+<div class="paragraph _abstract">
+<p>When both control plane nodes of a two-node OpenShift Container Platform cluster with fencing (TNF) lose power and both can be restarted, recovery is automatic: Pacemaker reestablishes corosync quorum and starts the cluster services on its own once both nodes are online. Use this procedure to verify the automatic recovery and to diagnose a recovery that stalls.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>This procedure applies only when both control plane nodes lost power and both can be restarted. If only one node can be restarted, do not use this procedure; see <a href="../installing_tnf/install-post-tnf.html#tnf-restoring-c-quorum-manual_install-post-tnf">Manually restoring corosync quorum after dual node power loss</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrative access to the control plane nodes.</p>
+</li>
+<li>
+<p>You can connect to the nodes by using SSH.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Power on both control plane nodes.</p>
+<div class="paragraph">
+<p>Pacemaker starts automatically and begins the recovery operation when it detects that both nodes are online.</p>
+</div>
+</li>
+<li>
+<p>Verify that corosync membership containing both nodes has formed and that the cluster holds quorum by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status corosync</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum status</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>pcs quorum status</code> output reports <code>Quorate: Yes</code>.</p>
+</div>
+</li>
+<li>
+<p>If resources do not start, reset their failure state and instruct Pacemaker to attempt to start them again by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs resource cleanup</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Check the resource start order by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status <span class="nt">--full</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>If kubelet fails to start, inspect the service journals by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>journalctl <span class="nt">-u</span> pacemaker</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>journalctl <span class="nt">-u</span> kubelet</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the <code>journalctl -u pacemaker</code> output, look for the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Corosync membership forming with both nodes and the cluster gaining quorum, which is the precondition for Pacemaker to start the resources.</p>
+</li>
+<li>
+<p>Decisions made by the <code>podman-etcd</code> resource agent about which node holds the more recent data set, reported as revision comparison messages, for example <code>revision '&lt;N&gt;' is newer than peer revision '&lt;N&gt;'</code>. The node with the more recent data set starts standalone, and the peer joins as a learning member, reported as <code>peer is active standalone: joining as learner</code>. An <code>ADMIN</code> verdict means that the agent could not determine which node holds the more recent data and the start is stalled.</p>
+</li>
+<li>
+<p>Fencing of the lagging node, reported by <code>stonith-ng</code> and <code>fence_redfish</code> entries. If these entries show authentication errors or connection timeouts, see the next step.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In the <code>journalctl -u kubelet</code> output, look for startup errors from the kubelet service itself, such as failures to reach the container runtime or the API server, which indicate a problem outside Pacemaker&#8217;s control.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>If one node has a more up-to-date etcd data set than its peer, Pacemaker fences the lagging node and starts it as a learning member. If this process stalls, verify that the Redfish fencing endpoint is reachable and that the fencing credentials are correct by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs stonith config</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the fencing credentials are wrong or outdated, repair them as described in <a href="../installing_tnf/install-post-tnf.html#tnf-updating-fencing-credentials-manually_install-post-tnf">Manually updating fencing credentials</a> or <a href="../installing_tnf/operating-a-degraded-tnf.html#updating-fencing-credentials-script_operating-a-degraded-tnf">Updating fencing credentials by using the script</a>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Verify that the etcd and kubelet resources are started on both nodes by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status <span class="nt">--full</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the output, the <code>etcd-clone</code> and <code>kubelet-clone</code> resources must show <code>Started</code> for both control plane nodes, for example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">  * Clone Set: kubelet-clone [kubelet]:
+    * Started: [ master-0 master-1 ]
+  * Clone Set: etcd-clone [etcd]:
+    * Started: [ master-0 master-1 ]</pre>
+</div>
+</div>
+</li>
+<li>
+<p>For information about verifying etcd health, see "Verifying the cluster after recovery".</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-recovery-corosync-quorum_install-post-tnf"><a class="anchor" href="#tnf-recovery-corosync-quorum_install-post-tnf"></a>Corosync quorum is lost and only one node can restart</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="tnf-understanding-c-quorum_install-post-tnf"><a class="anchor" href="#tnf-understanding-c-quorum_install-post-tnf"></a>Understanding corosync quorum in a two-node cluster with fencing</h3>
+<div class="paragraph _abstract">
+<p>A two-node OpenShift Container Platform cluster with fencing (TNF) relies on two independent consensus systems: corosync, which decides which <strong>nodes</strong> are alive, and etcd, which decides which <strong>etcd members</strong> form a majority. Understanding the difference explains why a single healthy node sometimes refuses to start cluster services, and why manual recovery of corosync quorum is a last-resort procedure with strict preconditions.</p>
+</div>
+<div class="sect3">
+<h4 id="corosync-quorum-and-etcd-quorum"><a class="anchor" href="#corosync-quorum-and-etcd-quorum"></a>Corosync quorum and etcd quorum</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Corosync quorum</strong> (c-quorum) is the consensus about node membership that corosync computes from its communication rings. Pacemaker uses c-quorum as the authority for when it is safe to run cluster services: it does not start etcd or kubelet on a node that does not hold c-quorum.</p>
+</li>
+<li>
+<p><strong>etcd quorum</strong> (e-quorum) is the consensus internal to etcd about which etcd members form a majority. When a node loses e-quorum, etcd goes read-only until quorum is recovered.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The two can disagree. For example, after a node failure the surviving node can lose e-quorum while still holding c-quorum; Pacemaker then fences the failed node and restarts etcd as a cluster-of-one to recover e-quorum.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="why-a-single-node-cannot-form-quorum-alone"><a class="anchor" href="#why-a-single-node-cannot-form-quorum-alone"></a>Why a single node cannot form quorum alone</h4>
+<div class="paragraph">
+<p>In a two-node cluster, corosync runs with the <code>two_node</code> and <code>wait_for_all</code> votequorum options. With <code>two_node</code> enabled, the quorum threshold is one vote. However, <code>wait_for_all</code> prevents initial quorum until both nodes have been visible together. Once that condition is satisfied, a surviving node can retain quorum after its peer fails. This is a deliberate safety property, not a malfunction. If a node booted into service without its peer, and the peer later returned independently, the two nodes could each claim the etcd data set and fence each other in a loop.</p>
+</div>
+<div class="paragraph">
+<p>As a result, when a node boots and cannot form corosync membership with its peer, it remains inert: corosync and pacemaker run, but etcd and kubelet stay stopped. You can recognize this state in the output of <code>pcs status --full</code> and <code>pcs quorum status</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum status
+<span class="go">Quorum information
+------------------
+Date:             Fri Oct  3 14:25:31 2025
+Quorum provider:  corosync_votequorum
+Nodes:            1
+Node ID:          1
+Ring ID:          1.16
+Quorate:          No
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      1
+Quorum:           1 Activity blocked
+Flags:            2Node WaitForAll</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>Quorate: No</code> with <code>Flags: 2Node WaitForAll</code> and <code>Activity blocked</code> is the expected signature of a node that is waiting for its peer. The automatic way out of this state is for the peer to come back; the manual way out, <code>pcs quorum unblock</code>, overrides the safety mechanism and is documented in <a href="../installing_tnf/install-post-tnf.html#tnf-restoring-c-quorum-manual_install-post-tnf">Manually restoring corosync quorum after dual node power loss</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tnf-restoring-c-quorum-manual_install-post-tnf"><a class="anchor" href="#tnf-restoring-c-quorum-manual_install-post-tnf"></a>Manually restoring corosync quorum after dual node power loss</h3>
+<div class="paragraph _abstract">
+<p>When both control plane nodes of a two-node OpenShift Container Platform cluster with fencing (TNF) lose power and only one node can be restarted, the restartable node cannot form corosync quorum on its own, and Pacemaker keeps etcd and kubelet stopped. You can restore corosync quorum manually on the restartable node. The cluster then operates without high availability on a single node until the peer is replaced.</p>
+</div>
+<div class="paragraph">
+<p>[IMPORTANT]====
+Perform this procedure only when both of the following conditions are met:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Both control plane nodes lost power.</p>
+</li>
+<li>
+<p>Only one control plane node can be restarted.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This procedure is not a fallback for other failed recovery attempts. Overriding corosync quorum while the peer node is still active can cause data corruption and cluster failure.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrative access to the control plane nodes.</p>
+</li>
+<li>
+<p>You can connect to the nodes by using SSH.</p>
+</li>
+<li>
+<p>The failed node cannot be restarted, for example because it has failed hardware.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Verify that only one node is online by running the following command on the restartable node:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status <span class="nt">--full</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output shows the restartable node as <code>online</code> and the failed node as <code>UNCLEAN (offline)</code>, with the current DC reported as <code>partition WITHOUT quorum</code>. A warning states that the failed node is unclean but cannot be fenced. The etcd and kubelet resources are <code>Stopped</code> on both nodes.</p>
+</div>
+</li>
+<li>
+<p>Confirm the loss of quorum by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum status <span class="nt">--debug</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>When the cluster is not quorate, the plain <code>pcs quorum status</code> command prints only an error and exits with a nonzero status. The <code>--debug</code> option prints the quorum information that the command collected before the error, which is the relevant output.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>+
+The output reports <code>Quorate: No</code>, <code>Expected votes: 2</code>, <code>Total votes: 1</code>, and <code>Quorum: 1 Activity blocked</code> with <code>Flags: 2Node WaitForAll</code>. For more information about this state, see <a href="../installing_tnf/install-post-tnf.html#tnf-understanding-c-quorum_install-post-tnf">Understanding corosync quorum in a two-node cluster with fencing</a>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Verify that the failed node is permanently inaccessible before proceeding.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Before you restore quorum, the failed node must meet all of the following conditions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The node is powered off and cannot be restarted. Verify this at the BMC, not by attempting to reach the node over the network.</p>
+</li>
+<li>
+<p>The node cannot access any shared storage or cluster resources.</p>
+</li>
+<li>
+<p>The node is completely isolated from the cluster network.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If the failed node is accessible or can access shared resources, do not proceed. Overriding quorum for a cluster whose peer is still active can cause data corruption and cluster failure.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Restore quorum by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum unblock <span class="nt">--yes</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>--yes</code> option overrides the safety check that prevents quorum from being restored while the peer node might still be active. Verify that the failed node is powered off before you run this command.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>+
+The command confirms that the failed node is fenced and restores quorum to the restartable node, for example:</p>
+</div>
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Node: master-1 confirmed fenced</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+
+Running the command without <code>--yes</code> fails with an error that names the node that must be verified as powered off.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Verify that quorum is restored by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum status</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output reports <code>Quorate: Yes</code>, for example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Quorum information
+------------------
+Date:             Fri Oct  3 14:15:31 2025
+Quorum provider:  corosync_votequorum
+Nodes:            1
+Node ID:          1
+Ring ID:          1.16
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      1
+Quorum:           1
+Flags:            2Node Quorate</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Wait for Pacemaker to process the quorum change and begin recovery, then verify that etcd is running by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs resource status etcd</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>If etcd is not running, reset its failure state and instruct Pacemaker to attempt to start it again by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs resource cleanup etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wait up to 5 minutes for etcd to start, checking the status periodically with <code>sudo pcs resource status etcd</code>.</p>
+</div>
+<div class="paragraph">
+<p>If etcd still does not start, inspect the logs by running the following commands:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>podman logs etcd</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>journalctl <span class="nt">-u</span> pacemaker | <span class="nb">grep </span>podman-etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the <code>podman logs etcd</code> output, look for the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A successful start of etcd as a single-node cluster, for example messages reporting that etcd is serving client traffic.</p>
+</li>
+<li>
+<p>Fatal errors that prevent startup, such as a failure to load TLS certificates or a corrupted data directory, for example a WAL metadata mismatch.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In the <code>journalctl -u pacemaker</code> output, look for decisions made by the <code>podman-etcd</code> resource agent:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>podman-etcd start</code> marks the beginning of a start attempt.</p>
+</li>
+<li>
+<p><code>post-set guard: &lt;node_name&gt; is sole FNC holder, proceeding with force-new-cluster</code> indicates that the agent is restarting etcd with the existing state to recover from the loss of its peer.</p>
+</li>
+<li>
+<p>Repeating <code>member list:</code> entries indicate that the agent is monitoring a running etcd.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>The <code>pcs quorum status</code> output reports <code>Quorate: Yes</code>.</p>
+</li>
+<li>
+<p>The <code>pcs resource status etcd</code> output shows the <code>podman-etcd</code> resource as started on the surviving node.</p>
+</li>
+<li>
+<p>For information about verifying etcd health, see "Verifying the cluster after recovery".</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Next steps</div>
+<ul>
+<li>
+<p>The cluster now operates on a single control plane node without high availability. Replace the failed node as soon as its prerequisites are satisfied, as described in <a href="../installing_tnf/install-post-tnf.html#installation-replacing-control-plane-nodes_install-post-tnf">Replacing control plane nodes in a two-node OpenShift Container Platform cluster with fencing</a>.</p>
+</li>
+</ul>
+</div>
+<div id="tnf-recovery-replacing-node_install-post-tnf" class="paragraph">
+<p>== Replacing a control plane node</p>
+</div>
+<div id="installation-replacing-control-plane-nodes_install-post-tnf" class="paragraph">
+<p>= Replacing control plane nodes in a two-node OpenShift Container Platform cluster with fencing</p>
+</div>
+<div class="paragraph _abstract">
+<p>You can replace a failed control plane node in a two-node OpenShift Container Platform cluster. The replacement node must use the same host name and IP address as the failed node.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have a functioning survivor control plane node.</p>
+</li>
+<li>
+<p>You have verified that either the machine is not running or the node is not ready.</p>
+</li>
+<li>
+<p>You have access to the cluster as a user with the <code>cluster-admin</code> role.</p>
+</li>
+<li>
+<p>You know the host name and IP address of the failed node.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Do an etcd backup before proceeding to ensure that you can restore the cluster if any issues occur.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Check the quorum state by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum status</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Quorum information
+------------------
+Date:             Fri Oct  3 14:15:31 2025
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          1
+Ring ID:          1.16
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      2
+Quorum:           1
+Flags:            2Node Quorate WaitForAll
+
+Membership information
+----------------------
+    Nodeid      Votes    Qdevice Name
+         1          1         NR master-0 (local)
+         2          1         NR master-1</span></code></pre>
+</div>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>If quorum is lost and one control plane node is still running, restore quorum manually on the survivor node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum unblock</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>If only one node failed, verify that etcd is running on the survivor node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs resource status etcd</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>If etcd is not running, restart etcd by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs resource cleanup etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If etcd still does not start, force it manually on the survivor node, skipping fencing:</p>
+</div>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Before running this commands, ensure that the node being replaced is inaccessible. Otherwise, you risk etcd corruption.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs resource debug-stop etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span><span class="nv">OCF_RESKEY_CRM_meta_notify_start_resource</span><span class="o">=</span><span class="s1">'etcd'</span> pcs resource debug-start etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+
+After recovery, etcd must be running successfully on the survivor node.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Delete etcd secrets for the failed node by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc project openshift-etcd</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete secret etcd-peer-&lt;node_name&gt;</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete secret etcd-serving-&lt;node_name&gt;</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete secret etcd-serving-metrics-&lt;node_name&gt;</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>To replace the failed node, you must delete its etcd secrets first. When etcd is running, it might take some time for the API server to respond to these commands.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Delete resources for the failed node:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>If you have the <code>BareMetalHost</code> (BMH) objects, list them to identify the host you are replacing by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get bmh <span class="nt">-n</span> openshift-machine-api</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Delete the BMH object for the failed node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete bmh/&lt;bmh_name&gt; <span class="nt">-n</span> openshift-machine-api</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List the <code>Machine</code> objects to identify the object that maps to the node that you are replacing by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get machines.machine.openshift.io <span class="nt">-n</span> openshift-machine-api</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Get the label with the machine hash value from the <code>Machine</code> object by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get machines.machine.openshift.io/&lt;machine_name&gt; <span class="nt">-n</span> openshift-machine-api <span class="se">\</span>
+  <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'Machine hash label: {.metadata.labels.machine\.openshift\.io/cluster-api-cluster}{"\n"}'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;machine_name&gt;</code> with the name of a <code>Machine</code> object in your cluster. For example, <code>ostest-bfs7w-ctrlplane-0</code>.</p>
+</div>
+<div class="paragraph">
+<p>You need this label to provision a new <code>Machine</code> object.</p>
+</div>
+</li>
+<li>
+<p>Delete the <code>Machine</code> object for the failed node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete machines.machine.openshift.io/&lt;machine_name&gt;-&lt;failed nodename&gt; <span class="nt">-n</span> openshift-machine-api</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The node object is deleted automatically after deleting the <code>Machine</code> object.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Recreate the failed host by using the same name and IP address:</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>You must perform this step only if you are using installer-provisioned infrastructure or the Machine API to create the original node.
+For information about replacing a failed bare-metal control plane node, see "Replacing an unhealthy etcd member on bare metal".</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Remove the BMH and <code>Machine</code> objects. The machine controller automatically deletes the node object.</p>
+</li>
+<li>
+<p>Provision a new machine by using the following sample configuration:</p>
+<div class="listingblock">
+<div class="title">Example <code>Machine</code> object configuration</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">machine.openshift.io/v1beta1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Machine</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">annotations</span><span class="pi">:</span>
+    <span class="s">metal3.io/BareMetalHost</span><span class="pi">:</span> <span class="s">openshift-machine-api/{bmh_name}</span>
+  <span class="na">finalizers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">machine.machine.openshift.io</span>
+  <span class="na">labels</span><span class="pi">:</span>
+    <span class="s">machine.openshift.io/cluster-api-cluster</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">machine_hash_label</span><span class="pi">}</span>
+    <span class="s">machine.openshift.io/cluster-api-machine-role</span><span class="pi">:</span> <span class="s">master</span>
+    <span class="s">machine.openshift.io/cluster-api-machine-type</span><span class="pi">:</span> <span class="s">master</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">machine_name</span><span class="pi">}</span>
+  <span class="na">namespace</span><span class="pi">:</span> <span class="s">openshift-machine-api</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">authoritativeAPI</span><span class="pi">:</span> <span class="s">MachineAPI</span>
+  <span class="na">metadata</span><span class="pi">:</span> <span class="pi">{}</span>
+  <span class="na">providerSpec</span><span class="pi">:</span>
+    <span class="na">value</span><span class="pi">:</span>
+      <span class="na">apiVersion</span><span class="pi">:</span> <span class="s">baremetal.cluster.k8s.io/v1alpha1</span>
+      <span class="na">customDeploy</span><span class="pi">:</span>
+        <span class="na">method</span><span class="pi">:</span> <span class="s">install_coreos</span>
+      <span class="na">hostSelector</span><span class="pi">:</span> <span class="pi">{}</span>
+      <span class="na">image</span><span class="pi">:</span>
+        <span class="na">checksum</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+        <span class="na">url</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+      <span class="na">kind</span><span class="pi">:</span> <span class="s">BareMetalMachineProviderSpec</span>
+      <span class="na">metadata</span><span class="pi">:</span>
+        <span class="na">creationTimestamp</span><span class="pi">:</span> <span class="no">null</span>
+      <span class="na">userData</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">master-user-data-managed</span></code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>metadata.annotations.metal3.io/BareMetalHost</code>: Replace <code>{bmh_name}</code> with the name of the BMH object that is associated with the host that you are replacing.</p>
+</li>
+<li>
+<p><code>labels.machine.openshift.io/cluster-api-cluster</code>: Replace <code>{machine_hash_label}</code> with the label that you fetched from the machine you deleted.</p>
+</li>
+<li>
+<p><code>metadata.name</code>: Replace <code>{machine_name}</code> with the name of the machine you deleted.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Create the new BMH object and the secret to store the BMC credentials by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">cat &lt;&lt;EOF | oc apply -f -
+apiVersion: v1
+kind: Secret
+metadata:
+</span><span class="gp">  name: &lt;secret_name&gt;</span><span class="w">
+</span><span class="go">  namespace: openshift-machine-api
+data:
+</span><span class="gp">  password: &lt;password&gt;</span><span class="w">
+</span><span class="gp">  username: &lt;username&gt;</span><span class="w">
+</span><span class="go">type: Opaque
+---
+apiVersion: metal3.io/v1alpha1
+kind: BareMetalHost
+metadata:
+  name: {bmh_name}
+  namespace: openshift-machine-api
+spec:
+  automatedCleaningMode: disabled
+  bmc:
+</span><span class="gp">    address: &lt;redfish_url&gt;</span>/<span class="o">{</span>uuid<span class="o">}</span>
+<span class="gp">    credentialsName: &lt;name&gt;</span><span class="w">
+</span><span class="go">    disableCertificateVerification: true
+  bootMACAddress: {boot_mac_address}
+  bootMode: UEFI
+  externallyProvisioned: false
+  online: true
+  rootDeviceHints:
+</span><span class="gp">    deviceName: /dev/disk/by-id/scsi-&lt;serial_number&gt;</span><span class="w">
+</span><span class="go">  userData:
+    name: master-user-data-managed
+    namespace: openshift-machine-api
+EOF</span></code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>metadata.name</code>: Specify the name of the secret.</p>
+</li>
+<li>
+<p><code>metadata.name</code>: Replace <code>{bmh_name}</code> with the name of the BMH object that you deleted.</p>
+</li>
+<li>
+<p><code>bmc.address</code>: Replace <code>{uuid}</code> with the UUID of the node that you created.</p>
+</li>
+<li>
+<p><code>bmc.credentialsName</code>: Replace <code>name</code> with the name of the secret that you created.</p>
+</li>
+<li>
+<p><code>bootMACAddress</code>: Specify the MAC address of the provisioning network interface. This is the MAC address the node uses to identify itself when communicating with Ironic during provisioning.</p>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Verify that the new node has reached the <code>Provisioned</code> state by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get bmh <span class="nt">-o</span> wide</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The value of the <code>STATUS</code> column in the output of this command must be <code>Provisioned</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The provisioning process can take 10 to 20 minutes to complete.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Verify that both control plane nodes are in the <code>Ready</code> state by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get nodes</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The value of the <code>STATUS</code> column in the output of this command must be <code>Ready</code> for both nodes.</p>
+</div>
+</li>
+<li>
+<p>Apply the <code>detached</code> annotation to the BMH object to prevent the Machine API from managing it by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc annotate bmh &lt;bmh_name&gt; <span class="nt">-n</span> openshift-machine-api baremetalhost.metal3.io/detached<span class="o">=</span><span class="s1">''</span> <span class="nt">--overwrite</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Rejoin the replacement node to the pacemaker cluster by running the following commands:</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Run the following commands on the survivor control plane node and not on the node being replaced.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs cluster node remove &lt;node_name&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs cluster node add &lt;node_name&gt; <span class="nv">addr</span><span class="o">=</span>&lt;node_ip&gt; <span class="nt">--start</span> <span class="nt">--enable</span></code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Update the fencing secret so that STONITH can fence the new node. You must update the secret if the replacement node has a different BMC system UUID than the failed node.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Do not update the STONITH resource directly with the command <code>pcs stonith update</code>. The cluster etcd Operator manages STONITH configuration and overwrites manual changes.</p>
+</li>
+<li>
+<p>For clusters using MAC-based fencing credentials, run <code>update-fencing-credentials.sh</code> from a TNF control-plane node. The script locates the existing secret by hostname, MAC hash, or the existing STONITH address, then updates the secret and STONITH configuration.</p>
+</li>
+</ul>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="paragraph">
+<p>+
+The fencing secret contains a Redfish URL in its <code>address</code> field. If the replacement node has a new BMC system UUID, the URL still points to the old UUID and STONITH cannot fence the new node.</p>
+</div>
+<div class="paragraph">
+<p>+
+.. Verify the new BMC system UUID by querying the Redfish API:</p>
+</div>
+<div class="paragraph">
+<p>+</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>curl <span class="nt">-k</span> https://&lt;bmc_address&gt;/redfish/v1/Systems/ <span class="nt">-u</span> &lt;username&gt;:&lt;password&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+
+.Example output</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="json"><span class="p">{</span><span class="w">
+  </span><span class="nl">"Members"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="nl">"@odata.id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/redfish/v1/Systems/&lt;new_uuid&gt;"</span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+
+The UUID is the last path segment of the <code>@odata.id</code> value under <code>Members</code>.</p>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Update the fencing secret for the replacement node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc create secret generic fencing-credentials-&lt;node_name&gt; <span class="se">\</span>
+  <span class="nt">--namespace</span> openshift-etcd <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">address</span><span class="o">=</span><span class="s1">'redfish+https://&lt;bmc_address&gt;:&lt;port&gt;/redfish/v1/Systems/&lt;new_uuid&gt;'</span> <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">username</span><span class="o">=</span><span class="s1">'&lt;username&gt;'</span> <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">password</span><span class="o">=</span><span class="s1">'&lt;password&gt;'</span> <span class="se">\</span>
+  <span class="nt">--from-literal</span><span class="o">=</span><span class="nv">certificateVerification</span><span class="o">=</span><span class="s1">'&lt;Disabled_or_Enabled&gt;'</span> <span class="se">\</span>
+  <span class="nt">--dry-run</span><span class="o">=</span>client <span class="nt">-o</span> yaml | oc apply <span class="nt">-f</span> -</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Replace <code>&lt;node_name&gt;</code> with the hostname of the replacement node as it appears in <code>oc get nodes</code> command.</p>
+</li>
+<li>
+<p>Replace <code>&lt;bmc_address&gt;</code> and <code>&lt;port&gt;</code> with the BMC IP address and port.</p>
+</li>
+<li>
+<p>Replace <code>&lt;new_uuid&gt;</code> with the new BMC system UUID.</p>
+</li>
+<li>
+<p>Replace <code>&lt;username&gt;</code> and <code>&lt;password&gt;</code> with the BMC credentials.</p>
+</li>
+<li>
+<p>Replace <code>&lt;Disabled_or_Enabled&gt;</code> with <code>Disabled</code> to skip certificate validation and match <code>disableCertificateVerification: true</code> on the BMH object or <code>Enabled</code> if your BMC has a valid TLS certificate.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Verify that the secret is updated successfully by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get secret fencing-credentials-&lt;node_name&gt; <span class="nt">-n</span> openshift-etcd <span class="se">\</span>
+  <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.address}'</span> | <span class="nb">base64</span> <span class="nt">-d</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Confirm the output contains the new BMC system UUID.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>All four keys must be present because the cluster etcd Operator rejects secrets with missing keys.</p>
+</div>
+<div class="paragraph">
+<p>Do not use the <code>update-fencing-credentials.sh</code> script in this step. The script requires a healthy STONITH device, which is unavailable until the fencing setup completes. Only use this script for subsequent rotations after the cluster is fully operational.</p>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Delete stale jobs for the failed node by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc project openshift-etcd</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete job tnf-auth-job-&lt;node_name&gt;</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete job tnf-after-setup-job-&lt;node_name&gt;</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<div class="title">Verification</div>
+<p>For information about verifying that both control plane nodes and etcd are operating correctly, see "Verifying the cluster after recovery".</p>
+</div>
+<div id="installation-verifying-etcd-health_install-post-tnf" class="paragraph">
+<p>= Verifying the cluster after recovery</p>
+</div>
+<div class="paragraph _abstract">
+<p>After you complete a recovery, node replacement, or maintenance procedure on a two-node OpenShift Container Platform cluster with fencing (TNF), verify that both control plane nodes, etcd, Pacemaker, and fencing are healthy before you consider the cluster recovered.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have access to the cluster as a user with <code>cluster-admin</code> privileges.</p>
+</li>
+<li>
+<p>You can access at least one control plane node through SSH.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Check that both control plane nodes are in the <code>Ready</code> state by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get nodes</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Check that no cluster Operator is <code>Degraded</code> by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get co</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the <code>etcd</code> cluster Operator reports a problem, review its conditions by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc describe co/etcd</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>On either control plane node, review the <code>etcd</code> member list by running the following command:</p>
+</li>
+</ol>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">$ sudo podman exec etcd etcdctl member list -w table</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+
+Both members must be listed as started voting members. A member that is marked as a <code>learner</code> is still catching up with its peer and is not yet promoted. Wait and run the command again.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>On either control plane node, review the Pacemaker status by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status <span class="nt">--full</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Ensure that the following conditions are met:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Both nodes are <code>Online</code>.</p>
+</li>
+<li>
+<p>The <code>kubelet</code> and <code>etcd</code> resources are <code>Started</code> on both nodes.</p>
+</li>
+<li>
+<p>Both fencing devices are <code>Started</code>, and no <code>Failed Resource Actions</code> are listed.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div id="additional-resources_install-post-tnf" class="paragraph _additional-resources">
+<p>== Additional resources</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../installing_tnf/diagnosing-tnf.html#tnf-choosing-a-recovery-path_diagnosing-tnf">Choosing a recovery path</a></p>
+</li>
+<li>
+<p><a href="../../../backup_and_restore/control_plane_backup_and_restore/backing-up-etcd.html#backup-etcd-restoring_backing-up-etcd">Restoring etcd from a backup</a></p>
+</li>
+<li>
+<p><a href="../../../support/gathering-cluster-data.html#about-sosreport_gathering-cluster-data">Gathering an sosreport for OpenShift Container Platform</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-enterprise';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.net/content/img/Logo-Red_Hat-OpenShift-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+              <p class="text-nowrap">Copyright © 2026 Red Hat, Inc.</p>
+            </div>
+
+
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                    <a id="teconsent"></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+<div id="consent_blackbar" style="z-index: 100; position: fixed"></div>
+
+
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>

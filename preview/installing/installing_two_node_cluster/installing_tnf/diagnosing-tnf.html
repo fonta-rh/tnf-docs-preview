@@ -1,0 +1,1817 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+
+  <title>Diagnosing a two-node OpenShift cluster with fencing - Installing a Two Node OpenShift Cluster | Installing | OpenShift Container Platform Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://console.redhat.com/openshift" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+      <span>
+        <div class="alert alert-info" role="primary" id="support-info">
+          <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+          </strong>
+        </div>
+      </span>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+          
+            <a href="https://docs.openshift.com/container-platform/Branch Build/welcome/index.html">
+              OpenShift Container Platform
+            </a>
+          
+          <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.19">4.19</option>
+              <option value="4.18">4.18</option>
+              <option value="4.17">4.17</option>
+              <option value="4.16">4.16</option>
+              <option value="4.15">4.15</option>
+              <option value="4.14">4.14</option>
+              <option value="4.13">4.13</option>
+              <option value="4.12">4.12</option>
+              <option value="4.11">4.11</option>
+              <option value="4.10">4.10</option>
+              <option value="4.9">4.9</option>
+              <option value="4.8">4.8</option>
+              <option value="4.7">4.7</option>
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="3.11">3.11</option>
+              <option value="3.10">3.10</option>
+              <option value="3.9">3.9</option>
+              <option value="3.7">3.7</option>
+              <option value="3.6">3.6</option>
+              <option value="3.5">3.5</option>
+              <option value="3.4">3.4</option>
+              <option value="3.3">3.3</option>
+              <option value="3.2">3.2</option>
+              <option value="3.1">3.1</option>
+              <option value="3.0">3.0</option>
+          </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        Installing
+      </li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Installing a Two Node OpenShift Cluster</a></li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html">Two-node with Fencing</a></li>
+      <li class="hidden-xs active">
+        Diagnosing a two-node OpenShift cluster with fencing
+      </li>
+      
+      <span text-align="right" style="float: right !important">
+        <a href="https://github.com/openshift/openshift-docs/commits/enterprise-Branch Build/installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.adoc"><span class="material-icons-outlined" title="Page history">history</span></a>
+        
+        <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12332330&issuetype=1&components=12367614&priority=4&summary=[enterprise-Branch Build]+Issue+in+file+installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.adoc">
+          <span class="material-icons-outlined" title="Open an issue">bug_report</span>
+        </a>
+        <a href="javascript: void(0);" onclick="window.print()"><span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span></a>
+        
+        
+      </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-down"></span>Installing</a>
+      <ul id="topicGroup0" class="collapse in list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-0-0"><span id="sgSpan-0-0" class="fa fa-caret-down"></span>&nbsp;Installing a Two Node OpenShift Cluster</a>
+              <ul id="topicSubGroup-0-0" class="nav-tertiary list-unstyled collapse in">
+
+                  <li><a class="" href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Two-Node with Arbiter</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-0-0-1"><span id="ssgSpan-0-0-1" class="fa fa-caret-down"></span>&nbsp;Two-node with Fencing</a>
+                  <ul id="topicSubSubGroup-0-0-1" class="nav-tertiary list-unstyled collapse in">
+
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html" style="padding-left: 70px;">Preparing to install a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/networking-tnf.html" style="padding-left: 70px;">Network configuration for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-tnf.html" style="padding-left: 70px;">Installing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.html" style="padding-left: 70px;">Operating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/updating-tnf.html" style="padding-left: 70px;">Updating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/tuning-fencing-parameters-tnf.html" style="padding-left: 70px;">Tuning the fencing parameters for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/monitoring-two-node-fencing.html" style="padding-left: 70px;">Monitoring a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class=" active" href="../../../installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.html" style="padding-left: 70px;">Diagnosing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-post-tnf.html" style="padding-left: 70px;">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></li>                  </ul>
+                  </li>
+              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Diagnosing a two-node OpenShift cluster with fencing
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#tnf-gathering-information-api_diagnosing-tnf">Gathering information from the API</a></li>
+<li><a href="#tnf-gathering-information-node_diagnosing-tnf">Gathering information from a control plane node</a></li>
+<li><a href="#manually-verifying-fencing-status_diagnosing-tnf">Manually verifying fencing status</a></li>
+<li><a href="#fencing-validator-script-overview_diagnosing-tnf">Fencing validator script overview</a>
+<ul class="sectlevel2">
+<li><a href="#fencing-validator-script-prerequisites_diagnosing-tnf">Fencing validator script prerequisites</a></li>
+<li><a href="#command-line-options-for-fencing-validator-script_diagnosing-tnf">Command-line options for fencing validator script</a></li>
+<li><a href="#fencing-validator-script-for-non-disruptive-checks_diagnosing-tnf">Fencing validator script for non-disruptive checks</a></li>
+<li><a href="#fencing-validator-script-for-disruptive-checks_diagnosing-tnf">Fencing validator script for disruptive checks</a></li>
+<li><a href="#exit-codes-for-fencing-validator-script_diagnosing-tnf">Exit codes for fencing-validator script</a></li>
+<li><a href="#transport-mode-for-fencing-validator-script_diagnosing-tnf">Transport mode for fencing validator script</a></li>
+</ul>
+</li>
+<li><a href="#tnf-collecting-support-data_diagnosing-tnf">Collecting data for Red Hat Support</a></li>
+<li><a href="#tnf-choosing-a-recovery-path_diagnosing-tnf">Choosing a recovery path</a></li>
+<li><a href="#additional-resources_diagnosing-tnf">Additional resources</a></li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>When a two-node OpenShift Container Platform cluster with fencing (TNF) misbehaves, diagnose it in a fixed order and follow exactly one recovery procedure. Gather information from the API first, then from a control plane node if the API is unavailable or points to Pacemaker. Then use the recovery table to learn whether the cluster recovers automatically and how long to wait before you intervene.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Gathering information from a control plane node requires SSH access to the node.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-gathering-information-api_diagnosing-tnf"><a class="anchor" href="#tnf-gathering-information-api_diagnosing-tnf"></a>Gathering information from the API</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When the OpenShift Container Platform API is reachable, you can diagnose a two-node OpenShift Container Platform cluster with fencing (TNF) without logging in to a control plane node. Run the checks in the following order. Stop at the first check that reports a problem, and then continue with <a href="../installing_tnf/diagnosing-tnf.html#tnf-choosing-a-recovery-path_diagnosing-tnf">Choosing a recovery path</a>.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have access to the cluster as a user with the <code>cluster-admin</code> role.</p>
+</li>
+<li>
+<p>You installed the OpenShift CLI (<code>oc</code>).</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Check that the API responds and that the cluster version is not failing by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get clusterversion</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">NAME      VERSION      AVAILABLE   PROGRESSING   SINCE   STATUS
+version   5.1.0-rc.2   True        False         27m     Cluster version is 5.1.0-rc.2</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the command fails or times out, the API is not available. Gather information from a control plane node instead; see <a href="../installing_tnf/diagnosing-tnf.html#tnf-gathering-information-node_diagnosing-tnf">Gathering information from a control plane node</a>.</p>
+</div>
+</li>
+<li>
+<p>Check whether the cluster version reports a failure by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get clusterversion version <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.conditions[?(@.type=="Failing")]}{.status}{"|"}{.message}{"\n"}{end}'</span> | column <span class="nt">-t</span> <span class="nt">-s</span> <span class="s1">'|'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output is <code>False</code> for a healthy cluster. If the output is <code>True</code> and the message does not mention <code>etcd</code>, the problem is not specific to TNF; use the general cluster troubleshooting documentation.</p>
+</div>
+</li>
+<li>
+<p>Check the <code>etcd</code> cluster Operator by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get co etcd</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">NAME   VERSION      AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
+etcd   5.1.0-rc.2   True        False         False      28m</span></code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The cluster Operator reports <code>DEGRADED</code> as <code>True</code> only 10 minutes after the underlying condition appears on the <code>etcd</code> custom resource (CR). Always check the CR in the next step instead of waiting for the cluster Operator.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Check the Pacemaker health condition on the <code>etcd</code> CR by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get etcd cluster <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.conditions[?(@.type=="PacemakerHealthCheckDegraded")]}{"\n"}'</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">{"lastTransitionTime":"2026-12-21T11:21:06Z","status":"False","type":"PacemakerHealthCheckDegraded"}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If <code>status</code> is <code>True</code>, the <code>message</code> field lists what is unhealthy. For the meaning of each message, and to inspect the <code>PacemakerCluster</code> resource node by node, see <a href="../installing_tnf/monitoring-two-node-fencing.html#tnf-checking-pacemaker-health-status_monitoring-tnf">Checking Pacemaker health status from the API</a>.</p>
+</div>
+</li>
+<li>
+<p>Check that the TNF setup jobs completed by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get <span class="nb">jobs</span> <span class="nt">-n</span> openshift-etcd | <span class="nb">grep </span>tnf</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">tnf-after-setup-job-master-0-637363be   Complete   1/1           6m20s      34m
+tnf-after-setup-job-master-1-64736551   Complete   1/1           6m19s      34m
+tnf-auth-job-master-0-637363be          Complete   1/1           7s         34m
+tnf-auth-job-master-1-64736551          Complete   1/1           7s         34m
+tnf-fencing-job                         Complete   1/1           6m22s      34m
+tnf-setup-job                           Complete   1/1           6m3s       34m
+tnf-update-setup-job                    Complete   1/1           11s        27m</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>All jobs report <code>Complete</code>. Job name suffixes, durations, and ages differ on your cluster. A job that is not <code>Complete</code> indicates that Pacemaker setup, fencing configuration, or an update step did not finish.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-gathering-information-node_diagnosing-tnf"><a class="anchor" href="#tnf-gathering-information-node_diagnosing-tnf"></a>Gathering information from a control plane node</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When the OpenShift Container Platform API is not reachable, or when the API checks point to a Pacemaker problem, gather the Pacemaker and corosync state directly from a control plane node of the two-node OpenShift Container Platform cluster with fencing (TNF). Pacemaker and corosync run on the host, so these commands work without the API.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have SSH access to at least one control plane node.</p>
+</li>
+<li>
+<p>You can run commands with <code>sudo</code> on the node.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Connect to a control plane node by using SSH, and display the full cluster state by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status <span class="nt">--full</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Cluster name: TNF
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: master-1 (2) (version 3.0.1-5.el10_2.1-ff52770) - partition with quorum
+  * 2 nodes configured
+  * 6 resource instances configured
+
+Node List:
+  * Node master-0 (1): online, feature set 3.20.1
+  * Node master-1 (2): online, feature set 3.20.1
+
+Full List of Resources:
+  * Clone Set: kubelet-clone [kubelet]:
+    * kubelet	(systemd:kubelet):	 Started master-1
+    * kubelet	(systemd:kubelet):	 Started master-0
+  * master-0_redfish	(stonith:fence_redfish):	 Started master-0
+  * master-1_redfish	(stonith:fence_redfish):	 Started master-1
+  * Clone Set: etcd-clone [etcd]:
+    * etcd	(ocf:heartbeat:podman-etcd):	 Started master-1
+    * etcd	(ocf:heartbeat:podman-etcd):	 Started master-0
+
+Migration Summary:</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Check the following in the output:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Both nodes are <code>online</code>. A node reported as <code>OFFLINE</code> is down; a node reported as <code>UNCLEAN (offline)</code> is down and not yet fenced.</p>
+</li>
+<li>
+<p>The current DC reports <code>partition with quorum</code>. <code>partition WITHOUT quorum</code> means this node cannot make cluster decisions on its own.</p>
+</li>
+<li>
+<p>The <code>kubelet</code>, <code>etcd</code>, and both <code>fence_redfish</code> resources are <code>Started</code>. A fence resource that is <code>Stopped</code> or <code>FAILED</code> means that fencing is unavailable for that node.</p>
+</li>
+<li>
+<p>The <code>Migration Summary</code> and any <code>Failed Resource Actions</code> section list failed operations.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output lines are shortened. The <code>Node Attributes</code>, <code>Tickets</code>, and <code>Daemon Status</code> sections are not shown.</p>
+</div>
+</li>
+<li>
+<p>Check corosync quorum by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum status</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Quorum information
+------------------
+Date:             Mon Dec 21 11:48:33 2026
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          1
+Ring ID:          1.9
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      2
+Quorum:           1
+Flags:            2Node Quorate WaitForAll
+
+Membership information
+----------------------
+    Nodeid      Votes    Qdevice Name
+         1          1         NR master-0 (local)
+         2          1         NR master-1</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>Quorate: Yes</code> is expected. If <code>Quorate</code> is <code>No</code> and only one node is a member, see <a href="../installing_tnf/install-post-tnf.html#tnf-understanding-c-quorum_install-post-tnf">Understanding corosync quorum in a TNF cluster</a>.</p>
+</div>
+</li>
+<li>
+<p>Check the state of the fencing devices and the fencing history by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs stonith status</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">  * master-0_redfish	(stonith:fence_redfish):	 Started master-0
+  * master-1_redfish	(stonith:fence_redfish):	 Started master-1</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs stonith <span class="nb">history</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output when no node has been fenced</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">0 events found</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each fence event in the history shows the target node, the requester, and the time. Use it to confirm whether Pacemaker fenced a node, and when.</p>
+</div>
+</li>
+<li>
+<p>Review the Pacemaker log for the time of the failure by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo grep</span> <span class="nt">-E</span> <span class="s1">'error|warning|fence|etcd'</span> /var/log/pacemaker/pacemaker.log | <span class="nb">tail</span> <span class="nt">-n</span> 100</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The log is readable only by <code>root</code> and the <code>haclient</code> group, so <code>sudo</code> is required.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="manually-verifying-fencing-status_diagnosing-tnf"><a class="anchor" href="#manually-verifying-fencing-status_diagnosing-tnf"></a>Manually verifying fencing status</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>If the <code>fencing_validator</code> script is not available, or you need to investigate further after the script reports a failure, you can manually verify the fencing and quorum state of a two-node OpenShift Container Platform cluster with fencing (TNF) by running <code>pcs</code> and <code>systemctl</code> commands directly on a control plane node.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrative access to the control plane nodes.</p>
+</li>
+<li>
+<p>You can connect to the nodes by using SSH.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Verify that fencing is enabled at the cluster level by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs property show stonith-enabled</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output when fencing is enabled:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Cluster Properties:
+ stonith-enabled: true</span></code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If this command returns <code>stonith-enabled: false</code>, Pacemaker does not fence failed nodes under any circumstances, regardless of how the fencing devices themselves are configured. Someone might have disabled fencing intentionally for maintenance or debugging. Confirm no maintenance window is active before re-enabling it by running <code>sudo pcs property set stonith-enabled=true</code>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Check the status of the configured fencing devices by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs stonith status</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output when both fencing devices are healthy:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">  * master-0_redfish    (stonith:fence_redfish):     Started master-1
+  * master-1_redfish    (stonith:fence_redfish):     Started master-0</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output when the fencing devices have failed to start:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">  * master-0_redfish    (stonith:fence_redfish):     Stopped
+  * master-1_redfish    (stonith:fence_redfish):     Stopped
+
+Failed Resource Actions:
+  * master-0_redfish start on master-0 returned 'error' at Fri Oct 16 14:20:15 2026 after 2025ms</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A fencing device that is <code>Stopped</code> cannot fence its target node, even if <code>stonith-enabled</code> is <code>true</code>. For how to interpret this, see "Why fencing might not occur".</p>
+</div>
+</li>
+<li>
+<p>Review the fencing history to confirm whether a node was already fenced by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs stonith <span class="nb">history </span>show</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output when no fencing has occurred:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">0 events found</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output after a node was fenced:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">reboot of master-1: delegate=master-0, client=stonith_admin.12345, origin=master-0, completed='2026-10-16 14:22:03 +00:00'
+1 event found</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Use this output to distinguish between fencing that never triggered, which points to a configuration problem, and fencing that already completed, which means the cluster should proceed with automated recovery.</p>
+</div>
+</li>
+<li>
+<p>Check corosync cluster quorum by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs quorum status</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output when the cluster has quorum:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Quorum information
+------------------
+Date:             Fri Oct 16 14:20:00 2026
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          1
+Ring ID:          1.12
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      2
+Quorum:           1
+Flags:            2Node Quorate WaitForAll</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output when the cluster has lost quorum:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">Quorum information
+------------------
+Date:             Fri Oct 16 14:22:00 2026
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          1
+Ring ID:          1.13
+Quorate:          No
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      1
+Quorum:           2 Activity blocked
+Flags:            2Node WaitForAll</span></code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>Quorate</code> reports corosync-level cluster quorum, which is separate from etcd quorum. Pacemaker cannot schedule fencing or recover resources while corosync quorum is lost (<code>Quorate: No</code>), even if etcd itself still reports its members as healthy. If both control plane nodes lost power and only one can be restarted, corosync quorum does not recover automatically. See <a href="../installing_tnf/install-post-tnf.html#tnf-restoring-c-quorum-manual_install-post-tnf">Manually restoring corosync quorum after dual node power loss</a> to restore it.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Check whether the cluster daemons are running by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>systemctl status corosync pacemaker pcsd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example output when all daemons are running:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">● corosync.service - Corosync Cluster Engine
+     Active: active (running)
+● pacemaker.service - Pacemaker High Availability Cluster Manager
+     Active: active (running)
+● pcsd.service - PCS GUI and remote configuration interface
+     Active: active (running)</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If <code>corosync</code>, <code>pacemaker</code>, or <code>pcsd</code> is not <code>active (running)</code>, Pacemaker cannot evaluate fencing or quorum on that node, regardless of how <code>stonith-enabled</code> or the fencing devices are configured. Restart the affected daemon, for example by running <code>sudo systemctl restart pacemaker</code>, then repeat the previous checks.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../installing_tnf/diagnosing-tnf.html#exit-codes-for-fencing-validator-script_diagnosing-tnf">Exit codes for fencing-validator script</a></p>
+</li>
+<li>
+<p><a href="../installing_tnf/install-post-tnf.html#troubleshooting-fencing-issues_install-post-tnf">Why fencing might not occur</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="fencing-validator-script-overview_diagnosing-tnf"><a class="anchor" href="#fencing-validator-script-overview_diagnosing-tnf"></a>Fencing validator script overview</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>A two-node OpenShift Container Platform cluster with fencing (TNF) relies on the Shoot The Other Node In The Head (STONITH) mechanism to ensure data integrity during node failures.</p>
+</div>
+<div class="paragraph">
+<p>If the fencing subsystem is misconfigured, the cluster might fail to recover safely, resulting in data corruption or a split-brain scenario.</p>
+</div>
+<div class="paragraph">
+<p>Before the introduction of this utility, administrators or support engineers had to manually verify several subsystems, including:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Pacemaker status</p>
+</li>
+<li>
+<p>STONITH device configurations</p>
+</li>
+<li>
+<p>Daemon health</p>
+</li>
+<li>
+<p>etcd quorum</p>
+</li>
+<li>
+<p>Fencing secrets</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>fencing_validator</code> script automates these manual checks into a single command, providing clear pass or fail results and descriptive error messages to reduce troubleshooting time and human error.</p>
+</div>
+<div class="paragraph">
+<p>The <code>fencing_validator</code> is a Bash-based diagnostic utility available on every control-plane node in a TNF OpenShift Container Platform cluster. As a health check tool for the fencing subsystem, it verifies that the STONITH stack is correctly configured and operational.</p>
+</div>
+<div class="paragraph">
+<p>The script is located at <code>/usr/local/bin/fencing_validator</code> on both control-plane nodes. The script is automatically installed by the Machine Config Operator (MCO). There is no manual installation step required.</p>
+</div>
+<div class="paragraph">
+<p>When you deploy a TNF cluster, the MCO renders a set of <code>MachineConfig</code> manifests specific to that topology. One of these manifests is <code>fencing-validator.yaml</code>, located in the MCO source at <code>templates/master/00-master/two-node-with-fencing/files/fencing-validator.yaml</code>. This <code>MachineConfig</code> writes the script to <code>/usr/local/bin/fencing_validator</code> with executable mode <code>0755</code> on every control-plane node.
+The script is available as soon as the node has finished applying its <code>MachineConfig</code>, that is, after initial deployment or after any MCO-driven reboot.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The script is deployed on TNF clusters only. It does not appear on standard HA clusters, Single-node OpenShift, or Two-Node with Arbiter clusters.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>You can use the script for the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Post-deployment validation: Use the utility to verify that the TNF configuration is correct and fully functional after deployment.</p>
+</li>
+<li>
+<p>Troubleshooting: Identify the specific underlying issues when a TNF setup fails to operate as expected.</p>
+</li>
+<li>
+<p>Pre-upgrade validation: Confirm the health of the fencing stack to ensure the cluster is stable enough to proceed with a version upgrade.</p>
+</li>
+<li>
+<p>Support interactions: Execute the script and provide the output to support engineers to facilitate the rapid resolution of technical issues.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="fencing-validator-script-prerequisites_diagnosing-tnf"><a class="anchor" href="#fencing-validator-script-prerequisites_diagnosing-tnf"></a>Fencing validator script prerequisites</h3>
+<div class="paragraph _abstract">
+<p>Use the <code>fencing_validator</code> script to verify your fencing configuration on a two-node OpenShift Container Platform cluster.</p>
+</div>
+<div class="paragraph">
+<p>This script, deployed automatically by the Machine Config Operator, ensures that power management interfaces are correctly configured to prevent data corruption during a node failure. To run it, ensure the <code>jq</code> utility is installed, and you have both Kubernetes API access (<code>oc</code>) and SSH access to the control-plane nodes.</p>
+</div>
+<div class="paragraph">
+<p>You can see what the script would do without actually performing any validation for TNF by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;node_name&gt; <span class="nt">--chroot</span> /host /usr/local/bin/fencing_validator <span class="nt">--dry-run</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="command-line-options-for-fencing-validator-script_diagnosing-tnf"><a class="anchor" href="#command-line-options-for-fencing-validator-script_diagnosing-tnf"></a>Command-line options for fencing validator script</h3>
+<div class="paragraph _abstract">
+<p>To quickly verify a high-availability configuration of your two-node OpenShift Container Platform cluster with fencing (TNF), you can review the available command-line options and environment variables for the <code>fencing_validator</code> script.</p>
+</div>
+<div class="paragraph">
+<p>This reference helps you customize your connection methods, set execution timeouts, and safely test node reboots to ensure your fencing mechanism is reliable before moving to production.</p>
+</div>
+<div class="paragraph">
+<p>You can see different command-line options for the <code>fencing_ validator</code> script by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;node_name&gt; <span class="nt">--chroot</span> /host /usr/local/bin/fencing_validator <span class="nt">--help</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The following table details command-line options for the <code>oc debug node</code> command:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Flag</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--user</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SSH username for remote node access. The default value is <code>core</code>. Optionally, you can use <code>SSH_USER</code> environment variable to set the value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--ssh-key</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to SSH private key. Optionally, you can use the <code>SSH_KEY</code> environment variable to set the value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--kubeconfig</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to kubeconfig file. Optionally, you can use the <code>KUBECONFIG</code> environment variable to set the value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--transport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How the script connects to the other node. The possible values are <code>auto</code>, <code>ssh</code>, and <code>ocdebug</code>. The default value is <code>auto</code>. Optionally, you can use the <code>TRANSPORT</code> environment variable to set the value. For more information, see "Transport mode for fencing validator script".</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--timeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum wait time for recovery loops. Optionally, you can use the <code>TIMEOUT</code> environment variable to set the value. By default, it is 1200 seconds or 20 minutes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--hosts</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated pair of node hostnames or IP addresses.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--host-a</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Explicitly set the first node.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--host-b</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Explicitly set the second node.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--disruptive</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enable destructive fencing tests (reboots nodes). Optionally, you can use the <code>DISRUPTIVE</code> environment variable to set the value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--dry-run</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show what could be the result of the <code>fencing_validator</code> script without doing actual validations. Optionally, you can use the <code>DRY_RUN</code> environment variable to set the value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-h</code>, <code>--help</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show usage information.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>You can set all the flags by using the following environment variables:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>IP_A / IP_B</code>: set host addresses directly</p>
+</li>
+<li>
+<p><code>OC_BIN</code>: custom <code>oc</code> binary path</p>
+</li>
+<li>
+<p><code>OC_REQ_TIMEOUT</code>: per-API-call timeout. The default value is 10 seconds.</p>
+</li>
+<li>
+<p><code>CMD_EXEC_TIMEOUT_SECS</code>: per-command timeout. The default value is 60 seconds.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fencing-validator-script-for-non-disruptive-checks_diagnosing-tnf"><a class="anchor" href="#fencing-validator-script-for-non-disruptive-checks_diagnosing-tnf"></a>Fencing validator script for non-disruptive checks</h3>
+<div class="paragraph _abstract">
+<p>To ensure your two-node OpenShift Container Platform cluster with fencing (TNF) remains highly available without risking downtime, you can run the <code>fencing_validator</code> script in validation mode.</p>
+</div>
+<div class="paragraph">
+<p>This script performs a series of read-only health checks to verify cluster quorum, daemon health, and STONITH device status without disrupting active services.</p>
+</div>
+<div class="paragraph">
+<p>The simplest way to run the script is from a debug session on either control plane node by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;node_name&gt; <span class="nt">--chroot</span> /host /usr/local/bin/fencing_validator</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This command does not reboot or fence any nodes. These checks are read-only and safe to run at any time. They run the following non-disruptive checks and report the results:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>OpenShift version check</strong> - Confirms the cluster is running OpenShift Container Platform 4.20.0 or later.</p>
+</li>
+<li>
+<p><strong>Node count check</strong> - Confirms exactly 2 control-plane nodes exist.</p>
+</li>
+<li>
+<p><strong>Transport connectivity</strong> - Establishes a connection to both nodes (via SSH or <code>oc debug</code>).</p>
+</li>
+<li>
+<p><strong>STONITH device check</strong> - Verifies that STONITH devices are present and enabled in Pacemaker.</p>
+</li>
+<li>
+<p><strong>Pacemaker status</strong> - Confirms both nodes are reporting ONLINE in the Pacemaker cluster.</p>
+</li>
+<li>
+<p><strong>Daemon health</strong> - Checks that <code>corosync</code>, <code>pacemaker</code>, and <code>pcsd</code> services are active on both nodes.</p>
+</li>
+<li>
+<p><strong>etcd quorum</strong> - Verifies that etcd has 2 healthy voting members and the cluster has quorum.</p>
+</li>
+<li>
+<p><strong>Fencing secrets</strong> - Confirms that the fencing credential secrets (used by STONITH to authenticate to the BMC/IPMI) exist and are correctly bound to each node.</p>
+<div class="paragraph">
+<p>When all non-disruptive checks pass, the output resembles the following:</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">[INFO]
+====
+OpenShift version: 4.20.0 - OK [INFO]  Detected 2 control-plane nodes [INFO]  Transport: ssh [OK]    STONITH devices found and enabled [OK]    Both nodes ONLINE in Pacemaker [OK]    All daemons healthy on both nodes [OK]    etcd quorum healthy (2/2 voters) [OK]    Fencing secrets correctly bound [INFO]  All non-disruptive checks passed When something fails:
+====</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>+
+When non-disruptive checks fail, the output resembles the following:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">[INFO]
+====
+OpenShift version: 4.20.0 - OK [INFO]  Detected 2 control-plane nodes [INFO]  Transport: ssh [ERROR] No STONITH devices found - fencing is not configured
+====</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fencing-validator-script-for-disruptive-checks_diagnosing-tnf"><a class="anchor" href="#fencing-validator-script-for-disruptive-checks_diagnosing-tnf"></a>Fencing validator script for disruptive checks</h3>
+<div class="paragraph _abstract">
+<p>You can validate your cluster&#8217;s resilience and perform disruptive checks from a peer node by using the <code>fencing_validator</code> script. By executing these simulated failures, you can ensure your high-availability environment correctly isolates and recovers from errors.</p>
+</div>
+<div class="paragraph">
+<p>You can trigger the Shoot The Other Node In The Head (STONITH) action for the failed node and cut off its access to shared resources and prevent data corruption by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>pcs stonith fence &lt;node&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can check whether a two-node OpenShift Container Platform cluster with fencing (TNF) setup actually works by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;node_name&gt; <span class="nt">--chroot</span> /host /usr/local/bin/fencing_validator <span class="nt">--disruptive</span></code></pre>
+</div>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>--disruptive</code> flag fences each control plane node one at a time and verifies recovery. The <code>--disruptive</code> flag performs the STONITH fence operations such as power cycle or VM reset. It does not perform graceful shutdown, and causes temporary workload disruption.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The fencing validator script with <code>--disruptive</code> flag runs the following checks:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Fence Node A</strong> - Triggers STONITH to reboot the first control-plane node.</p>
+</li>
+<li>
+<p><strong>Verify NotReady</strong> - Waits for Kubernetes to report the node A as <code>NotReady</code>, which confirms the reboot happened.</p>
+</li>
+<li>
+<p><strong>Verify recovery</strong> - Waits for the node A to come back to the <code>Ready</code> state, rejoin the Pacemaker cluster as <code>ONLINE</code>, and for etcd to regain quorum.</p>
+</li>
+<li>
+<p><strong>Post-recovery daemon check</strong> - Re-checks all daemons are healthy after recovery.</p>
+</li>
+<li>
+<p><strong>Fence Node B</strong> - Triggers STONITH to reboot the second node.</p>
+</li>
+<li>
+<p>. <strong>Verify NotReady</strong> - Waits for Kubernetes to report the node B as <code>NotReady</code>, which confirms the reboot happened.</p>
+</li>
+<li>
+<p><strong>Verify recovery</strong> - Waits for the node B to come back to the <code>Ready</code> state, rejoin the Pacemaker cluster as <code>ONLINE</code>, and for etcd to regain quorum.</p>
+</li>
+<li>
+<p><strong>Post-recovery daemon check</strong> - Re-checks all daemons are healthy after recovery.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="exit-codes-for-fencing-validator-script_diagnosing-tnf"><a class="anchor" href="#exit-codes-for-fencing-validator-script_diagnosing-tnf"></a>Exit codes for fencing-validator script</h3>
+<div class="paragraph _abstract">
+<p>The <code>fencing_validator</code> script uses specific exit codes so automation and support tooling can programmatically determine what went wrong.</p>
+</div>
+<div class="paragraph">
+<p>The following table lists the specific exit codes that the <code>fencing_validator</code> script returns, mapping each numerical value to its corresponding diagnostic state to assist with automated troubleshooting.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Exit code</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All checks passed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generic or unexpected failure</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">STONITH devices are missing or not enabled</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">21</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One or both nodes are not ONLINE in Pacemaker</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One or more required daemons (corosync, pacemaker, pcsd) are not running</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">23</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">etcd does not have quorum or not all members are healthy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">26</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fencing secrets are missing or do not match the expected nodes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="transport-mode-for-fencing-validator-script_diagnosing-tnf"><a class="anchor" href="#transport-mode-for-fencing-validator-script_diagnosing-tnf"></a>Transport mode for fencing validator script</h3>
+<div class="paragraph _abstract">
+<p>The <code>fencing_validator</code> script connects to control-plane nodes to run validation commands. Use the <code>--transport</code> flag or the <code>TRANSPORT</code> environment variable to define the connection method.</p>
+</div>
+<div class="paragraph">
+<p>The <code>--transport</code> flag supports the following options:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>auto</code>: This is the default option. The script first attempts <code>SSH</code> to both nodes. If <code>SSH</code> succeeds, it uses <code>SSH</code> for the session. If <code>SSH</code> fails, it falls back to <code>oc debug</code>. If neither works on both nodes, the script exits with an error.</p>
+</li>
+<li>
+<p><code>ssh</code>: This option uses <code>SSH</code> to connect as the user defined by <code>--user</code>. The <code>--user</code> value defaults to <code>core</code>.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Permissions: Requires password-less <code>sudo</code> access on all nodes.</p>
+</li>
+<li>
+<p>Automation: The script runs in <code>BatchMode</code>, disables interactive prompts, and skips host-key checking.</p>
+</li>
+<li>
+<p>Authentication: Use the <code>--ssh-key</code> flag to provide a specific SSH key for all connections.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>oc debug</code>: Connects by running the following command against each node:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;node&gt; <span class="nt">--chroot</span> /host</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You do not need SSH access. The <code>fencing_validator</code> script only requires a valid <code>KUBECONFIG</code> with <code>cluster-admin</code> privileges.</p>
+</div>
+<div class="paragraph">
+<p>For non-disruptive checks, both transports behave identically. However, the transport mode is critical when using the <code>--disruptive</code> option. During these tests, the script dispatches the <code>fence</code> command asynchronously using <code>systemd-run</code> or no hup as a fallback. This fire-and-forget method ensures the command completes even if the <code>oc debug</code> session terminates when the node fences.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-collecting-support-data_diagnosing-tnf"><a class="anchor" href="#tnf-collecting-support-data_diagnosing-tnf"></a>Collecting data for Red Hat Support</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>If you cannot resolve the problem with the procedures in this documentation, collect cluster and node data before you restart or replace anything. Recovery actions overwrite the logs and state that support needs to find the root cause.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have SSH access to the control plane nodes.</p>
+</li>
+<li>
+<p>If the API is reachable, you have access to the cluster as a user with the <code>cluster-admin</code> role.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>If the API is reachable, collect a must-gather archive by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc adm must-gather</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>On each control plane node that is reachable, collect a <code>sosreport</code> archive by running the following commands:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>sos report <span class="nt">-k</span> crio.all<span class="o">=</span>on <span class="nt">-k</span> crio.logs<span class="o">=</span>on</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The archive includes the Pacemaker and corosync logs and configuration.</p>
+</div>
+</li>
+<li>
+<p>Save the output of the <code>pcs</code> commands from <a href="../installing_tnf/diagnosing-tnf.html#tnf-gathering-information-node_diagnosing-tnf">Gathering information from a control plane node</a>.</p>
+</li>
+<li>
+<p>Attach the archives and the saved output to your support case.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-choosing-a-recovery-path_diagnosing-tnf"><a class="anchor" href="#tnf-choosing-a-recovery-path_diagnosing-tnf"></a>Choosing a recovery path</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>A two-node OpenShift Container Platform cluster with fencing (TNF) recovers from many failures automatically. Match what your diagnostics show to one row of the following table, wait for the automatic recovery window to pass, and then follow only the procedure in that row.</p>
+</div>
+<div class="paragraph">
+<p>Do not work through the procedures in sequence. Each procedure applies to one scenario, and running a procedure for a different scenario can make recovery harder. In particular, manually restoring corosync quorum applies to exactly one scenario and is not a fallback for other failed recovery attempts.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Recovery times in this table were measured on virtual machines. Real hardware, especially the BMC and firmware start-up, is slower, so allow more time.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If the diagnostics show that fencing is unavailable, for example because the BMC is unreachable or rejects the credentials, repair fencing first. An unavailable fence device blocks automatic recovery in every other scenario.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Recovery paths</caption>
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Diagnostics show</th>
+<th class="tableblock halign-left valign-top">Automatic recovery</th>
+<th class="tableblock halign-left valign-top">Intervene after</th>
+<th class="tableblock halign-left valign-top">Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>PacemakerHealthCheckDegraded</code> condition on the <code>etcd</code> custom resource (CR) is <code>True</code>, but the <code>etcd</code> cluster Operator is not yet <code>Degraded</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. The cluster Operator lags the CR.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">About 10 minutes. This is the delay before the cluster Operator reports <code>Degraded</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read the condition message, and continue gathering information. See <a href="../installing_tnf/monitoring-two-node-fencing.html#tnf-checking-pacemaker-health-status_monitoring-tnf">Checking Pacemaker health status from the API</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One node is <code>OFFLINE</code>, the surviving node is quorate, and the failed node was powered on again</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The node rejoins the cluster.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 minutes after power-on</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installing_tnf/install-post-tnf.html#resolving-a-failed-node-not-rejoining-after-power-on_install-post-tnf">Resolving a failed node not rejoining after power-on</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A node is <code>UNCLEAN (offline)</code> and fencing is in progress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker fences the node through its BMC, and the node restarts.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In testing, fencing completed in 10 seconds, and the cluster was fully healthy about 7 minutes after the fence. Intervene if the node is still <code>UNCLEAN</code> or <code>OFFLINE</code> after 15 minutes.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installing_tnf/install-post-tnf.html#resolving-a-fencing-failure-in-tnf_install-post-tnf">Resolving a fencing failure</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A node was fenced, and <code>etcd</code> is not started on the surviving node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker retries the <code>etcd</code> start.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 minutes. This bounds a single start attempt, and Pacemaker keeps retrying after it.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installing_tnf/install-post-tnf.html#resolving-etcd-not-recovering-on-the-surviving-node_install-post-tnf">Resolving etcd not recovering on the surviving node</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A fence device is unhealthy, for example the BMC is unreachable or returns an HTTP 401 error</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Immediately</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installing_tnf/install-post-tnf.html#troubleshooting-fencing-issues_install-post-tnf">Troubleshooting fencing issues</a>, and <a href="../installing_tnf/operating-a-degraded-tnf.html#updating-fencing-credentials-script_operating-a-degraded-tnf">Updating fencing credentials by using the script</a> if the credentials changed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An update is in progress: the <code>etcd</code> cluster Operator is <code>Progressing</code>, nodes report <code>Healthy=False</code> in turn, and the API returns errors for short periods</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The update completes by itself.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In testing, each node took 11 to 13 minutes, and the whole update 64 to 70 minutes.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the symptoms persist, run the diagnostics again. If a node was fenced during the update, see <a href="../installing_tnf/updating-tnf.html#tnf-recovering-an-update-interrupted-by-fencing_updating-tnf">Recovering from an update interrupted by fencing</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Both nodes lost power, and both can be powered on</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cluster re-forms after both nodes start.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In testing, the cluster was fully healthy about 8 minutes after both nodes were powered on. Intervene if it is not healthy 20 minutes after both nodes are powered on.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installing_tnf/install-post-tnf.html#tnf-recovering-dual-node-power-loss_install-post-tnf">Recovering from dual node power loss in a TNF cluster</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Quorate: No</code>, and only one node can be powered on</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">After you confirm that the other node cannot be restarted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installing_tnf/install-post-tnf.html#tnf-restoring-c-quorum-manual_install-post-tnf">Manually restoring corosync quorum after dual node power loss</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A failed node has unrecoverable hardware</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Immediately</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../installing_tnf/install-post-tnf.html#installation-replacing-control-plane-nodes_install-post-tnf">Replacing control plane nodes in a two-node OpenShift Container Platform cluster with fencing</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>If none of the rows match, or the procedure does not resolve the problem, collect support data before you make further changes. See <a href="../installing_tnf/diagnosing-tnf.html#tnf-collecting-support-data_diagnosing-tnf">Collecting data for Red Hat Support</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1 _additional-resources">
+<h2 id="additional-resources_diagnosing-tnf"><a class="anchor" href="#additional-resources_diagnosing-tnf"></a>Additional resources</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../installing_tnf/monitoring-two-node-fencing.html#monitoring-two-node-fencing">Monitoring a two-node OpenShift cluster with fencing</a></p>
+</li>
+<li>
+<p><a href="../installing_tnf/operating-a-degraded-tnf.html#operating-a-degraded-tnf">Operating a two-node OpenShift cluster with fencing</a></p>
+</li>
+<li>
+<p><a href="../installing_tnf/install-post-tnf.html#installing-post-tnf">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-enterprise';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.net/content/img/Logo-Red_Hat-OpenShift-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+              <p class="text-nowrap">Copyright © 2026 Red Hat, Inc.</p>
+            </div>
+
+
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                    <a id="teconsent"></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+<div id="consent_blackbar" style="z-index: 100; position: fixed"></div>
+
+
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>

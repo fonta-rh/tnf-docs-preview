@@ -1,0 +1,1525 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+
+  <title>Tuning the fencing parameters for a two-node OpenShift cluster with fencing - Installing a Two Node OpenShift Cluster | Installing | OpenShift Container Platform Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://console.redhat.com/openshift" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+      <span>
+        <div class="alert alert-info" role="primary" id="support-info">
+          <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+          </strong>
+        </div>
+      </span>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+          
+            <a href="https://docs.openshift.com/container-platform/Branch Build/welcome/index.html">
+              OpenShift Container Platform
+            </a>
+          
+          <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.19">4.19</option>
+              <option value="4.18">4.18</option>
+              <option value="4.17">4.17</option>
+              <option value="4.16">4.16</option>
+              <option value="4.15">4.15</option>
+              <option value="4.14">4.14</option>
+              <option value="4.13">4.13</option>
+              <option value="4.12">4.12</option>
+              <option value="4.11">4.11</option>
+              <option value="4.10">4.10</option>
+              <option value="4.9">4.9</option>
+              <option value="4.8">4.8</option>
+              <option value="4.7">4.7</option>
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="3.11">3.11</option>
+              <option value="3.10">3.10</option>
+              <option value="3.9">3.9</option>
+              <option value="3.7">3.7</option>
+              <option value="3.6">3.6</option>
+              <option value="3.5">3.5</option>
+              <option value="3.4">3.4</option>
+              <option value="3.3">3.3</option>
+              <option value="3.2">3.2</option>
+              <option value="3.1">3.1</option>
+              <option value="3.0">3.0</option>
+          </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        Installing
+      </li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Installing a Two Node OpenShift Cluster</a></li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html">Two-node with Fencing</a></li>
+      <li class="hidden-xs active">
+        Tuning the fencing parameters for a two-node OpenShift cluster with fencing
+      </li>
+      
+      <span text-align="right" style="float: right !important">
+        <a href="https://github.com/openshift/openshift-docs/commits/enterprise-Branch Build/installing/installing_two_node_cluster/installing_tnf/tuning-fencing-parameters-tnf.adoc"><span class="material-icons-outlined" title="Page history">history</span></a>
+        
+        <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12332330&issuetype=1&components=12367614&priority=4&summary=[enterprise-Branch Build]+Issue+in+file+installing/installing_two_node_cluster/installing_tnf/tuning-fencing-parameters-tnf.adoc">
+          <span class="material-icons-outlined" title="Open an issue">bug_report</span>
+        </a>
+        <a href="javascript: void(0);" onclick="window.print()"><span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span></a>
+        
+        
+      </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-down"></span>Installing</a>
+      <ul id="topicGroup0" class="collapse in list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-0-0"><span id="sgSpan-0-0" class="fa fa-caret-down"></span>&nbsp;Installing a Two Node OpenShift Cluster</a>
+              <ul id="topicSubGroup-0-0" class="nav-tertiary list-unstyled collapse in">
+
+                  <li><a class="" href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Two-Node with Arbiter</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-0-0-1"><span id="ssgSpan-0-0-1" class="fa fa-caret-down"></span>&nbsp;Two-node with Fencing</a>
+                  <ul id="topicSubSubGroup-0-0-1" class="nav-tertiary list-unstyled collapse in">
+
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html" style="padding-left: 70px;">Preparing to install a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/networking-tnf.html" style="padding-left: 70px;">Network configuration for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-tnf.html" style="padding-left: 70px;">Installing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.html" style="padding-left: 70px;">Operating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/updating-tnf.html" style="padding-left: 70px;">Updating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class=" active" href="../../../installing/installing_two_node_cluster/installing_tnf/tuning-fencing-parameters-tnf.html" style="padding-left: 70px;">Tuning the fencing parameters for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/monitoring-two-node-fencing.html" style="padding-left: 70px;">Monitoring a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.html" style="padding-left: 70px;">Diagnosing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-post-tnf.html" style="padding-left: 70px;">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></li>                  </ul>
+                  </li>
+              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Tuning the fencing parameters for a two-node OpenShift cluster with fencing
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#tnf-tuning-fencing-parameters-overview_tuning-fencing-parameters-tnf">Overview of tuning fencing parameters</a></li>
+<li><a href="#tnf-applying-fencing-tuning-preset_tuning-fencing-parameters-tnf">Applying a fencing tuning preset</a></li>
+<li><a href="#tnf-applying-custom-fencing-tuning_tuning-fencing-parameters-tnf">Applying custom fencing tuning values</a></li>
+<li><a href="#tnf-reverting-fencing-tuning_tuning-fencing-parameters-tnf">Reverting fencing tuning to defaults</a></li>
+<li><a href="#tnf-fencing-tuning-parameter-reference_tuning-fencing-parameters-tnf">Fencing tuning parameter reference</a></li>
+<li><a href="#tnf-fencing-tuning-ceo-overwrite-matrix_tuning-fencing-parameters-tnf">Cluster etcd Operator overwrite matrix</a></li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>You can tune fencing parameters if your two-node OpenShift Container Platform cluster experiences unwanted fencing events because of the latency spikes, slow BMC responses, or other timing issues.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-tuning-fencing-parameters-overview_tuning-fencing-parameters-tnf"><a class="anchor" href="#tnf-tuning-fencing-parameters-overview_tuning-fencing-parameters-tnf"></a>Overview of tuning fencing parameters</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can tune fencing parameters in OpenShift Container Platform two-node clusters to address specific operational issues without affecting default settings.</p>
+</div>
+<div class="paragraph">
+<p>Tuning prevents spurious node fencing during normal operations, resolves timeout failures, and improves cluster stability under load. Use preset configurations for common scenarios or customize individual parameters to match your system environment needs.</p>
+</div>
+<div class="paragraph">
+<p>Tune fencing parameters only when you observe specific problems in your cluster. Do not change parameters preemptively. Adjust only the parameter that addresses your observed symptom.</p>
+</div>
+<div class="paragraph">
+<p>You might need to tune parameters in the following scenarios:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Spurious fencing during load spikes</dt>
+<dd>
+<p>Healthy nodes get fenced during <code>MachineConfig</code> rollouts, cluster upgrades, or heavy I/O operations. Use the <code>tolerant-detection</code> preset or increase the Corosync <code>token</code> value.</p>
+</dd>
+<dt class="hdlist1">Slow or unreliable BMC</dt>
+<dd>
+<p>Fence operations time out or fail intermittently. Use the <code>slow-bmc</code> preset or increase the fence agent timeouts.</p>
+</dd>
+<dt class="hdlist1">kubelet stuck after reboot</dt>
+<dd>
+<p>The kubelet start operation times out when waiting for NetworkManager, leaving the resource blocked. Increase the <code>KUBELET_OP_START_TIMEOUT</code> value.</p>
+</dd>
+<dt class="hdlist1">etcd stop failures under load</dt>
+<dd>
+<p>The etcd service takes too long to shut down, which triggers fencing. Increase the <code>ETCD_OP_STOP_TIMEOUT</code> value.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The fencing parameter tuning script generates a <code>MachineConfig</code> resource that deploys a <code>systemd</code> service on both control plane nodes. This service runs <code>pcs</code> commands to apply your chosen parameter values to the Pacemaker and Corosync cluster configuration. Preset configurations override only the parameters relevant to your scenario and leave all other values at their defaults.</p>
+</div>
+<div class="paragraph">
+<p>The <code>MachineConfig</code> resource deploys the following components on each control plane node:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>/etc/fencing-parameter-tuning/values.conf</code></dt>
+<dd>
+<p>This configuration file stores your parameter values.</p>
+</dd>
+<dt class="hdlist1"><code>/usr/local/bin/fencing-parameter-tuning.sh</code></dt>
+<dd>
+<p>This script includes preset configurations for common scenarios and applies the values using <code>pcs</code> commands. Use a preset when your symptom matches a known category, or edit individual parameter values for fine-grained control.</p>
+</dd>
+<dt class="hdlist1"><code>fencing-parameter-tuning.service</code></dt>
+<dd>
+<p>This <code>systemd</code> service runs the <code>fencing-parameter-tuning.sh</code> script after Pacemaker starts on each boot.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The script runs on only one node whose hostname appears alphabetically-first  because Pacemaker synchronizes configuration changes between nodes internally.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The tuning values persist in the Pacemaker cluster configuration independently of the <code>MachineConfig</code> resource. Deleting the <code>MachineConfig</code> resource removes the files and service but does not revert the tuned values.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-applying-fencing-tuning-preset_tuning-fencing-parameters-tnf"><a class="anchor" href="#tnf-applying-fencing-tuning-preset_tuning-fencing-parameters-tnf"></a>Applying a fencing tuning preset</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can apply predefined fencing tuning configurations to resolve some common issues. Each preset adjusts only the parameters relevant to your specific scenario.</p>
+</div>
+<div class="paragraph">
+<p>Some of the common issues are as follows:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>tolerant-detection</code></dt>
+<dd>
+<p>Raise the Corosync token from <code>3000</code> ms to <code>5000</code> ms. Use this preset when nodes are fenced during <code>MachineConfig</code> rollouts, heavy I/O, or network reconfiguration such as the OVS bridge race on IPv6 reboots.</p>
+</dd>
+<dt class="hdlist1"><code>slow-bmc</code></dt>
+<dd>
+<p>Increases fence agent timeouts for BMC hardware where the default values are insufficient, for example HPE ProLiant with iLO. Sets <code>power_timeout=120</code>, <code>shell_timeout=15</code>, <code>login_timeout=15</code>, and <code>retry_on=3</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have access to the cluster as a user with the <code>cluster-admin</code> role.</p>
+</li>
+<li>
+<p>You have the <code>oc</code> CLI tool installed.</p>
+</li>
+<li>
+<p>Both control plane nodes are <code>Ready</code> and all Pacemaker resources are started.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Create a file named <code>apply-fencing-tuning.sh</code> with the following content:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="bash"><span class="c">#!/bin/bash</span>
+<span class="nb">set</span> <span class="nt">-euo</span> pipefail
+
+<span class="nv">COROSYNC_TOKEN</span><span class="o">=</span>3000
+<span class="nv">KUBELET_OP_START_TIMEOUT</span><span class="o">=</span>180s
+<span class="nv">KUBELET_OP_STOP_TIMEOUT</span><span class="o">=</span>100s
+<span class="nv">KUBELET_OP_MONITOR_TIMEOUT</span><span class="o">=</span>100s
+<span class="nv">KUBELET_OP_MONITOR_INTERVAL</span><span class="o">=</span>60s
+<span class="nv">ETCD_OP_STOP_TIMEOUT</span><span class="o">=</span>90s
+<span class="nv">ETCD_OP_START_TIMEOUT</span><span class="o">=</span>600s
+<span class="nv">FENCE_POWER_TIMEOUT</span><span class="o">=</span>25
+<span class="nv">FENCE_SHELL_TIMEOUT</span><span class="o">=</span>3
+<span class="nv">FENCE_LOGIN_TIMEOUT</span><span class="o">=</span>5
+<span class="nv">FENCE_POWER_WAIT</span><span class="o">=</span>0
+<span class="nv">FENCE_RETRY_ON</span><span class="o">=</span>1
+<span class="nv">FENCE_DELAY</span><span class="o">=</span>0
+
+apply_preset_tolerant_detection<span class="o">()</span> <span class="o">{</span> <span class="nv">COROSYNC_TOKEN</span><span class="o">=</span>5000<span class="p">;</span> <span class="o">}</span>
+apply_preset_slow_bmc<span class="o">()</span> <span class="o">{</span>
+  <span class="nv">FENCE_POWER_TIMEOUT</span><span class="o">=</span>120<span class="p">;</span> <span class="nv">FENCE_SHELL_TIMEOUT</span><span class="o">=</span>15
+  <span class="nv">FENCE_LOGIN_TIMEOUT</span><span class="o">=</span>15<span class="p">;</span> <span class="nv">FENCE_RETRY_ON</span><span class="o">=</span>3
+<span class="o">}</span>
+print_presets<span class="o">()</span> <span class="o">{</span>
+  <span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+Available presets:
+  tolerant-detection  Corosync token 3000ms -&gt; 5000ms (load spike tolerance)
+  slow-bmc            Fence agent timeouts for slow BMC hardware (e.g. HPE iLO)
+</span><span class="no">EOF
+</span><span class="o">}</span>
+
+<span class="c"># === ARGUMENT HANDLING ===</span>
+<span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="k">${</span><span class="nv">1</span><span class="k">:-}</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"--preset"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+  </span><span class="nv">PRESET</span><span class="o">=</span><span class="s2">"</span><span class="k">${</span><span class="nv">2</span><span class="k">:-}</span><span class="s2">"</span>
+  <span class="k">if</span> <span class="o">[</span> <span class="nt">-z</span> <span class="s2">"</span><span class="nv">$PRESET</span><span class="s2">"</span> <span class="o">]</span> <span class="o">||</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$PRESET</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"list"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span>print_presets<span class="p">;</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$PRESET</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"list"</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="nb">exit </span>0
+    <span class="nb">echo</span> <span class="s2">"ERROR: --preset requires a name."</span> <span class="o">&gt;</span>&amp;2<span class="p">;</span> <span class="nb">exit </span>1
+  <span class="k">fi
+  case</span> <span class="s2">"</span><span class="nv">$PRESET</span><span class="s2">"</span> <span class="k">in
+    </span>tolerant-detection<span class="p">)</span> apply_preset_tolerant_detection <span class="p">;;</span>
+    slow-bmc<span class="p">)</span> apply_preset_slow_bmc <span class="p">;;</span>
+    <span class="k">*</span><span class="p">)</span> <span class="nb">echo</span> <span class="s2">"ERROR: unknown preset '</span><span class="nv">$PRESET</span><span class="s2">'."</span> <span class="o">&gt;</span>&amp;2<span class="p">;</span> print_presets<span class="p">;</span> <span class="nb">exit </span>1 <span class="p">;;</span>
+  <span class="k">esac</span>
+  <span class="nb">echo</span> <span class="s2">"Using preset: </span><span class="nv">$PRESET</span><span class="s2">"</span>
+<span class="k">elif</span> <span class="o">[</span> <span class="s2">"</span><span class="k">${</span><span class="nv">1</span><span class="k">:-}</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"--revert"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+  </span><span class="nb">echo</span> <span class="s2">"Reverting to default values..."</span>
+  <span class="nv">COROSYNC_TOKEN</span><span class="o">=</span>3000<span class="p">;</span> <span class="nv">KUBELET_OP_START_TIMEOUT</span><span class="o">=</span>180s
+  <span class="nv">KUBELET_OP_STOP_TIMEOUT</span><span class="o">=</span>100s<span class="p">;</span> <span class="nv">KUBELET_OP_MONITOR_TIMEOUT</span><span class="o">=</span>100s
+  <span class="nv">KUBELET_OP_MONITOR_INTERVAL</span><span class="o">=</span>60s<span class="p">;</span> <span class="nv">ETCD_OP_STOP_TIMEOUT</span><span class="o">=</span>90s
+  <span class="nv">ETCD_OP_START_TIMEOUT</span><span class="o">=</span>600s<span class="p">;</span> <span class="nv">FENCE_POWER_TIMEOUT</span><span class="o">=</span>25
+  <span class="nv">FENCE_SHELL_TIMEOUT</span><span class="o">=</span>3<span class="p">;</span> <span class="nv">FENCE_LOGIN_TIMEOUT</span><span class="o">=</span>5
+  <span class="nv">FENCE_POWER_WAIT</span><span class="o">=</span>0<span class="p">;</span> <span class="nv">FENCE_RETRY_ON</span><span class="o">=</span>1<span class="p">;</span> <span class="nv">FENCE_DELAY</span><span class="o">=</span>0
+<span class="k">fi
+
+if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$COROSYNC_TOKEN</span><span class="s2">"</span> <span class="nt">-lt</span> 3000 <span class="o">]</span> <span class="o">||</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$COROSYNC_TOKEN</span><span class="s2">"</span> <span class="nt">-gt</span> 10000 <span class="o">]</span><span class="p">;</span> <span class="k">then
+  </span><span class="nb">echo</span> <span class="s2">"ERROR: COROSYNC_TOKEN=</span><span class="nv">$COROSYNC_TOKEN</span><span class="s2"> outside safe range (3000-10000ms)."</span> <span class="o">&gt;</span>&amp;2
+  <span class="nb">exit </span>1
+<span class="k">fi
+</span><span class="nb">command</span> <span class="nt">-v</span> oc <span class="o">&gt;</span>/dev/null 2&gt;&amp;1 <span class="o">||</span> <span class="o">{</span> <span class="nb">echo</span> <span class="s2">"ERROR: oc not found in PATH."</span> <span class="o">&gt;</span>&amp;2<span class="p">;</span> <span class="nb">exit </span>1<span class="p">;</span> <span class="o">}</span>
+oc <span class="nb">whoami</span> <span class="o">&gt;</span>/dev/null 2&gt;&amp;1 <span class="o">||</span> <span class="o">{</span> <span class="nb">echo</span> <span class="s2">"ERROR: not logged in. Run 'oc login' first."</span> <span class="o">&gt;</span>&amp;2<span class="p">;</span> <span class="nb">exit </span>1<span class="p">;</span> <span class="o">}</span>
+
+<span class="nv">VALUES_CONF</span><span class="o">=</span><span class="s2">"COROSYNC_TOKEN=</span><span class="k">${</span><span class="nv">COROSYNC_TOKEN</span><span class="k">}</span><span class="s2">
+KUBELET_OP_START_TIMEOUT=</span><span class="k">${</span><span class="nv">KUBELET_OP_START_TIMEOUT</span><span class="k">}</span><span class="s2">
+KUBELET_OP_STOP_TIMEOUT=</span><span class="k">${</span><span class="nv">KUBELET_OP_STOP_TIMEOUT</span><span class="k">}</span><span class="s2">
+KUBELET_OP_MONITOR_TIMEOUT=</span><span class="k">${</span><span class="nv">KUBELET_OP_MONITOR_TIMEOUT</span><span class="k">}</span><span class="s2">
+KUBELET_OP_MONITOR_INTERVAL=</span><span class="k">${</span><span class="nv">KUBELET_OP_MONITOR_INTERVAL</span><span class="k">}</span><span class="s2">
+ETCD_OP_STOP_TIMEOUT=</span><span class="k">${</span><span class="nv">ETCD_OP_STOP_TIMEOUT</span><span class="k">}</span><span class="s2">
+ETCD_OP_START_TIMEOUT=</span><span class="k">${</span><span class="nv">ETCD_OP_START_TIMEOUT</span><span class="k">}</span><span class="s2">
+FENCE_POWER_TIMEOUT=</span><span class="k">${</span><span class="nv">FENCE_POWER_TIMEOUT</span><span class="k">}</span><span class="s2">
+FENCE_SHELL_TIMEOUT=</span><span class="k">${</span><span class="nv">FENCE_SHELL_TIMEOUT</span><span class="k">}</span><span class="s2">
+FENCE_LOGIN_TIMEOUT=</span><span class="k">${</span><span class="nv">FENCE_LOGIN_TIMEOUT</span><span class="k">}</span><span class="s2">
+FENCE_POWER_WAIT=</span><span class="k">${</span><span class="nv">FENCE_POWER_WAIT</span><span class="k">}</span><span class="s2">
+FENCE_RETRY_ON=</span><span class="k">${</span><span class="nv">FENCE_RETRY_ON</span><span class="k">}</span><span class="s2">
+FENCE_DELAY=</span><span class="k">${</span><span class="nv">FENCE_DELAY</span><span class="k">}</span><span class="s2">"</span>
+
+<span class="nv">TUNING_SCRIPT</span><span class="o">=</span><span class="s1">'#!/bin/bash
+set -euo pipefail
+source /etc/fencing-parameter-tuning/values.conf
+MY_HOST=$(hostname)
+PEER_HOST=$(pcs status nodes 2&gt;/dev/null | grep " Online:" | tr '</span><span class="s2">"'"</span><span class="s1">' '</span><span class="s2">"'"</span><span class="s1">' '</span><span class="s2">"'"</span><span class="s1">'\n'</span><span class="s2">"'"</span><span class="s1">' | \
+  grep -v "Online:\|^$" | grep -v "^${MY_HOST}$" | sort | head -1)
+if [ -n "$PEER_HOST" ] &amp;&amp; [ "$MY_HOST" \&gt; "$PEER_HOST" ]; then
+  echo "Not the primary node, skipping."; exit 0
+fi
+pcs_retry() {
+  for i in 1 2 3; do
+    if "$@"; then return 0; fi; echo "Retry $i/3..."; sleep 5
+  done; return 1
+}
+if [ "$COROSYNC_TOKEN" -lt 3000 ] || [ "$COROSYNC_TOKEN" -gt 10000 ]; then
+  echo "ERROR: token out of range"; exit 1
+fi
+FENCE_TYPE=$(pcs stonith config | grep "class=stonith type=" | \
+  awk -F"type=" "{print \$2}" | tr -d ")" | head -1)
+pcs_retry pcs cluster config update totem token="${COROSYNC_TOKEN}"
+pcs_retry pcs resource update kubelet op start \
+  timeout="${KUBELET_OP_START_TIMEOUT}" start-delay=15s
+pcs_retry pcs resource update kubelet op stop \
+  timeout="${KUBELET_OP_STOP_TIMEOUT}"
+pcs_retry pcs resource update kubelet op monitor \
+  timeout="${KUBELET_OP_MONITOR_TIMEOUT}" interval="${KUBELET_OP_MONITOR_INTERVAL}"
+pcs_retry pcs resource update etcd op stop timeout="${ETCD_OP_STOP_TIMEOUT}"
+pcs_retry pcs resource update etcd op start timeout="${ETCD_OP_START_TIMEOUT}"
+for SID in $(pcs stonith config | grep "^Resource:" | awk "{print \$2}"); do
+  if pcs stonith describe "$FENCE_TYPE" | grep -q "^  power_timeout"; then
+    pcs_retry pcs stonith update "$SID" power_timeout="${FENCE_POWER_TIMEOUT}" \
+      shell_timeout="${FENCE_SHELL_TIMEOUT}" login_timeout="${FENCE_LOGIN_TIMEOUT}" \
+      power_wait="${FENCE_POWER_WAIT}" retry_on="${FENCE_RETRY_ON}" delay="${FENCE_DELAY}"
+  fi
+done
+echo "Fencing parameter tuning applied successfully."'</span>
+
+<span class="nv">VALUES_B64</span><span class="o">=</span><span class="si">$(</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$VALUES_CONF</span><span class="s2">"</span> | <span class="nb">base64</span> | <span class="nb">tr</span> <span class="nt">-d</span> <span class="s1">'\n'</span><span class="si">)</span>
+<span class="nv">SCRIPT_B64</span><span class="o">=</span><span class="si">$(</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$TUNING_SCRIPT</span><span class="s2">"</span> | <span class="nb">base64</span> | <span class="nb">tr</span> <span class="nt">-d</span> <span class="s1">'\n'</span><span class="si">)</span>
+
+<span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">MCEOF</span><span class="sh"> | oc apply -f -
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfig
+metadata:
+  name: 99-fencing-parameter-tuning
+  labels:
+    machineconfiguration.openshift.io/role: master
+spec:
+  config:
+    ignition:
+      version: 3.5.0
+    systemd:
+      units:
+        - name: fencing-parameter-tuning.service
+          enabled: true
+          contents: |
+            [Unit]
+            Description=Apply fencing parameter tuning for TNF clusters
+            After=pacemaker.service
+            Requires=pacemaker.service
+            StartLimitIntervalSec=300
+            StartLimitBurst=5
+            [Service]
+            Type=oneshot
+            ExecStart=/usr/local/bin/fencing-parameter-tuning.sh
+            RemainAfterExit=yes
+            TimeoutStartSec=120
+            Restart=on-failure
+            RestartSec=30
+            [Install]
+            WantedBy=multi-user.target
+    storage:
+      files:
+        - path: /etc/fencing-parameter-tuning/values.conf
+          mode: 0644
+          overwrite: true
+          contents:
+            source: "data:text/plain;charset=utf-8;base64,</span><span class="k">${</span><span class="nv">VALUES_B64</span><span class="k">}</span><span class="sh">"
+        - path: /usr/local/bin/fencing-parameter-tuning.sh
+          mode: 0755
+          overwrite: true
+          contents:
+            source: "data:text/plain;charset=utf-8;base64,</span><span class="k">${</span><span class="nv">SCRIPT_B64</span><span class="k">}</span><span class="sh">"
+</span><span class="no">MCEOF
+
+</span><span class="nb">echo</span> <span class="s2">"MachineConfig applied. MCO will roll out to both master nodes (~10-15 min)."</span>
+<span class="nb">echo</span> <span class="s2">"Monitor: oc get mcp master -w"</span>
+<span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="k">${</span><span class="nv">1</span><span class="k">:-}</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"--revert"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+  </span><span class="nb">echo</span> <span class="s2">"After rollout, remove: oc delete mc 99-fencing-parameter-tuning"</span>
+<span class="k">fi</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Make the script executable by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">chmod</span> +x apply-fencing-tuning.sh</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List the available presets by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>./apply-fencing-tuning.sh <span class="nt">--preset</span> list</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Apply the preset that matches your scenario by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>./apply-fencing-tuning.sh <span class="nt">--preset</span> &lt;preset_name&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;preset_name&gt;</code> with <code>tolerant-detection</code> or <code>slow-bmc</code>.</p>
+</div>
+</li>
+<li>
+<p>Wait for the Machine Config Operator (MCO) to roll out the change to both control plane nodes. This process takes approximately 10-15 minutes and reboots each node sequentially.</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get mcp master <span class="nt">-w</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wait until <code>UPDATED</code> is <code>True</code> and <code>UPDATING</code> is <code>False</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Verify that both nodes are <code>Ready</code> by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get nodes</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>If you applied the <code>tolerant-detection</code> preset, verify the Corosync token value by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;master-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host pcs cluster config show | <span class="nb">grep </span>token</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output shows <code>token: 5000</code>.</p>
+</div>
+</li>
+<li>
+<p>If you applied the <code>slow-bmc</code> preset, verify the fence agent timeouts by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">oc debug node/&lt;master-node&gt;</span><span class="w"> </span><span class="nt">--</span> <span class="nb">chroot</span> /host pcs stonith config <span class="se">\</span>
+  | <span class="nb">grep</span> <span class="nt">-E</span> <span class="s1">'Resource:|[[:space:]]+(power_timeout|shell_timeout|login_timeout|power_wait|retry_on|delay)='</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output shows <code>power_timeout=120</code>, <code>shell_timeout=15</code>, <code>login_timeout=15</code>, and <code>retry_on=3</code>.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-applying-custom-fencing-tuning_tuning-fencing-parameters-tnf"><a class="anchor" href="#tnf-applying-custom-fencing-tuning_tuning-fencing-parameters-tnf"></a>Applying custom fencing tuning values</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>If your scenario does not match a preset, you can edit individual parameter values in the <code>apply-fencing-tuning.sh</code> script. Change only the parameters that address your observed symptom.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have access to the cluster as a user with the <code>cluster-admin</code> role.</p>
+</li>
+<li>
+<p>You have the <code>oc</code> CLI tool installed.</p>
+</li>
+<li>
+<p>Both control plane nodes are in the <code>Ready</code> state and all Pacemaker resources are started.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Save the <code>apply-fencing-tuning.sh</code> script to a local file.</p>
+</li>
+<li>
+<p>Open the script in a text editor and modify the values in the <code>DEFAULT VALUES</code> section at the top of the script. For example, to increase the Corosync token to <code>6000</code> ms and the etcd stop timeout to <code>120</code> seconds:</p>
+<div class="listingblock">
+<div class="title">Example</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="bash"><span class="nv">COROSYNC_TOKEN</span><span class="o">=</span>6000
+
+<span class="nv">ETCD_OP_STOP_TIMEOUT</span><span class="o">=</span>120s</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For valid ranges and fencing risk for each parameter, see "Fencing tuning parameter reference".</p>
+</div>
+</li>
+<li>
+<p>Run the script by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>./apply-fencing-tuning.sh</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Wait for the Machine Config Operator (MCO) to roll out the change to both control plane nodes:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get mcp master <span class="nt">-w</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wait until <code>UPDATED</code> is <code>True</code> and <code>UPDATING</code> is <code>False</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Verify the Corosync token value by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;master-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host pcs cluster config show | <span class="nb">grep </span>token</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify the resource agent timeouts for kubelet by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;master-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host pcs resource config kubelet</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify the resource agent timeouts for etcd by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;master-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host pcs resource config etcd</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify the fence agent timeouts by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;master-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host pcs stonith config</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>To change values after the initial application, edit the script with new values and run it again. The MCO detects the change and rolls out a new update.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-reverting-fencing-tuning_tuning-fencing-parameters-tnf"><a class="anchor" href="#tnf-reverting-fencing-tuning_tuning-fencing-parameters-tnf"></a>Reverting fencing tuning to defaults</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can restore fencing parameters to their default values when removing custom tuning from your two-node OpenShift Container Platform cluster. This ensures all changes are properly reverted before deletion.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not run <code>oc delete mc 99-fencing-parameter-tuning</code> without reverting first. Deleting the <code>MachineConfig</code> resource removes the tuning service but does not undo the Pacemaker changes. The tuned values remain active in the cluster configuration.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have access to the cluster as a user with the <code>cluster-admin</code> role.</p>
+</li>
+<li>
+<p>You have the <code>oc</code> CLI tool installed.</p>
+</li>
+<li>
+<p>The fencing parameter tuning <code>MachineConfig</code> resource is currently applied.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Run the <code>apply-fencing-tuning.sh</code> script with the <code>--revert</code> flag by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>./apply-fencing-tuning.sh <span class="nt">--revert</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For more information about the content of the <code>apply-fencing-tuning.sh</code> script, see "Applying a fencing tuning preset".</p>
+</div>
+</li>
+<li>
+<p>Wait for the Machine Config Operator (MCO) to roll out the default values to both control plane nodes by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get mcp master <span class="nt">-w</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Wait until <code>UPDATED</code> is <code>True</code> and <code>UPDATING</code> is <code>False</code>.</p>
+</div>
+</li>
+<li>
+<p>After the rollout completes, delete the <code>MachineConfig</code> resource by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc delete mc 99-fencing-parameter-tuning</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Wait for the MCO to roll out the deletion:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get mcp master <span class="nt">-w</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Verify that the Corosync token is back to the default value by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc debug node/&lt;master-node&gt; <span class="nt">--</span> <span class="nb">chroot</span> /host pcs cluster config show | <span class="nb">grep </span>token</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output shows <code>token: 3000</code>.</p>
+</div>
+</li>
+<li>
+<p>Verify that both nodes are in the <code>Ready</code> state by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get nodes</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-fencing-tuning-parameter-reference_tuning-fencing-parameters-tnf"><a class="anchor" href="#tnf-fencing-tuning-parameter-reference_tuning-fencing-parameters-tnf"></a>Fencing tuning parameter reference</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can refer the fencing parameters that you can tune, their default values, and which settings pose the highest risk of triggering unnecessary node fencing.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Corosync parameters</caption>
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0002%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Safe range</th>
+<th class="tableblock halign-left valign-top">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>COROSYNC_TOKEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3000-10000 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long before a silent node is declared dead and fenced. Lower values provide faster detection but a higher risk of false positives. Higher values are more tolerant of load spikes but slower to detect actual failures.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The token value and resource agent timeouts are independent. Changing the token does not require changing etcd or kubelet timeouts.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Kubelet resource agent parameters</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Fencing risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KUBELET_OP_START_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">180s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. Start failure blocks the resource and requires <code>pcs resource cleanup</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KUBELET_OP_STOP_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Direct.</strong> Stop failure always triggers fencing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KUBELET_OP_MONITOR_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indirect. Monitor failure triggers recovery, which runs stop then start.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KUBELET_OP_MONITOR_INTERVAL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. Controls health check frequency.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Etcd resource agent parameters</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Fencing risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ETCD_OP_STOP_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">90s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Direct.</strong> Stop failure always triggers fencing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ETCD_OP_START_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">600s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. Start failure blocks the resource and requires <code>pcs resource cleanup</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The fence agent parameter values depend on your BMC hardware. Test your fence agent response times before setting these values by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>fence_&lt;<span class="nb">type</span><span class="o">&gt;</span> <span class="nt">-a</span> &lt;bmc_ip&gt; <span class="nt">-l</span> &lt;user&gt; <span class="nt">-p</span> &lt;pass&gt; <span class="nt">-o</span> status</code></pre>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 4. Fence agent parameters</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FENCE_POWER_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wait for BMC to confirm power state change after ON/OFF.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FENCE_SHELL_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wait for BMC to respond to a command.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FENCE_LOGIN_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wait for BMC login prompt after connecting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FENCE_POWER_WAIT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wait after toggling power before checking new state.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FENCE_RETRY_ON</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of power-on retry attempts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FENCE_DELAY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fixed wait before executing the fence action.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not modify <code>pcmk_delay_base</code>. This parameter is managed by the cluster etcd Operator with different values per node to control the fencing race. Changing it can cause both nodes to fence simultaneously.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>You must tune the following parameters that can cause fencing:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>COROSYNC_TOKEN</code>: Corosync heartbeat expiry triggers fencing.</p>
+</li>
+<li>
+<p><code>KUBELET_OP_STOP_TIMEOUT</code>: Stop failure always triggers fencing.</p>
+</li>
+<li>
+<p><code>ETCD_OP_STOP_TIMEOUT</code>: Stop failure triggers fencing with cascade risk on clone-wide operations.</p>
+</li>
+<li>
+<p><code>Fence agent timeouts</code>: Slow or failed fencing blocks cluster recovery.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You can tune the following parameters only for stuck resources which cannot cause fencing:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>KUBELET_OP_START_TIMEOUT</code>: Start failure blocks resource and requires <code>pcs resource cleanup</code>.</p>
+</li>
+<li>
+<p><code>ETCD_OP_START_TIMEOUT</code>: Start failure blocks resource and requires <code>pcs resource cleanup</code>.</p>
+</li>
+<li>
+<p><code>KUBELET_OP_MONITOR_TIMEOUT</code>: Monitor failure triggers recovery, which runs stop then start.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-fencing-tuning-ceo-overwrite-matrix_tuning-fencing-parameters-tnf"><a class="anchor" href="#tnf-fencing-tuning-ceo-overwrite-matrix_tuning-fencing-parameters-tnf"></a>Cluster etcd Operator overwrite matrix</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can observe which fencing parameters persist after the cluster etcd Operator reconciles, such as during credential changes or Operator restarts.</p>
+</div>
+<div class="paragraph">
+<p>The cluster etcd Operator manages initial Pacemaker configuration. The following table shows which tuned parameters survive Operator reconciliation:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Category</th>
+<th class="tableblock halign-left valign-top">Parameters</th>
+<th class="tableblock halign-left valign-top">Safe from Operator?</th>
+<th class="tableblock halign-left valign-top">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Corosync</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>token</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Operator never sets Corosync totem values. Tuning survives job re-runs and node replacement.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubelet resource operations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>start</code>, <code>stop</code>, <code>monitor</code> timeouts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Operator creates the kubelet resource once. Operation timeouts set by using <code>pcs resource update</code> are not overwritten by subsequent Operator runs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Etcd resource operations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>start</code>, <code>stop</code> timeouts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Same behavior as kubelet. Created once and guarded by a presence check.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">STONITH fence agent</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>power_timeout</code>, <code>shell_timeout</code>, <code>login_timeout</code>, <code>power_wait</code>, <code>retry_on</code>, <code>delay</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>pcs stonith update</code> command only modifies specified attributes. The Operator does not set these values.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">STONITH <code>pcmk_delay_base</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>No</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Operator sets different values per node, for example <code>10s</code> and <code>1s</code>, to control the fencing race. A fencing credential change triggers the Operator to re-run and reset these values. Do not modify this parameter.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-enterprise';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.net/content/img/Logo-Red_Hat-OpenShift-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+              <p class="text-nowrap">Copyright © 2026 Red Hat, Inc.</p>
+            </div>
+
+
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                    <a id="teconsent"></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+<div id="consent_blackbar" style="z-index: 100; position: fixed"></div>
+
+
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>

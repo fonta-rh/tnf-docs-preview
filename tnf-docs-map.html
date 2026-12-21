@@ -1,0 +1,336 @@
+<title>TNF Docs Endgame Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; topic-map trees as stacked bands; diagnose→route flow as 3 stages that stack on phones */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #16202b;
+  --muted: #5b6876;
+  --line: #d9dee5;
+  --accent: #0b6e79;
+  --accent-soft: #e2f1f2;
+  --done: #2f7d4f;   --done-bg: #e3f2e8;
+  --wip: #9a6100;    --wip-bg: #fbefd9;
+  --todo: #2c5fa8;   --todo-bg: #e3ecf8;
+  --block: #b3261e;  --block-bg: #fbe5e3;
+  --other: #6a4c93;  --other-bg: #eee7f6;
+  --new: #0b6e79;    --new-bg: #dcf0f1;
+  --gone: #8a939d;
+  --f-display: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Red Hat Text", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151c; --surface: #18212b; --ink: #e4e9ef; --muted: #98a4b1; --line: #2c3743;
+  --accent: #5cc4cf; --accent-soft: #163338;
+  --done: #7fcf9c; --done-bg: #183324; --wip: #f0b65a; --wip-bg: #3a2c12;
+  --todo: #8db4ee; --todo-bg: #1a2a42; --block: #f0918a; --block-bg: #3d1b19;
+  --other: #c3a6ea; --other-bg: #2c2140; --new: #5cc4cf; --new-bg: #143236; --gone: #6d7783;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f151c; --surface: #18212b; --ink: #e4e9ef; --muted: #98a4b1; --line: #2c3743;
+  --accent: #5cc4cf; --accent-soft: #163338;
+  --done: #7fcf9c; --done-bg: #183324; --wip: #f0b65a; --wip-bg: #3a2c12;
+  --todo: #8db4ee; --todo-bg: #1a2a42; --block: #f0918a; --block-bg: #3d1b19;
+  --other: #c3a6ea; --other-bg: #2c2140; --new: #5cc4cf; --new-bg: #143236; --gone: #6d7783;
+  color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+main { max-width: 1080px; margin: 0 auto; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; font-weight: 700; }
+h2 { font-size: 1.4rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--f-mono); font-size: .86em; }
+.eyebrow { font: 600 .72rem/1 var(--f-body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+section { display: grid; gap: 18px; min-width: 0; }
+header { display: grid; gap: 10px; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 4px; font: 500 .72rem/1 var(--f-mono); padding: 3px 6px; border-radius: 4px; white-space: nowrap; border: 1px solid transparent; }
+.c-done { color: var(--done); background: var(--done-bg); }
+.c-wip { color: var(--wip); background: var(--wip-bg); }
+.c-todo { color: var(--todo); background: var(--todo-bg); }
+.c-block { color: var(--block); background: var(--block-bg); }
+.c-other { color: var(--other); background: var(--other-bg); }
+.c-ext { color: var(--muted); border-color: var(--line); }
+.tag { font: 600 .66rem/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 3px; white-space: nowrap; }
+.t-new { color: var(--new); background: var(--new-bg); }
+.t-moved { color: var(--todo); background: var(--todo-bg); }
+.t-merged { color: var(--wip); background: var(--wip-bg); }
+.t-split { color: var(--other); background: var(--other-bg); }
+.t-keep { color: var(--muted); border: 1px solid var(--line); }
+.t-gone { color: var(--block); background: var(--block-bg); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .82rem; color: var(--muted); align-items: center; }
+.legend span.grp { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* topic map trees */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 820px) { .compare { grid-template-columns: 1fr; } }
+.tree { display: grid; gap: 10px; min-width: 0; }
+.asm { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.asm > .hd { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.asm > .hd .n { font: 500 .75rem var(--f-mono); color: var(--muted); }
+.asm > .hd h3 { flex: 1 1 200px; font-size: .95rem; }
+.asm.dim { opacity: .62; }
+.asm.dim > .hd { border-bottom: 0; }
+.asm.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.asm.focus > .hd { background: var(--accent-soft); }
+ul.mods { list-style: none; margin: 0; padding: 6px 0; }
+ul.mods li { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 4px 14px; font-size: .86rem; }
+ul.mods li .nm { flex: 1 1 180px; min-width: 0; }
+ul.mods li.sub { padding-left: 32px; }
+ul.mods li.grp { font: 600 .72rem var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
+ul.mods li.dup .nm { text-decoration: underline wavy var(--block) 1px; text-underline-offset: 3px; }
+ul.mods li.gone .nm { color: var(--gone); text-decoration: line-through; }
+.note { font-size: .82rem; color: var(--muted); padding: 0 14px 10px; }
+
+/* flow */
+.flow { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+@media (max-width: 820px) { .flow { grid-template-columns: 1fr; } }
+.stage { padding: 16px; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--line); min-width: 0; }
+.stage:last-child { border-right: 0; }
+@media (max-width: 820px) { .stage { border-right: 0; border-bottom: 1px solid var(--line); } .stage:last-child { border-bottom: 0; } }
+.stage > .eyebrow { margin-bottom: 2px; }
+.box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: .86rem; display: grid; gap: 4px; background: var(--bg); }
+.box b { font-weight: 600; }
+.box .mono { color: var(--muted); font-size: .76rem; word-break: break-word; }
+.box.q { border-style: dashed; border-color: var(--accent); background: var(--accent-soft); }
+.route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; font-size: .84rem; }
+.route .sig { font-family: var(--f-mono); font-size: .76rem; color: var(--muted); }
+.route .arrow { color: var(--accent); font-weight: 600; font-size: .74rem; text-align: center; max-width: 9em; }
+.route .to { font-weight: 600; }
+.route + .route { border-top: 1px dashed var(--line); padding-top: 8px; }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; min-width: 640px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .72rem var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td .mono { word-break: break-word; }
+
+/* questions */
+ol.qs { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; max-width: 78ch; }
+ol.qs li::marker { font-family: var(--f-display); font-weight: 700; color: var(--accent); }
+ol.qs b { font-weight: 600; }
+.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; max-width: 78ch; display: grid; gap: 6px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">OCPEDGE-2712 · TNF GA Docs Refactor · working map, 2026-11-04</div>
+  <h1>TNF docs: today vs. endgame</h1>
+  <p class="muted">Where every TNF docs module lives on upstream <code>main</code> (Nov 3, 2026), where each epic ticket's content lands, and a proposed end state built around OCPEDGE-3051's "diagnose first, then route to a procedure" flow. The "Endgame" column is the design agreed on 2026-11-04, kept as recorded then.</p>
+  <div class="legend">
+    <span class="grp">Ticket: <span class="chip c-done">done</span><span class="chip c-wip">in progress</span><span class="chip c-todo">to do</span><span class="chip c-block">blocked</span><span class="chip c-other">other owner</span><span class="chip c-ext">other epic</span></span>
+    <span class="grp">Change: <span class="tag t-new">new</span><span class="tag t-moved">moved</span><span class="tag t-merged">merged</span><span class="tag t-split">split</span><span class="tag t-keep">keep</span><span class="tag t-gone">retired</span></span>
+  </div>
+  <div class="callout">
+    <b>2026-12-21: the endgame is built (OCPEDGE-3203).</b>
+    <span>Rendered preview: <a href="preview/installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html">TNF docs preview</a>. Rebuild with <code>./build-preview.sh</code> from the project directory; it renders the committed HEAD of the <code>ocpedge-3203-tnf-assembly</code> worktree.</span>
+    <span>As built, the endgame differs from this map in a few places; the current structure is in <a href="tnf-docs-endgame.html">tnf-docs-endgame.html</a>.</span>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">1 · Topic map, side by side</div>
+  <h2>Two-node with Fencing section</h2>
+  <p class="muted">Left: what ships today. Wavy underline = content duplicated in another module. Right: the proposed end state. Install-side assemblies are dimmed because the restructure barely touches them.</p>
+  <div class="compare">
+    <!-- TODAY -->
+    <div class="tree">
+      <h3>Today (upstream main)</h3>
+      <div class="asm dim"><div class="hd"><span class="n">1</span><h3>Preparing to install</h3><span class="chip c-done">1340</span><span class="chip c-done">3055</span></div></div>
+      <div class="asm dim"><div class="hd"><span class="n">–</span><h3>Networking for TNF (not yet published)</h3><span class="chip c-done">2809</span></div></div>
+      <div class="asm dim"><div class="hd"><span class="n">2</span><h3>Installing</h3></div></div>
+      <div class="asm">
+        <div class="hd"><span class="n">3</span><h3>Operating a degraded cluster</h3></div>
+        <ul class="mods">
+          <li class="grp">Concepts</li>
+          <li><span class="nm">Degradation causes · failure sequence · Pacemaker behavior · tainting · CO stability · capabilities · prohibited ops</span></li>
+          <li class="grp">Procedures</li>
+          <li class="dup"><span class="nm">Recovering a failed TNF node</span></li>
+          <li class="dup"><span class="nm">Verifying TNF cluster state</span></li>
+          <li class="dup"><span class="nm">Resolving a fencing failure</span></li>
+          <li class="dup"><span class="nm">Resolving etcd not recovering on survivor</span></li>
+          <li><span class="nm">Resolving node not rejoining after power-on</span></li>
+        </ul>
+      </div>
+      <div class="asm">
+        <div class="hd"><span class="n">4</span><h3>Monitoring</h3><span class="chip c-ext">2709</span></div>
+        <ul class="mods"><li><span class="nm">Overview · metrics reference · alerts reference</span></li></ul>
+      </div>
+      <div class="asm">
+        <div class="hd"><span class="n">5</span><h3>Post-installation troubleshooting and recovery</h3></div>
+        <ul class="mods">
+          <li class="dup"><span class="nm">Fencing credential management · update script · troubleshooting updates</span><span class="chip c-done">OCPBUGS-100116</span></li>
+          <li class="dup"><span class="nm">Manual recovery (444-line monolith, 5 scenarios, diagnostics inside scenario 2)</span><span class="chip c-other">2455</span></li>
+          <li><span class="nm">Replacing control plane nodes</span></li>
+          <li class="dup"><span class="nm">Verifying etcd health</span></li>
+          <li><span class="nm">Fencing validator (6 modules)</span></li>
+        </ul>
+        <div class="note">Pending on forks: 3053 adds manual fencing verification + troubleshooting fencing issues here; 3055 adds an SSH note.</div>
+      </div>
+      <div class="asm dim"><div class="hd"><span class="n">6</span><h3>Tuning fencing parameters</h3></div></div>
+    </div>
+
+    <!-- ENDGAME -->
+    <div class="tree">
+      <h3>Endgame (proposal)</h3>
+      <div class="asm dim"><div class="hd"><span class="n">1</span><h3>Preparing to install</h3><span class="tag t-keep">keep</span></div></div>
+      <div class="asm dim"><div class="hd"><span class="n">2</span><h3>Networking for TNF</h3><span class="chip c-done">2809</span></div></div>
+      <div class="asm dim"><div class="hd"><span class="n">3</span><h3>Installing</h3><span class="tag t-keep">keep</span></div></div>
+      <div class="asm">
+        <div class="hd"><span class="n">4</span><h3>Operating a TNF cluster</h3><span class="tag t-moved">retitled</span></div>
+        <ul class="mods">
+          <li><span class="nm">Degraded-operation concepts (all 7, unchanged)</span><span class="tag t-keep">keep</span></li>
+          <li><span class="nm">Day-2: Updating a TNF cluster (own assembly <code>updating-tnf</code>)</span><span class="tag t-new">new</span><span class="chip c-wip">3054</span></li>
+          <li><span class="nm">Day-2: Managing fencing credentials (routine rotation)</span><span class="tag t-moved">moved</span></li>
+          <li><span class="nm">Day-2: Tuning fencing parameters</span><span class="tag t-moved">moved</span></li>
+        </ul>
+        <div class="note">Only concepts and day-2 tasks. Every "something is broken" procedure moves to 6 or 7.</div>
+      </div>
+      <div class="asm">
+        <div class="hd"><span class="n">5</span><h3>Monitoring</h3></div>
+        <ul class="mods">
+          <li><span class="nm">Overview · metrics · alerts</span><span class="tag t-keep">keep</span></li>
+          <li class="sub"><span class="nm">Each alert gets a "next step" link into 6</span><span class="tag t-new">new</span></li>
+          <li><span class="nm">Interpreting Pacemaker health status (current PacemakerCluster CR, etcd CR conditions, 10-min CO lag, condition map)</span><span class="tag t-new">new</span><span class="chip c-todo">3052</span></li>
+        </ul>
+      </div>
+      <div class="asm focus">
+        <div class="hd"><span class="n">6</span><h3>Diagnosing a TNF cluster</h3><span class="tag t-new">new assembly</span><span class="chip c-wip">3051</span></div>
+        <ul class="mods">
+          <li class="grp">6.1 Gathering information</li>
+          <li class="sub"><span class="nm">Phase 1: API checks (CO, etcd CR, TNF jobs, PacemakerCluster one-liners)</span><span class="tag t-new">new</span><span class="chip c-wip">3051</span></li>
+          <li class="sub"><span class="nm">Phase 2: node checks (<code>pcs status</code>, quorum, stonith, <code>pacemaker.log</code>)</span><span class="tag t-new">new</span><span class="chip c-wip">3051</span></li>
+          <li class="sub"><span class="nm">Checking fencing status manually</span><span class="tag t-moved">moved</span><span class="chip c-done">3053</span></li>
+          <li class="sub"><span class="nm">Running the fencing validator</span><span class="tag t-moved">moved</span></li>
+          <li class="sub"><span class="nm">Collecting data for support (must-gather, sosreport)</span><span class="tag t-new">new</span></li>
+          <li class="grp">6.2 Choosing a recovery path</li>
+          <li class="sub"><span class="nm">Symptom → procedure table (links into 7)</span><span class="tag t-new">new</span><span class="chip c-wip">3051</span></li>
+        </ul>
+      </div>
+      <div class="asm focus">
+        <div class="hd"><span class="n">7</span><h3>Troubleshooting and recovery</h3><span class="tag t-moved">retitled, ID kept</span><span class="chip c-wip">3051</span></div>
+        <ul class="mods">
+          <li class="grp">7.1 Recovery procedures</li>
+          <li class="sub"><span class="nm">Fencing problems: fencing failure · bad credentials · fencing issues</span><span class="tag t-merged">merged</span><span class="chip c-done">3053</span></li>
+          <li class="sub"><span class="nm">One node down: automatic recovery · etcd stuck on survivor · node won't rejoin</span><span class="tag t-merged">merged</span></li>
+          <li class="sub"><span class="nm">Both nodes lost power, both bootable</span><span class="tag t-split">split</span><span class="chip c-wip">3051</span></li>
+          <li class="sub"><span class="nm">Restoring corosync quorum (one node bootable)</span><span class="tag t-split">split</span><span class="chip c-other">2455 · Doug</span></li>
+          <li class="sub"><span class="nm">Replacing a control plane node (existing text)</span><span class="tag t-moved">placed</span></li>
+          <li class="grp">7.2 Verifying the cluster after recovery</li>
+          <li class="sub"><span class="nm">etcd health + cluster state, one module</span><span class="tag t-merged">merged</span></li>
+        </ul>
+        <div class="note">File stays <code>install-post-tnf.adoc</code>, module IDs unchanged (docs are moving platforms anyway). Validated end to end by OCPEDGE-2226 (Doug).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">2 · The 3051 core</div>
+  <h2>How a reader moves through sections 6 and 7</h2>
+  <p class="muted">The reader starts from a symptom, gathers facts in a fixed order, and leaves with exactly one procedure. Every procedure ends at 7.2.</p>
+  <div class="flow">
+    <div class="stage">
+      <div class="eyebrow">Arrive</div>
+      <div class="box"><b>An alert fires</b><span class="mono">tnf-pacemaker.rules → "next step" link</span></div>
+      <div class="box"><b>etcd CO is Degraded</b><span class="mono">oc get co etcd (lags ~10 min)</span></div>
+      <div class="box"><b>API is unreachable</b><span class="mono">oc commands time out</span></div>
+      <div class="box"><b>A node is down or NotReady</b><span class="mono">oc get nodes / BMC console</span></div>
+    </div>
+    <div class="stage">
+      <div class="eyebrow">6.1 Gather (Diagnosing)</div>
+      <div class="box q"><b>Is the API reachable?</b><span class="mono">yes → Phase 1 · no → skip to Phase 2</span></div>
+      <div class="box"><b>Phase 1: API checks</b><span class="mono">clusterversion → failing COs → etcd CR conditions → TNF jobs → pacemakercluster (cluster, node, fencing, kubelet, etcd)</span></div>
+      <div class="box"><b>Phase 2: node checks (SSH)</b><span class="mono">pcs status --full → pcs quorum status → pcs stonith status / history → /var/log/pacemaker/pacemaker.log</span></div>
+      <div class="box"><b>Stuck? Collect data for support</b><span class="mono">must-gather · sosreport</span></div>
+    </div>
+    <div class="stage">
+      <div class="eyebrow">6.2 Route → 7.1 (Troubleshooting)</div>
+      <div class="route"><span class="sig">PacemakerHealthCheckDegraded on etcd CR, CO not Degraded yet</span><span class="arrow">CO lags ~10 min →</span><span class="to">Keep diagnosing (not a recovery)</span></div>
+      <div class="route"><span class="sig">1 node OFFLINE, quorum kept, node powered back on</span><span class="arrow">wait 25 min →</span><span class="to">Node won't rejoin</span></div>
+      <div class="route"><span class="sig">UNCLEAN (offline), fencing in progress</span><span class="arrow">wait: TO MEASURE →</span><span class="to">Fencing failure</span></div>
+      <div class="route"><span class="sig">Fenced, etcd not started on survivor</span><span class="arrow">wait 10 min (start timeout) →</span><span class="to">etcd stuck on survivor</span></div>
+      <div class="route"><span class="sig">FencingHealthy=False · HTTP 401 · BMC unreachable</span><span class="arrow">act now →</span><span class="to">Fencing problems</span></div>
+      <div class="route"><span class="sig">Update: etcd Progressing, PacemakerCluster Healthy=False per node</span><span class="arrow">wait: TO MEASURE on hardware →</span><span class="to">Re-run 6.1 if it persists</span></div>
+      <div class="route"><span class="sig">Both nodes down, both bootable</span><span class="arrow">wait after power-on: TO MEASURE →</span><span class="to">Both nodes lost power</span></div>
+      <div class="route"><span class="sig">Quorate: No, 1 node bootable</span><span class="arrow">once other node is confirmed dead →</span><span class="to">Restore corosync quorum</span></div>
+      <div class="route"><span class="sig">Hardware dead</span><span class="arrow">act now →</span><span class="to">Replace a control plane node</span></div>
+      <div class="box"><b>Then always: 7.2 Verify</b><span class="mono">nodes Ready · etcd 2 members healthy · pcs status clean · CO not Degraded</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">3 · Every epic ticket, placed</div>
+  <h2>Where each ticket's content ends up</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Ticket</th><th>Content</th><th>State</th><th>Endgame home</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip c-wip">3051</span></td><td>Diagnostics-first flow, recovery-path table, extra one-liners, final re-assembly of 4–7, and whatever 2455 leaves out of the monolith split</td><td>In progress, Pablo. Planning now, re-assembly last.</td><td>6 (all), 7 skeleton + leftover splits</td></tr>
+      <tr><td><span class="chip c-todo">3052</span></td><td>Pacemaker health-check interpretation, condition map for 8 scenarios</td><td>To do. Unblocked: document today's CR; OCPSTRAT-3608 (now 5.2) updates it later</td><td>5 Monitoring; 6.1 Phase 1 links to it</td></tr>
+      <tr><td><span class="chip c-done">3053</span></td><td>Manual fencing verification, why fencing might not happen</td><td>Closed; fork PR, docs via OSDOCS-24051</td><td>6.1 (checks) + 7.1 fencing problems (troubleshooting)</td></tr>
+      <tr><td><span class="chip c-wip">3054</span></td><td>Updating a TNF cluster: new assembly, behavior concept + monitoring procedure (clean 4.22→5.0.1 run done; fencing run pending)</td><td>Draft PR fonta-rh/openshift-docs#3, Pablo</td><td>4 Operating, day-2</td></tr>
+      <tr><td><span class="chip c-done">3055</span></td><td>SSH / node-access call-out</td><td>Closed; fork PR, docs via OSDOCS-24053</td><td>1 Preparing (+ pointers in 4 and 7)</td></tr>
+      <tr><td><span class="chip c-other">2455</span></td><td>c-quorum restore rework (reviewer asked for per-scenario procedures)</td><td>In progress, Doug</td><td>7.1 restore corosync quorum</td></tr>
+      <tr><td><span class="chip c-other">2226</span></td><td>Customer-PoV QE run of the final rendered docs</td><td>To do, Doug</td><td>Validates 6 and 7 end to end; runs last</td></tr>
+      <tr><td><span class="chip c-done">2459</span></td><td>CP node replacement (Appendix B)</td><td>Closed as duplicate of 3051</td><td>Existing published procedure moves to 7.1 as is</td></tr>
+      <tr><td><span class="chip c-done">OCPBUGS-100116</span></td><td>Fencing-secret UUID step in node replacement + credential modules</td><td>Closed, merged (#119537)</td><td>4 (routine rotation) + 7.1 (bad credentials, replacement)</td></tr>
+      <tr><td><span class="chip c-done">1340</span></td><td>Don't install NHC/FAR on TNF</td><td>Closed</td><td>1 Preparing</td></tr>
+      <tr><td><span class="chip c-done">2809</span></td><td>Network configuration and diagrams</td><td>Closed; PR pending docs team</td><td>2 Networking</td></tr>
+      <tr><td><span class="chip c-done">1469</span></td><td>Layered operator list</td><td>Closed; testing in 3141–3144</td><td>Out of scope; maybe a future "layered operators on TNF" page</td></tr>
+      <tr><td><span class="chip c-ext">2709</span></td><td>Metrics and alerts (epic OCPEDGE-2091)</td><td>Closed, published</td><td>5 Monitoring; alerts gain links to 6</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">4 · Today's modules, fate of each</div>
+  <h2>Migration list</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Module today</th><th>Fate</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">installation-manual-recovering-when-auto-recovery-is-unavail</td><td><span class="tag t-split">split</span> then <span class="tag t-gone">retired</span></td><td>Scenario 1 duplicates the credential modules. Scenario 2 duplicates the degraded page. Scenarios 3 and 4 become their own procedures. Scenario 5 is just a pointer.</td></tr>
+      <tr><td class="mono">verifying-tnf-cluster-state + installation-verifying-etcd-health</td><td><span class="tag t-merged">merged</span></td><td>Same job (is it healthy now?), two pages, different commands</td></tr>
+      <tr><td class="mono">recovering-a-failed-tnf-node, resolving-etcd-not-recovering…, resolving-a-failed-node-not-rejoining…</td><td><span class="tag t-moved">moved</span></td><td>Degraded page → 7.1 "One node down"</td></tr>
+      <tr><td class="mono">resolving-a-fencing-failure-in-tnf</td><td><span class="tag t-moved">moved</span></td><td>Degraded page → 7.1 "Fencing problems"</td></tr>
+      <tr><td class="mono">fencing-credential-management, updating-fencing-credentials-script</td><td><span class="tag t-moved">moved</span></td><td>Routine rotation is a day-2 task, not troubleshooting. 7.1 links back.</td></tr>
+      <tr><td class="mono">troubleshooting-fencing-credential-updates</td><td><span class="tag t-keep">keep</span></td><td>Sits in 7.1 next to 3053's troubleshooting-fencing-issues; could merge with it</td></tr>
+      <tr><td class="mono">fencing-validator-script-* (6)</td><td><span class="tag t-moved">moved</span></td><td>It's a diagnostic tool, so it belongs in 6.1</td></tr>
+      <tr><td class="mono">installation-replacing-control-plane-nodes</td><td><span class="tag t-moved">placed</span></td><td>Already published (5.0 docs). Moves to 7.1 unchanged; ID kept.</td></tr>
+      <tr><td class="mono">tuning-fencing-parameters-tnf (assembly)</td><td><span class="tag t-moved">moved</span></td><td>Day-2 task, goes under 4 Operating</td></tr>
+      <tr><td class="mono">Degraded-operation concepts (7)</td><td><span class="tag t-keep">keep</span></td><td>Good content already, just stays in 4</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">5 · Decided 2026-11-04</div>
+  <h2>Decisions and sequencing</h2>
+  <ol class="qs">
+    <li><b>Order of work.</b> Finish the other tickets first (3052, 3054, Doug's 2455). Plan 3051 now; it does the final re-assembly last.</li>
+    <li><b>Monolith split.</b> Pablo shows Doug this shape. Doug's c-quorum work targets its slot in 7.1. 3051 handles every other piece of the monolith.</li>
+    <li><b>IDs.</b> Keep file names and module IDs; retitle only. Docs are moving to a new platform, so links get redone there anyway.</li>
+    <li><b>Two assemblies.</b> Diagnosing (6) and Troubleshooting and recovery (7).</li>
+    <li><b>3052 unblocked.</b> OCPSTRAT-3608 slipped to 5.2. Document the PacemakerCluster CR as it is now; that work updates the docs when it lands.</li>
+    <li><b>Node replacement.</b> Already published. Only its placement changes (7.1).</li>
+    <li><b>Tuning.</b> Goes under day-2 tasks in 4.</li>
+    <li><b>Updating (revised 2026-11-20).</b> A day-2 task in 4, not a sibling of the day-2 tasks. Own assembly now, so only its topic-map position changes at the re-assembly. Leads with the general update docs and covers only TNF-specific behavior. Uses "update", matching openshift-docs.</li>
+    <li><b>Wait before acting.</b> The routing table gives each symptom its automatic-recovery window, so readers only intervene after it. Windows marked TO MEASURE are confirmed on a live cluster as part of 3051.</li>
+  </ol>
+</section>
+</main>

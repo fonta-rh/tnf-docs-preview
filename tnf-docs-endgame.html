@@ -1,0 +1,185 @@
+<title>TNF Docs Endgame Structure</title>
+<meta name="claude:search" content="Proposed structure of the Two-node with Fencing (TNF) OpenShift documentation section after the GA docs refactor. Shows the topic map as a numbered outline of assemblies with new, moved and merged content tagged, plus a recovery routing table with automatic-recovery windows. A docs information-architecture proposal for team feedback.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the topic map as a numbered outline (order = nav order); routing table full width */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #16202b; --muted: #5b6876; --line: #d9dee5;
+  --accent: #0b6e79; --accent-soft: #e2f1f2;
+  --new: #0b6e79; --new-bg: #dcf0f1; --moved: #2c5fa8; --moved-bg: #e3ecf8;
+  --merged: #9a6100; --merged-bg: #fbefd9; --tbd: #b3261e; --tbd-bg: #fbe5e3;
+  --f-display: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Red Hat Text", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151c; --surface: #18212b; --ink: #e4e9ef; --muted: #98a4b1; --line: #2c3743;
+  --accent: #5cc4cf; --accent-soft: #163338; --new: #5cc4cf; --new-bg: #143236;
+  --moved: #8db4ee; --moved-bg: #1a2a42; --merged: #f0b65a; --merged-bg: #3a2c12; --tbd: #f0918a; --tbd-bg: #3d1b19;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f151c; --surface: #18212b; --ink: #e4e9ef; --muted: #98a4b1; --line: #2c3743;
+  --accent: #5cc4cf; --accent-soft: #163338; --new: #5cc4cf; --new-bg: #143236;
+  --moved: #8db4ee; --moved-bg: #1a2a42; --merged: #f0b65a; --merged-bg: #3a2c12; --tbd: #f0918a; --tbd-bg: #3d1b19;
+  color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+main { max-width: 920px; margin: 0 auto; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1rem; }
+p { margin: 0; max-width: 68ch; }
+code { font-family: var(--f-mono); font-size: .86em; }
+.eyebrow { font: 600 .72rem/1 var(--f-body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+header, section { display: grid; gap: 14px; min-width: 0; }
+
+.tag { font: 600 .64rem/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 3px; white-space: nowrap; }
+.t-new { color: var(--new); background: var(--new-bg); }
+.t-moved { color: var(--moved); background: var(--moved-bg); }
+.t-merged { color: var(--merged); background: var(--merged-bg); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); }
+
+.status { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .9rem; }
+.status ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+.outline { display: grid; gap: 10px; }
+.asm { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.asm > .hd { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 10px 14px; }
+.asm > .hd .n { font: 700 1rem var(--f-display); color: var(--accent); min-width: 1.6em; }
+.asm > .hd h3 { flex: 1 1 220px; }
+.asm > .hd .why { flex-basis: 100%; font-size: .84rem; color: var(--muted); padding-left: calc(1.6em + 10px); }
+.asm.light > .hd { padding-block: 8px; }
+.asm.light h3 { font-weight: 500; }
+.asm.focus { border-color: var(--accent); }
+.asm.focus > .hd { background: var(--accent-soft); }
+ul.mods { list-style: none; margin: 0; padding: 4px 0 10px; border-top: 1px solid var(--line); }
+ul.mods li { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 4px 14px 4px 38px; font-size: .88rem; }
+ul.mods li .nm { flex: 1 1 200px; min-width: 0; }
+ul.mods li.grp { font: 600 .72rem var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
+ul.mods li.sub { padding-left: 56px; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; min-width: 720px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .7rem var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.sig { font-family: var(--f-mono); font-size: .78rem; }
+td.t { font-variant-numeric: tabular-nums; }
+td.go { font-weight: 600; }
+.tbd { color: var(--tbd); background: var(--tbd-bg); font: 600 .7rem var(--f-body); padding: 2px 5px; border-radius: 3px; letter-spacing: .04em; }
+ul.ask { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 72ch; }
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Proposal for feedback · OCPEDGE-2712 · updated December 2026</div>
+  <h1>TNF documentation: proposed structure</h1>
+  <p class="muted">The target layout of the Two-node with Fencing docs section once the GA docs refactor is finished. Troubleshooting is organized diagnose-first: readers gather facts in a fixed order, then a routing table sends them to exactly one recovery procedure, or tells them how long to wait for automatic recovery before they step in.</p>
+  <div class="status">
+    <b>Status: built as a draft</b>
+    <ul>
+      <li>The whole structure below is assembled on one integration branch (OCPEDGE-3203) and renders as a browseable HTML preview. Hosting for the preview is not decided yet.</li>
+      <li>File names and module IDs are kept; only titles change. Links will be redone on the new docs platform anyway.</li>
+      <li>The new job maps (<code>maps/ocp-jobs</code>) still build but are not restructured to match. That is the docs team's call.</li>
+    </ul>
+  </div>
+  <div class="legend">Compared with today: <span class="tag t-new">new</span> new content · <span class="tag t-moved">moved</span> existing content in a new place · <span class="tag t-merged">merged</span> duplicates combined. Untagged = stays as is.</div>
+</header>
+
+<section>
+  <h2>Topic map</h2>
+  <div class="outline">
+    <div class="asm light"><div class="hd"><span class="n">1</span><h3>Preparing to install</h3></div></div>
+    <div class="asm light"><div class="hd"><span class="n">2</span><h3>Networking for TNF</h3><span class="tag t-new">new</span></div></div>
+    <div class="asm light"><div class="hd"><span class="n">3</span><h3>Installing</h3></div></div>
+
+    <div class="asm">
+      <div class="hd"><span class="n">4</span><h3>Operating a TNF cluster</h3><span class="tag t-moved">retitled</span><span class="why">How TNF behaves and routine day-2 tasks. No break-fix procedures.</span></div>
+      <ul class="mods">
+        <li class="grp">Degraded operation</li>
+        <li><span class="nm">Degradation causes · node failure sequence · Pacemaker and fencing behavior · automatic tainting · operator stability · capabilities · prohibited operations</span></li>
+        <li><span class="nm">Recovering a failed node: the normal automatic rejoin after power-on</span></li>
+        <li class="grp">Day-2 tasks</li>
+        <li><span class="nm">Managing fencing credentials: concept and update script</span><span class="tag t-moved">moved</span></li>
+      </ul>
+    </div>
+    <div class="asm">
+      <div class="hd"><span class="n">4.1</span><h3>Updating a TNF cluster</h3><span class="tag t-new">new</span><span class="why">Own page, right after 4. Points to the general update docs first, then TNF behavior and monitoring.</span></div>
+    </div>
+    <div class="asm">
+      <div class="hd"><span class="n">4.2</span><h3>Tuning fencing parameters</h3><span class="tag t-moved">moved</span><span class="why">Own page, right after updating.</span></div>
+    </div>
+
+    <div class="asm">
+      <div class="hd"><span class="n">5</span><h3>Monitoring</h3><span class="why">Signals the cluster emits and what they mean.</span></div>
+      <ul class="mods">
+        <li><span class="nm">Overview · metrics reference · alerts reference</span></li>
+        <li class="sub"><span class="nm">Alerts point into 6 for the next step; <code>TNFNodeFencingUnavailable</code> links straight to the fencing troubleshooting table</span><span class="tag t-new">new</span></li>
+        <li><span class="nm">Interpreting Pacemaker health status: <code>PacemakerCluster</code> CR, etcd CR conditions, the ~10 min operator lag, message reference</span><span class="tag t-new">new</span></li>
+      </ul>
+    </div>
+
+    <div class="asm focus">
+      <div class="hd"><span class="n">6</span><h3>Diagnosing a TNF cluster</h3><span class="tag t-new">new</span><span class="why">Start here when something looks wrong. Ends with a decision: wait, or go to a procedure in 7.</span></div>
+      <ul class="mods">
+        <li class="grp">6.1 Gathering information</li>
+        <li class="sub"><span class="nm">From the API: cluster version → failing operators → etcd conditions → TNF jobs → <code>PacemakerCluster</code> health</span><span class="tag t-new">new</span></li>
+        <li class="sub"><span class="nm">From a control plane node: <code>pcs status --full</code>, quorum, STONITH status and history, Pacemaker log</span><span class="tag t-new">new</span></li>
+        <li class="sub"><span class="nm">Checking fencing status manually</span><span class="tag t-moved">moved</span></li>
+        <li class="sub"><span class="nm">Running the fencing validator</span><span class="tag t-moved">moved</span></li>
+        <li class="sub"><span class="nm">Collecting data for support: must-gather, sos report</span><span class="tag t-new">new</span></li>
+        <li class="grp">6.2 Choosing a recovery path</li>
+        <li class="sub"><span class="nm">Routing table: symptom → automatic recovery window → procedure (below)</span><span class="tag t-new">new</span></li>
+      </ul>
+    </div>
+
+    <div class="asm focus">
+      <div class="hd"><span class="n">7</span><h3>Troubleshooting and recovery</h3><span class="tag t-moved">retitled</span><span class="why">One procedure per failure scenario, grouped by scenario, each ending in the same verification.</span></div>
+      <ul class="mods">
+        <li class="grp">7.1 Recovery procedures</li>
+        <li class="sub"><span class="nm">Fencing problems: why fencing might not occur · credential troubleshooting · manual credential update · resolving a fencing failure</span><span class="tag t-merged">grouped</span></li>
+        <li class="sub"><span class="nm">One node is down: single-node failure · etcd not starting on the survivor · node not rejoining</span><span class="tag t-merged">grouped</span></li>
+        <li class="sub"><span class="nm">Both nodes lost power, both can restart</span><span class="tag t-moved">split out</span></li>
+        <li class="sub"><span class="nm">Corosync quorum lost, only one node can restart: concept and manual restore</span><span class="tag t-moved">split out</span></li>
+        <li class="sub"><span class="nm">Replacing a control plane node</span><span class="tag t-moved">moved</span></li>
+        <li class="grp">7.2 Verifying the cluster after recovery</li>
+        <li class="sub"><span class="nm">Nodes, cluster operators, etcd membership, Pacemaker and fencing status</span><span class="tag t-merged">merged</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>6.2 Routing table</h2>
+  <p class="muted">Many TNF disruptions fix themselves. The table tells readers how long to wait before they intervene, so they don't start a manual procedure while automatic recovery is still running. Windows were measured on virtual machines with a simulated BMC; real hardware is slower. Values marked <span class="tbd">CONFIRM</span> are editorial margins, not measurements.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>What diagnostics show</th><th>Automatic recovery</th><th>Intervene after</th><th>Go to</th></tr></thead>
+    <tbody>
+      <tr><td class="sig">etcd CR shows PacemakerHealthCheckDegraded, etcd operator not yet Degraded</td><td>Not a recovery. The operator status lags the CR condition</td><td class="t">~10 min lag</td><td class="go">Read the condition, continue 6.1</td></tr>
+      <tr><td class="sig">One node OFFLINE, survivor has quorum, failed node powered back on</td><td>Node rejoins on its own</td><td class="t">25 min after power-on</td><td class="go">7.1 Node not rejoining</td></tr>
+      <tr><td class="sig">Node UNCLEAN (offline), fencing in progress</td><td>Fencing completes through the BMC</td><td class="t">Fenced in 10 s, healthy ~7 min later. Intervene after 15 min <span class="tbd">CONFIRM</span></td><td class="go">7.1 Resolving a fencing failure</td></tr>
+      <tr><td class="sig">Fencing completed, etcd not started on survivor</td><td>Pacemaker keeps starting etcd</td><td class="t">10 min (one start attempt; retries continue)</td><td class="go">7.1 etcd not starting on the survivor</td></tr>
+      <tr><td class="sig">Fence device unhealthy: BMC unreachable or HTTP 401</td><td>None</td><td class="t">Immediately</td><td class="go">7.1 Fencing problems</td></tr>
+      <tr><td class="sig">During an update: etcd Progressing, nodes Healthy=False in turn, API errors for seconds</td><td>Self-heals</td><td class="t">11–13 min per node, 64–70 min total</td><td class="go">Re-run 6.1 if it persists; update interrupted by fencing has its own procedure</td></tr>
+      <tr><td class="sig">Both nodes down, both can restart</td><td>Cluster forms again after both power on</td><td class="t">Healthy ~8 min after power-on. Intervene after 20 min <span class="tbd">CONFIRM</span></td><td class="go">7.1 Both nodes lost power</td></tr>
+      <tr><td class="sig">Quorate: No, only one node can restart</td><td>None</td><td class="t">Once the other node is confirmed permanently down</td><td class="go">7.1 Restoring corosync quorum</td></tr>
+      <tr><td class="sig">Node hardware unrecoverable</td><td>None</td><td class="t">Immediately</td><td class="go">7.1 Replacing a control plane node</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Feedback wanted</h2>
+  <ul class="ask">
+    <li>Does the split between Diagnosing (6) and Troubleshooting and recovery (7) match how you'd look for help on a broken cluster?</li>
+    <li>Are any failure scenarios missing from the routing table?</li>
+    <li>Should the table publish the 15 and 20 minute intervene margins, or only the measured values with a hardware caveat?</li>
+    <li>Do you have real-hardware timings for fencing, dual power loss, or updates?</li>
+    <li>Does anything in Operating (4) or Monitoring (5) belong somewhere else?</li>
+  </ul>
+</section>
+</main>

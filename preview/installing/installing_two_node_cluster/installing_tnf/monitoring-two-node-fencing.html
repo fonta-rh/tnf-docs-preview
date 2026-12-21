@@ -1,0 +1,1572 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+
+  <title>Monitoring a two-node OpenShift cluster with fencing - Installing a Two Node OpenShift Cluster | Installing | OpenShift Container Platform Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://console.redhat.com/openshift" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+      <span>
+        <div class="alert alert-info" role="primary" id="support-info">
+          <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+          </strong>
+        </div>
+      </span>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+          
+            <a href="https://docs.openshift.com/container-platform/Branch Build/welcome/index.html">
+              OpenShift Container Platform
+            </a>
+          
+          <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.19">4.19</option>
+              <option value="4.18">4.18</option>
+              <option value="4.17">4.17</option>
+              <option value="4.16">4.16</option>
+              <option value="4.15">4.15</option>
+              <option value="4.14">4.14</option>
+              <option value="4.13">4.13</option>
+              <option value="4.12">4.12</option>
+              <option value="4.11">4.11</option>
+              <option value="4.10">4.10</option>
+              <option value="4.9">4.9</option>
+              <option value="4.8">4.8</option>
+              <option value="4.7">4.7</option>
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="3.11">3.11</option>
+              <option value="3.10">3.10</option>
+              <option value="3.9">3.9</option>
+              <option value="3.7">3.7</option>
+              <option value="3.6">3.6</option>
+              <option value="3.5">3.5</option>
+              <option value="3.4">3.4</option>
+              <option value="3.3">3.3</option>
+              <option value="3.2">3.2</option>
+              <option value="3.1">3.1</option>
+              <option value="3.0">3.0</option>
+          </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        Installing
+      </li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Installing a Two Node OpenShift Cluster</a></li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html">Two-node with Fencing</a></li>
+      <li class="hidden-xs active">
+        Monitoring a two-node OpenShift cluster with fencing
+      </li>
+      
+      <span text-align="right" style="float: right !important">
+        <a href="https://github.com/openshift/openshift-docs/commits/enterprise-Branch Build/installing/installing_two_node_cluster/installing_tnf/monitoring-two-node-fencing.adoc"><span class="material-icons-outlined" title="Page history">history</span></a>
+        
+        <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12332330&issuetype=1&components=12367614&priority=4&summary=[enterprise-Branch Build]+Issue+in+file+installing/installing_two_node_cluster/installing_tnf/monitoring-two-node-fencing.adoc">
+          <span class="material-icons-outlined" title="Open an issue">bug_report</span>
+        </a>
+        <a href="javascript: void(0);" onclick="window.print()"><span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span></a>
+        
+        
+      </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-down"></span>Installing</a>
+      <ul id="topicGroup0" class="collapse in list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-0-0"><span id="sgSpan-0-0" class="fa fa-caret-down"></span>&nbsp;Installing a Two Node OpenShift Cluster</a>
+              <ul id="topicSubGroup-0-0" class="nav-tertiary list-unstyled collapse in">
+
+                  <li><a class="" href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Two-Node with Arbiter</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-0-0-1"><span id="ssgSpan-0-0-1" class="fa fa-caret-down"></span>&nbsp;Two-node with Fencing</a>
+                  <ul id="topicSubSubGroup-0-0-1" class="nav-tertiary list-unstyled collapse in">
+
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html" style="padding-left: 70px;">Preparing to install a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/networking-tnf.html" style="padding-left: 70px;">Network configuration for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-tnf.html" style="padding-left: 70px;">Installing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.html" style="padding-left: 70px;">Operating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/updating-tnf.html" style="padding-left: 70px;">Updating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/tuning-fencing-parameters-tnf.html" style="padding-left: 70px;">Tuning the fencing parameters for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class=" active" href="../../../installing/installing_two_node_cluster/installing_tnf/monitoring-two-node-fencing.html" style="padding-left: 70px;">Monitoring a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.html" style="padding-left: 70px;">Diagnosing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-post-tnf.html" style="padding-left: 70px;">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></li>                  </ul>
+                  </li>
+              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Monitoring a two-node OpenShift cluster with fencing
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#tnf-monitoring-overview_monitoring-tnf">Overview of monitoring in a two-node OpenShift cluster with fencing</a></li>
+<li><a href="#tnf-metrics-reference_monitoring-tnf">Two-node OpenShift cluster with fencing metrics reference</a></li>
+<li><a href="#tnf-alerts-reference_monitoring-tnf">Two-node OpenShift cluster with fencing alerts reference</a></li>
+<li><a href="#tnf-pacemaker-health-reporting_monitoring-tnf">How Pacemaker health is reported in a two-node OpenShift cluster with fencing</a>
+<ul class="sectlevel2">
+<li><a href="#tnf-pacemaker-health-errors-warnings_monitoring-tnf">Errors and warnings</a></li>
+<li><a href="#tnf-pacemaker-health-timing_monitoring-tnf">Timing</a></li>
+</ul>
+</li>
+<li><a href="#tnf-checking-pacemaker-health-status_monitoring-tnf">Checking Pacemaker health status from the API</a></li>
+<li><a href="#tnf-pacemaker-health-messages-reference_monitoring-tnf">Pacemaker health status messages</a>
+<ul class="sectlevel2">
+<li><a href="#tnf-pacemaker-health-messages-cluster_monitoring-tnf">Cluster messages</a></li>
+<li><a href="#tnf-pacemaker-health-messages-node_monitoring-tnf">Node messages</a></li>
+<li><a href="#tnf-pacemaker-health-messages-status_monitoring-tnf">Status messages</a></li>
+<li><a href="#tnf-pacemaker-health-warnings_monitoring-tnf">Warnings</a></li>
+<li><a href="#tnf-pacemaker-health-events_monitoring-tnf">Events</a></li>
+</ul>
+</li>
+<li><a href="#additional-resources_monitoring-tnf">Additional resources</a></li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>You can monitor the fencing health of your two-node OpenShift Container Platform cluster to prevent failures that could impact your workloads. The cluster provides metrics and alerts that tell you when critical issues occur, such as nodes going offline or fence devices becoming unreachable.</p>
+</div>
+<div class="paragraph">
+<p>A two-node OpenShift Container Platform cluster with fencing (TNF) uses Pacemaker to manage cluster membership, fencing, and the <code>etcd</code> resource. The cluster exposes this Pacemaker state as Prometheus metrics and ships a set of alerts that fire on TNF-specific failure conditions.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-monitoring-overview_monitoring-tnf"><a class="anchor" href="#tnf-monitoring-overview_monitoring-tnf"></a>Overview of monitoring in a two-node OpenShift cluster with fencing</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can monitor the fencing layer of your two-node OpenShift Container Platform cluster by using the same observability tools you use for the rest of the cluster.</p>
+</div>
+<div class="paragraph">
+<p>Integrated Prometheus metrics and alerts for Pacemaker help you detect node failures, fence device issues, and resource problems before they compromise high availability.</p>
+</div>
+<div class="paragraph">
+<p>TNF monitoring reflects the state of the Pacemaker cluster:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Pacemaker cluster membership and expected node count: This is not the <code>etcd</code> raft membership, which fluctuates by design during fencing and recovery.</p>
+</li>
+<li>
+<p>Node availability, maintenance, and standby state: This is distinct from the state of OpenShift Container Platform nodes.</p>
+</li>
+<li>
+<p>Fence device health for each node.</p>
+</li>
+<li>
+<p>The state of Pacemaker-managed resources, such as <code>etcd</code>, as reported by the resource agent.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Every TNF metric name is prefixed with <code>tnf_</code> and is grouped by level: <code>tnf_cluster_*</code>, <code>tnf_node_*</code>, and <code>tnf_resource_*</code>. Each metric is a gauge that mirrors a Pacemaker condition, where <code>1</code> means the condition is true (the healthy state) and <code>0</code> means the condition is not true.</p>
+</div>
+<div class="paragraph">
+<p>TNF alerts are delivered as part of the cluster Etcd Operator alerting rules, in a <code>tnf-pacemaker.rules</code> group that is separate from the standard <code>etcd</code> alerts. The alerts fire only on TNF. Each alert targets a specific leaf condition, such as a node being offline or a fence device being unavailable, so that the firing alert names the actionable problem rather than a generic cluster unhealthy rollup.</p>
+</div>
+<div class="paragraph">
+<p>You do not need to configure anything to enable TNF metrics and alerts. They are active automatically on a cluster that uses the TNF topology.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-metrics-reference_monitoring-tnf"><a class="anchor" href="#tnf-metrics-reference_monitoring-tnf"></a>Two-node OpenShift cluster with fencing metrics reference</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can build queries and dashboards to monitor health of your two-node OpenShift Container Platform cluster with fencing (TNF) by using Prometheus metrics. These gauge metrics track cluster health, node status, and Pacemaker resource state to help you identify and respond to availability issues.</p>
+</div>
+<div class="paragraph">
+<p>The cluster-level metrics describe the cluster as a whole and have no labels.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Cluster-level TNF metrics</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_cluster_healthy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Overall cluster health. <code>1</code> when the cluster is healthy.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_cluster_in_service</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the cluster is in service. <code>0</code> indicates the cluster is in maintenance mode.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_cluster_node_count_as_expected</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the cluster has the expected node count. <code>1</code> when exactly two nodes are present.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The node-level metrics describe an individual node and carry a <code>node</code> label set to the node name:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Node-level TNF metrics</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_healthy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Overall node health. <code>1</code> when the node is healthy.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_online</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the node is online. <code>0</code> indicates the node is offline.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_in_service</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the node is in service. <code>0</code> indicates the node is in maintenance mode.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_active</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the node is active. <code>0</code> indicates the node is in standby mode.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_ready</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the node is ready. <code>0</code> indicates the node is pending.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_clean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the node is in a clean state. <code>0</code> indicates Pacemaker cannot confirm the node state.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_member</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the node is a cluster member.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_fencing_available</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether at least one fence device for the node is healthy. <code>0</code> indicates the node cannot be fenced.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_node_fencing_healthy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether all fence devices for the node are healthy. <code>0</code> indicates reduced fencing redundancy.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The resource-level metrics describe a Pacemaker-managed resource, such as <code>etcd</code>, on a specific node. They carry a <code>node</code> label and a <code>resource</code> label.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Resource-level TNF metrics</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_healthy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Overall resource health. <code>1</code> when the resource is healthy.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_in_service</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the resource is in service. <code>0</code> indicates maintenance mode.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_managed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the resource is managed by Pacemaker. <code>0</code> indicates the resource was manually unmanaged.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the resource is enabled. <code>0</code> indicates the resource was manually disabled.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_operational</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the resource is operational. <code>0</code> indicates the resource has failed and cannot start.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_active</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the resource is active.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_started</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the resource is started. <code>0</code> indicates the resource is stopped.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tnf_resource_schedulable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the resource can be scheduled.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-alerts-reference_monitoring-tnf"><a class="anchor" href="#tnf-alerts-reference_monitoring-tnf"></a>Two-node OpenShift cluster with fencing alerts reference</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>A two-node OpenShift Container Platform cluster with fencing (TNF) ships several alerts in the <code>tnf-pacemaker.rules</code> group.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>critical</code> alerts</dt>
+<dd>
+<p>Indicate a condition that breaks cluster functionality and requires immediate action.</p>
+</dd>
+<dt class="hdlist1"><code>warning</code> alerts</dt>
+<dd>
+<p>Indicate a degraded state that needs attention while the cluster remains functional.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Each alert includes a <code>runbook_url</code> annotation that links to detailed investigation and remediation steps.</p>
+</div>
+<div class="paragraph">
+<p>When a <code>critical</code> alert fires, or a <code>warning</code> alert fires outside planned maintenance, diagnose the cluster before you change anything: start with <a href="../installing_tnf/diagnosing-tnf.html#tnf-gathering-information-api_diagnosing-tnf">Gathering information from the API</a>, and then follow the matching row in <a href="../installing_tnf/diagnosing-tnf.html#tnf-choosing-a-recovery-path_diagnosing-tnf">Choosing a recovery path</a>.</p>
+</div>
+<div class="paragraph">
+<p>The cluster-level alerts describe the cluster as a whole and have no labels.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 4. Cluster-level TNF alerts</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 16.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Alert</th>
+<th class="tableblock halign-left valign-top">Severity</th>
+<th class="tableblock halign-left valign-top">Fires when</th>
+<th class="tableblock halign-left valign-top">Runbook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeCountMismatch</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>critical</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cluster does not have exactly two nodes, for example after a node is added or removed. Restore the cluster to two control plane nodes.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeCountMismatch.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFClusterInMaintenance</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cluster is in maintenance mode. Expected during planned maintenance; investigate if unexpected.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFClusterInMaintenance.md">Runbook</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The node-level alerts carry a <code>node</code> label that identifies the affected node.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 5. Node-level TNF alerts</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 16.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Alert</th>
+<th class="tableblock halign-left valign-top">Severity</th>
+<th class="tableblock halign-left valign-top">Fires when</th>
+<th class="tableblock halign-left valign-top">Runbook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeOffline</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>critical</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The node is offline because of a node failure, reboot, or network partition. The cluster has lost high-availability redundancy until the node recovers.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeOffline.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeFencingUnavailable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>critical</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All fence devices for the node are unhealthy, so the node cannot be fenced. Common causes are an unreachable BMC or invalid credentials. Restore fencing before relying on the cluster for high availability. See <a href="../installing_tnf/install-post-tnf.html#troubleshooting-fencing-issues_install-post-tnf">Why fencing might not occur</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeFencingUnavailable.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeFencingDegraded</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fence device redundancy is lost, but at least one device remains healthy. The node can still be fenced. Repair the failed device.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeFencingDegraded.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeUnclean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>critical</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker cannot confirm the node state, for example after a fencing, communication, or configuration problem.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeUnclean.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeInMaintenance</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The node is in maintenance mode. Expected during planned maintenance; investigate if unexpected.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeInMaintenance.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeStandby</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The node is in standby mode and is not running resources. Expected during planned maintenance; investigate if unexpected.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeStandby.md">Runbook</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The resource-level alerts carry a <code>node</code> label and a <code>resource</code> label, for example <code>resource="etcd"</code>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 6. Resource-level TNF alerts</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 16.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Alert</th>
+<th class="tableblock halign-left valign-top">Severity</th>
+<th class="tableblock halign-left valign-top">Fires when</th>
+<th class="tableblock halign-left valign-top">Runbook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFResourceStopped</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>critical</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A Pacemaker-managed resource, such as <code>etcd</code>, is stopped. This can follow a quorum loss or a manual stop.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFResourceStopped.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFResourceFailed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>critical</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A resource has failed and cannot start, for example because of a resource agent failure or a configuration error.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFResourceFailed.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFResourceUnmanaged</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A resource is not managed by Pacemaker, typically after a manual unmanage operation. Pacemaker does not recover an unmanaged resource.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFResourceUnmanaged.md">Runbook</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFResourceDisabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A resource is disabled, typically after a manual disable operation.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFResourceDisabled.md">Runbook</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-pacemaker-health-reporting_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-reporting_monitoring-tnf"></a>How Pacemaker health is reported in a two-node OpenShift cluster with fencing</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>A two-node OpenShift Container Platform cluster with fencing (TNF) reports the health of the Pacemaker cluster through the OpenShift Container Platform API. You can then read it with <code>oc</code> commands without logging in to a node. Read the <code>etcd</code> custom resource for a real-time signal, because the <code>etcd</code> cluster Operator reports a Pacemaker problem only after a delay.</p>
+</div>
+<div class="paragraph">
+<p>Pacemaker health moves through the following layers:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The <code>pacemaker-status-collector</code> cron job in the <code>openshift-etcd</code> namespace runs every minute. It reads the Pacemaker status on a control plane node and writes the result to the <code>PacemakerCluster</code> custom resource (CR) named <code>cluster</code>. The <code>status.lastUpdated</code> field records the time of the last successful collection.</p>
+</li>
+<li>
+<p>The cluster etcd Operator checks the <code>PacemakerCluster</code> CR every 30 seconds. It sets the <code>PacemakerHealthCheckDegraded</code> condition on the <code>etcd</code> CR named <code>cluster</code>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>False</code>: The Pacemaker cluster is healthy, or it has only warnings.</p>
+</li>
+<li>
+<p><code>True</code>, with the <code>PacemakerUnhealthy</code> reason: The Pacemaker cluster has at least one error. The condition message lists every error.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>The <code>etcd</code> cluster Operator reports <code>Degraded=True</code> only after the <code>PacemakerHealthCheckDegraded</code> condition stays <code>True</code> for 10 minutes. This delay prevents short Pacemaker transitions, such as a node reboot, from degrading the cluster Operator. For the first 10 minutes of a problem, <code>oc get co etcd</code> shows <code>DEGRADED</code> as <code>False</code> even though Pacemaker is unhealthy.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The TNF metrics are generated from the conditions in the <code>PacemakerCluster</code> CR, so they update on the same 1-minute schedule. Each <code>tnf_*</code> metric matches one CR condition, and each TNF alert fires on one of those metrics.</p>
+</div>
+<div class="sect2">
+<h3 id="tnf-pacemaker-health-errors-warnings_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-errors-warnings_monitoring-tnf"></a>Errors and warnings</h3>
+<div class="paragraph">
+<p>The health check classifies each problem as an error or a warning:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Errors</dt>
+<dd>
+<p>Problems that need action or that break high availability. Errors set <code>PacemakerHealthCheckDegraded</code> to <code>True</code>. Examples are a node that is offline, a node in standby or maintenance mode, fencing that is unavailable for a node, a failed or stopped <code>etcd</code> or kubelet resource, cluster maintenance mode, and a node count other than two.</p>
+</dd>
+<dt class="hdlist1">Warnings</dt>
+<dd>
+<p>Reduced redundancy while the cluster still works. Warnings create events but do not change <code>PacemakerHealthCheckDegraded</code>. The only warning is reduced fencing redundancy: a fence device for the node is running but Pacemaker does not manage it for recovery (<code>FencingHealthy=False</code> while <code>FencingAvailable=True</code>).</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tnf-pacemaker-health-timing_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-timing_monitoring-tnf"></a>Timing</h3>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 7. Pacemaker health timing</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interval</th>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status collection</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 minute</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>PacemakerCluster</code> CR is updated at most every minute. Pacemaker changes reach the API with up to a 1-minute delay.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Health check</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>PacemakerHealthCheckDegraded</code> condition changes within 30 seconds of a CR update.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stale status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5 minutes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the CR is not updated for more than 5 minutes, or the CR is missing, the health check reports an error, because the Pacemaker state is unknown.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster Operator delay</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 minutes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oc get co etcd</code> shows <code>Degraded=True</code> 10 minutes after <code>PacemakerHealthCheckDegraded</code> becomes <code>True</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>In OpenShift Container Platform 5.2 and later, the health check also sets the <code>PacemakerHealthCheckUpgradeable</code> condition on the <code>etcd</code> CR. If the Pacemaker cluster has an error for 10 minutes, or its state is unknown for longer than the 5-minute stale period, the <code>etcd</code> cluster Operator reports <code>Upgradeable=False</code>. This blocks updates to a new minor version. Patch updates are still allowed. Reduced fencing redundancy, which is a warning, does not block updates. When Pacemaker becomes healthy again, the block clears immediately.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-checking-pacemaker-health-status_monitoring-tnf"><a class="anchor" href="#tnf-checking-pacemaker-health-status_monitoring-tnf"></a>Checking Pacemaker health status from the API</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can check the health of the Pacemaker cluster in a two-node OpenShift Container Platform cluster with fencing (TNF) by using the OpenShift Container Platform API, without logging in to a control plane node. Use this procedure when a TNF alert fires, or when the <code>etcd</code> cluster Operator reports a problem.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have access to the cluster as a user with the <code>cluster-admin</code> role.</p>
+</li>
+<li>
+<p>You installed the OpenShift CLI (<code>oc</code>).</p>
+</li>
+<li>
+<p>The OpenShift Container Platform API is reachable.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Check the <code>PacemakerHealthCheckDegraded</code> condition on the <code>etcd</code> custom resource (CR) by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get etcd cluster <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.conditions[?(@.type=="PacemakerHealthCheckDegraded")]}{"\n"}'</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for an unhealthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">{"lastTransitionTime":"2026-12-19T03:50:06Z","message":"master-1 node is unhealthy: in standby mode, Kubelet has failed, Etcd has failed","reason":"PacemakerUnhealthy","status":"True","type":"PacemakerHealthCheckDegraded"}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If <code>status</code> is <code>False</code>, the Pacemaker cluster has no errors, and the output contains only the <code>lastTransitionTime</code>, <code>status</code>, and <code>type</code> fields. If <code>status</code> is <code>True</code>, the <code>message</code> field lists each error, separated by semicolons. For the meaning of each message, see <a href="../installing_tnf/monitoring-two-node-fencing.html#tnf-pacemaker-health-messages-reference_monitoring-tnf">Pacemaker health status messages</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>oc get co etcd</code> shows <code>DEGRADED</code> as <code>True</code> only 10 minutes after this condition becomes <code>True</code>. Do not wait for the cluster Operator to report the problem.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Check that the Pacemaker status is current by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get pacemakercluster cluster <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.lastUpdated}{"\n"}'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The timestamp is normally less than 2 minutes old. If it is more than 5 minutes old, the status collector is not updating the CR, and the reported conditions are out of date. Check the Pacemaker status on a node instead.</p>
+</div>
+</li>
+<li>
+<p>List the cluster-level Pacemaker conditions by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get pacemakercluster cluster <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.conditions[*]}{.type}={.status} ({.reason}){"\n"}{end}'</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example output for a healthy cluster</div>
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">NodeCountAsExpected=True (AsExpected)
+InService=True (InService)
+Healthy=True (ClusterHealthy)</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List the node-level Pacemaker conditions by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get pacemakercluster cluster <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.nodes[*]}{.nodeName}{"\n"}{range .conditions[*]}{"  "}{.type}={.status} ({.reason}){"\n"}{end}{end}'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A healthy node reports <code>True</code> for every condition. Any <code>False</code> condition identifies the problem on that node. For example, <code>Active=False (Standby)</code> means the node is in standby mode, and <code>FencingAvailable=False (FencingUnavailable)</code> means the node cannot be fenced.</p>
+</div>
+</li>
+<li>
+<p>List the Pacemaker resources and fence devices for each node by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get pacemakercluster cluster <span class="nt">-o</span> <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.nodes[*]}{.nodeName}{"\n"}{range .resources[*]}{"  "}{.name}: {range .conditions[?(@.status!="True")]}{.type}={.status} {end}{"\n"}{end}{range .fencingAgents[*]}{"  "}{.name}: {range .conditions[?(@.status!="True")]}{.type}={.status} {end}{"\n"}{end}{end}'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each resource and fence device is followed by its conditions that are not <code>True</code>. An entry with nothing after the colon is healthy.</p>
+</div>
+<div class="paragraph">
+<p>The conditions that a resource or fence device can report are <code>Managed</code>, <code>Enabled</code>, <code>Operational</code>, <code>Active</code>, <code>Started</code>, <code>Schedulable</code>, <code>Healthy</code>, and <code>InService</code>. For example, a resource on a node in standby mode shows <code>Managed=False Enabled=False Operational=False Active=False Started=False Schedulable=False Healthy=False</code>. A resource on a node in maintenance mode shows <code>InService=False Managed=False Healthy=False</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Fence devices are listed under the node that they can fence, not under the node where they run.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Review recent Pacemaker events from the health check by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get events <span class="nt">-n</span> openshift-etcd-operator <span class="nt">--sort-by</span><span class="o">=</span>.lastTimestamp | <span class="nb">grep </span>Pacemaker</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Review recent fencing events, failed resource actions, and status collection errors by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get events <span class="nt">-n</span> openshift-etcd <span class="nt">--sort-by</span><span class="o">=</span>.lastTimestamp | <span class="nb">grep </span>Pacemaker</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Next steps</div>
+<ul>
+<li>
+<p>If the status is stale, or the API is not reachable, check the Pacemaker status directly on a control plane node. For more information, see <a href="../installing_tnf/diagnosing-tnf.html#tnf-gathering-information-node_diagnosing-tnf">Gathering information from a control plane node</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-pacemaker-health-messages-reference_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-messages-reference_monitoring-tnf"></a>Pacemaker health status messages</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When the Pacemaker cluster in a two-node OpenShift Container Platform cluster with fencing (TNF) is unhealthy, the <code>PacemakerHealthCheckDegraded</code> condition on the <code>etcd</code> custom resource (CR) lists each error in its <code>message</code> field. Use the following tables to interpret each message, find the related alert, and review the events that the cluster records.</p>
+</div>
+<div class="paragraph">
+<p>The message joins multiple errors with semicolons. Errors for one node are combined into a single entry. For example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="text">master-1 node is unhealthy: in standby mode, Kubelet has failed, Etcd has failed</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tnf-pacemaker-health-messages-cluster_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-messages-cluster_monitoring-tnf"></a>Cluster messages</h3>
+<div class="paragraph">
+<p>Cluster errors begin with <code>Cluster is unhealthy:</code>, followed by one or more of the following issues.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 8. Cluster-level Pacemaker health messages</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 50%;">
+<col style="width: 16.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Message</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+<th class="tableblock halign-left valign-top">Related alert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Insufficient nodes in cluster (expected 2, found &lt;n&gt;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker has fewer than two nodes configured. This is expected only while you replace a control plane node.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeCountMismatch</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster is in maintenance mode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The whole Pacemaker cluster is in maintenance mode. Pacemaker does not start, stop, or recover any resource, including <code>etcd</code>, until maintenance mode ends. This is the only error reported while the whole cluster is in maintenance mode. The node conditions stay healthy, and every resource and fence device reports <code>InService=False</code> and <code>Managed=False</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFClusterInMaintenance</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The following cluster error is reported on its own, without the <code>Cluster is unhealthy:</code> prefix:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>No nodes found in cluster</code>: The Pacemaker status contains no nodes. This indicates a severe Pacemaker failure. Check the Pacemaker status on a control plane node.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tnf-pacemaker-health-messages-node_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-messages-node_monitoring-tnf"></a>Node messages</h3>
+<div class="paragraph">
+<p>A node that is offline is reported as <code>Node &lt;node&gt; is offline</code>, and no other errors are listed for that node. For a node that is online, errors use the format <code>&lt;node&gt; node is unhealthy: &lt;issue&gt;, &lt;issue&gt;</code>, and each issue is one of the following.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 9. Node-level Pacemaker health messages</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 50%;">
+<col style="width: 16.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Message or issue</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+<th class="tableblock halign-left valign-top">Related alert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Node &lt;node&gt; is offline</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker cannot reach the node because the node failed, is rebooting, or is partitioned from its peer. After the node is fenced, the surviving node runs <code>etcd</code> as a single-member cluster. The offline node is not listed in the <code>PacemakerCluster</code> CR status, and the cluster condition <code>NodeCountAsExpected</code> is <code>False</code> with the reason <code>InsufficientNodes</code>. The <code>PacemakerHealthCheckDegraded</code> message contains only the offline message.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeOffline</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>in maintenance mode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The node is in Pacemaker maintenance mode. Pacemaker does not recover resources on this node, and its resources are reported as unmanaged.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeInMaintenance</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>in standby mode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The node is in Pacemaker standby mode and does not run resources.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeStandby</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fencing unavailable (no agents running)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No fence device can fence this node. The cluster cannot recover automatically if this node fails. Common causes are an unreachable baseboard management controller (BMC) or invalid fencing credentials. The node conditions <code>FencingAvailable</code> and <code>FencingHealthy</code> are <code>False</code>, and the fence device resource reports <code>Operational=False</code>, <code>Started=False</code>, and <code>Healthy=False</code>. The cluster records <code>PacemakerFailedResourceAction</code> events for the failed fence device monitor and start operations.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeFencingUnavailable</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;resource&gt; has failed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>Kubelet</code> or <code>Etcd</code> resource on the node failed and Pacemaker cannot start it. This message is also reported for both resources on a node in standby mode, because Pacemaker does not run them there.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFResourceFailed</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;resource&gt; is stopped</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The resource is stopped on the node. <code>Etcd</code> stops for a short time during fencing and quorum recovery. A resource that stays stopped needs investigation.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFResourceStopped</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;resource&gt; is not active</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The resource is not running on the node.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;resource&gt; is unmanaged</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker does not manage the resource, so it does not recover the resource if it fails. This is reported for every resource on a node in maintenance mode.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFResourceUnmanaged</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="tnf-pacemaker-health-messages-status_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-messages-status_monitoring-tnf"></a>Status messages</h3>
+<div class="paragraph">
+<p>The following messages mean that the cluster etcd Operator cannot determine the Pacemaker state. They set <code>PacemakerHealthCheckDegraded</code> to <code>True</code> only after 5 minutes without a valid status.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 10. Pacemaker status availability messages</caption>
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Message</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Pacemaker status is stale (last updated: &lt;timestamp&gt;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>PacemakerCluster</code> CR was not updated for more than 5 minutes. The <code>pacemaker-status-collector</code> cron job in the <code>openshift-etcd</code> namespace is not completing, or it cannot run commands on the node.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerCluster CR not found in cache</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>PacemakerCluster</code> CR named <code>cluster</code> does not exist. The status collector recreates the CR within 1 minute, so this error usually appears only as a short-lived event and does not set <code>PacemakerHealthCheckDegraded</code> to <code>True</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerCluster CR has no status populated</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>PacemakerCluster</code> CR exists but the status collector has not written its status yet. This is normally brief. The message sets <code>PacemakerHealthCheckDegraded</code> to <code>True</code> only if the CR stays empty for 5 minutes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="tnf-pacemaker-health-warnings_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-warnings_monitoring-tnf"></a>Warnings</h3>
+<div class="paragraph">
+<p>Warnings do not appear in the <code>PacemakerHealthCheckDegraded</code> condition. They are recorded only as events.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 11. Pacemaker health warnings</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 50%;">
+<col style="width: 16.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Warning</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+<th class="tableblock halign-left valign-top">Related alert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;node&gt;: fencing at risk (agent running but not managed for recovery)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A fence device for the node is running and can fence it, but at least one fence device for the node is not healthy. If that device fails, Pacemaker does not recover it. This warning is raised for both nodes while the whole cluster is in maintenance mode. It is not raised when only one node is in maintenance mode.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TNFNodeFencingDegraded</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="tnf-pacemaker-health-events_monitoring-tnf"><a class="anchor" href="#tnf-pacemaker-health-events_monitoring-tnf"></a>Events</h3>
+<div class="paragraph">
+<p>The cluster records Pacemaker events in two namespaces. Repeated events are deduplicated: fencing events within 24 hours, all other events within 5 minutes.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 12. Pacemaker events</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Reason</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Namespace</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerHealthy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Normal</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openshift-etcd-operator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Pacemaker cluster became healthy after an error or after an unknown state.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerWarningsCleared</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Normal</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openshift-etcd-operator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All warnings were resolved.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerWarning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openshift-etcd-operator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A warning was detected. The message contains the warning text.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerNodeOffline</code>, <code>PacemakerNodeUnhealthy</code>, <code>PacemakerClusterUnhealthy</code>, <code>PacemakerClusterInMaintenance</code>, <code>PacemakerStatusStale</code>, <code>PacemakerError</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openshift-etcd-operator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An error was detected. The message contains the same error text as the <code>PacemakerHealthCheckDegraded</code> condition. Read the message rather than the reason to identify the problem.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerFencingEvent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Normal</code> or <code>Warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openshift-etcd</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pacemaker fenced a node in the last 24 hours. The message names the action, the target node, the result, and the completion time. A failed fencing action is recorded as <code>Warning</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerFailedResourceAction</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openshift-etcd</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A Pacemaker resource operation failed in the last 5 minutes, for example <code>Failed resource action: etcd monitor on node master-0 (rc=1: Error occurred) at Sat Dec 19 03:43:44 2026</code>. Pacemaker might have already recovered the resource.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PacemakerStatusCollectionError</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Warning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openshift-etcd</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The status collector could not read the Pacemaker status from the node.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1 _additional-resources">
+<h2 id="additional-resources_monitoring-tnf"><a class="anchor" href="#additional-resources_monitoring-tnf"></a>Additional resources</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../installing_tnf/operating-a-degraded-tnf.html#operating-a-degraded-tnf">Operating a two-node OpenShift cluster with fencing</a></p>
+</li>
+<li>
+<p><a href="../installing_tnf/install-post-tnf.html#installing-post-tnf">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></p>
+</li>
+<li>
+<p><a href="https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/latest/html/accessing_metrics/accessing-metrics-as-an-administrator">Accessing metrics as an administrator</a></p>
+</li>
+<li>
+<p><a href="https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/latest/html/managing_alerts/managing-alerts-as-an-administrator">Managing alerts as an administrator</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-enterprise';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.net/content/img/Logo-Red_Hat-OpenShift-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+              <p class="text-nowrap">Copyright © 2026 Red Hat, Inc.</p>
+            </div>
+
+
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                    <a id="teconsent"></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+<div id="consent_blackbar" style="z-index: 100; position: fixed"></div>
+
+
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>

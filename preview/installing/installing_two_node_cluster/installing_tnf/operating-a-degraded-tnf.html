@@ -1,0 +1,1388 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+
+  <title>Operating a two-node OpenShift cluster with fencing - Installing a Two Node OpenShift Cluster | Installing | OpenShift Container Platform Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://console.redhat.com/openshift" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+      <span>
+        <div class="alert alert-info" role="primary" id="support-info">
+          <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+          </strong>
+        </div>
+      </span>
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+          
+            <a href="https://docs.openshift.com/container-platform/Branch Build/welcome/index.html">
+              OpenShift Container Platform
+            </a>
+          
+          <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.19">4.19</option>
+              <option value="4.18">4.18</option>
+              <option value="4.17">4.17</option>
+              <option value="4.16">4.16</option>
+              <option value="4.15">4.15</option>
+              <option value="4.14">4.14</option>
+              <option value="4.13">4.13</option>
+              <option value="4.12">4.12</option>
+              <option value="4.11">4.11</option>
+              <option value="4.10">4.10</option>
+              <option value="4.9">4.9</option>
+              <option value="4.8">4.8</option>
+              <option value="4.7">4.7</option>
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="3.11">3.11</option>
+              <option value="3.10">3.10</option>
+              <option value="3.9">3.9</option>
+              <option value="3.7">3.7</option>
+              <option value="3.6">3.6</option>
+              <option value="3.5">3.5</option>
+              <option value="3.4">3.4</option>
+              <option value="3.3">3.3</option>
+              <option value="3.2">3.2</option>
+              <option value="3.1">3.1</option>
+              <option value="3.0">3.0</option>
+          </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        Installing
+      </li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Installing a Two Node OpenShift Cluster</a></li>
+      <li class="hidden-xs active"><a href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html">Two-node with Fencing</a></li>
+      <li class="hidden-xs active">
+        Operating a two-node OpenShift cluster with fencing
+      </li>
+      
+      <span text-align="right" style="float: right !important">
+        <a href="https://github.com/openshift/openshift-docs/commits/enterprise-Branch Build/installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.adoc"><span class="material-icons-outlined" title="Page history">history</span></a>
+        
+        <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12332330&issuetype=1&components=12367614&priority=4&summary=[enterprise-Branch Build]+Issue+in+file+installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.adoc">
+          <span class="material-icons-outlined" title="Open an issue">bug_report</span>
+        </a>
+        <a href="javascript: void(0);" onclick="window.print()"><span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span></a>
+        
+        
+      </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-down"></span>Installing</a>
+      <ul id="topicGroup0" class="collapse in list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-0-0"><span id="sgSpan-0-0" class="fa fa-caret-down"></span>&nbsp;Installing a Two Node OpenShift Cluster</a>
+              <ul id="topicSubGroup-0-0" class="nav-tertiary list-unstyled collapse in">
+
+                  <li><a class="" href="../../../installing/installing_two_node_cluster/about-two-node-arbiter-installation.html">Two-Node with Arbiter</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-0-0-1"><span id="ssgSpan-0-0-1" class="fa fa-caret-down"></span>&nbsp;Two-node with Fencing</a>
+                  <ul id="topicSubSubGroup-0-0-1" class="nav-tertiary list-unstyled collapse in">
+
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.html" style="padding-left: 70px;">Preparing to install a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/networking-tnf.html" style="padding-left: 70px;">Network configuration for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-tnf.html" style="padding-left: 70px;">Installing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class=" active" href="../../../installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.html" style="padding-left: 70px;">Operating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/updating-tnf.html" style="padding-left: 70px;">Updating a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/tuning-fencing-parameters-tnf.html" style="padding-left: 70px;">Tuning the fencing parameters for a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/monitoring-two-node-fencing.html" style="padding-left: 70px;">Monitoring a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.html" style="padding-left: 70px;">Diagnosing a two-node OpenShift cluster with fencing</a></li>
+                    <li><a class="" href="../../../installing/installing_two_node_cluster/installing_tnf/install-post-tnf.html" style="padding-left: 70px;">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></li>                  </ul>
+                  </li>
+              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Operating a two-node OpenShift cluster with fencing
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#tnf-degraded-operation_operating-a-degraded-tnf">Degraded operation</a>
+<ul class="sectlevel2">
+<li><a href="#tnf-cluster-degradation-causes_operating-a-degraded-tnf">TNF cluster degradation causes</a></li>
+<li><a href="#node-failure-sequence-in-a-tnf-cluster_operating-a-degraded-tnf">Node failure sequence in a TNF cluster</a></li>
+<li><a href="#pacemaker-and-fencing-behavior-during-degraded-operation_operating-a-degraded-tnf">Pacemaker and fencing behavior during degraded operation</a></li>
+<li><a href="#automatic-node-tainting-tnf_operating-a-degraded-tnf">Automatic node tainting in a two-node OpenShift cluster with fencing</a></li>
+<li><a href="#cluster-operator-stability-during-degraded-operation_operating-a-degraded-tnf">Cluster operator stability during degraded operation</a></li>
+<li><a href="#capabilities-during-degraded-tnf-operation_operating-a-degraded-tnf">Capabilities during degraded TNF operation</a></li>
+<li><a href="#prohibited-operations-during-degraded-tnf-operation_operating-a-degraded-tnf">Prohibited operations during degraded TNF operation</a></li>
+<li><a href="#recovering-a-failed-tnf-node_operating-a-degraded-tnf">Recovering a failed TNF node</a></li>
+</ul>
+</li>
+<li><a href="#tnf-day-2-tasks_operating-a-degraded-tnf">Day-2 tasks</a>
+<ul class="sectlevel2">
+<li><a href="#fencing-credential-management_operating-a-degraded-tnf">Fencing credential management</a></li>
+<li><a href="#updating-fencing-credentials-script_operating-a-degraded-tnf">Update fencing credentials by using the script</a></li>
+</ul>
+</li>
+<li><a href="#additional-resources_operating-a-degraded-tnf">Additional resources</a></li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>Operate a two-node OpenShift Container Platform cluster with fencing (TNF) day to day: understand how the cluster behaves when one control plane node is unavailable, and perform day-2 tasks such as managing fencing credentials, updating the cluster, and tuning fencing.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-degraded-operation_operating-a-degraded-tnf"><a class="anchor" href="#tnf-degraded-operation_operating-a-degraded-tnf"></a>Degraded operation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A TNF cluster enters a <code>degraded</code> state when one of its two control plane nodes becomes unavailable. The remaining node continues to host the active control plane. However, the cluster loses its high-availability (HA) redundancy until the failed node recovers.</p>
+</div>
+<div class="paragraph">
+<p>Degraded operation is an intentional design state rather than a system failure. In this state, the cluster remains functional and core services continue to operate. Only specific capabilities that strictly require two-node redundancy are temporarily unavailable.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>A degraded cluster has zero fault tolerance. If the surviving node also fails, the cluster fails. Restore the second node as soon as possible. Degraded operation is a temporary recovery window, not a long-term steady state.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>If the cluster does not recover automatically, see "Diagnosing a two-node OpenShift cluster with fencing".</p>
+</div>
+<div class="sect2">
+<h3 id="tnf-cluster-degradation-causes_operating-a-degraded-tnf"><a class="anchor" href="#tnf-cluster-degradation-causes_operating-a-degraded-tnf"></a>TNF cluster degradation causes</h3>
+<div class="paragraph _abstract">
+<p>A two-node OpenShift cluster with fencing (TNF) becomes degraded when one node fails or loses communication with the cluster.</p>
+</div>
+<div class="paragraph">
+<p>Identifying the specific cause of degradation is essential because it determines whether the cluster can automatically recover or if manual intervention, such as fencing or hardware repair, is required to prevent data corruption and maintain service availability.</p>
+</div>
+<div class="paragraph">
+<p>Some common causes of cluster degradation include:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Graceful shutdown or power-off</dt>
+<dd>
+<p>A graceful shutdown occurs when an administrator manually initiates a power-off sequence, allowing the operating system to signal processes to stop and unmount file systems correctly. This intentional action ensures that data remains consistent and the node is marked as <code>Offline</code> within the cluster before the hardware ceases operation.</p>
+</dd>
+<dt class="hdlist1">Hardware failure or power loss</dt>
+<dd>
+<p>Sudden hardware malfunctions, such as a disk controller failure or an unconditioned power loss, result in an immediate cessation of service without warning. Unlike a graceful shutdown, these events provide the system no opportunity to clean up active processes, which often necessitates a consistency check or automated recovery once power is restored.</p>
+</dd>
+<dt class="hdlist1">Network partition or loss of connectivity</dt>
+<dd>
+<p>A network partition occurs when a failure in the switching fabric or cabling prevents nodes from communicating with each other, even though the individual nodes remain powered on. In a two-node cluster, this split-brain scenario is particularly dangerous because each node might respond as if the other has failed and attempt to take exclusive control of shared resources.</p>
+</dd>
+<dt class="hdlist1">Kernel panic</dt>
+<dd>
+<p>A kernel panic occurs when the core operating system encounters a critical internal error such as a memory corruption or an unrecoverable driver conflict from which it might not safely recover. To protect the integrity of the data, the kernel immediately halts all system execution, effectively freezing the node until a hard reboot is performed.</p>
+</dd>
+<dt class="hdlist1">Node hang</dt>
+<dd>
+<p>A node hang describes a situation where the hardware remains powered on, but the system stops responding to all external requests, including pings and SSH attempts. This state is often the result of deadlocks in the software or an infinite loop in a high-priority process that starves the rest of the system of CPU cycles.</p>
+</dd>
+<dt class="hdlist1">Kubelet failure or resource exhaustion</dt>
+<dd>
+<p>A node becomes unstable if the kubelet crashes or if the node suffers from extreme resource exhaustion, such as running out of RAM (OOM) or disk space. When the kubelet cannot report its heartbeat to the control plane, the cluster eventually marks the node as <code>NotReady</code> and attempts to evacuate its workloads.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="node-failure-sequence-in-a-tnf-cluster_operating-a-degraded-tnf"><a class="anchor" href="#node-failure-sequence-in-a-tnf-cluster_operating-a-degraded-tnf"></a>Node failure sequence in a TNF cluster</h3>
+<div class="paragraph _abstract">
+<p>A two-node OpenShift cluster with fencing (TNF) enters a <code>degraded</code> state when one of its two control plane nodes becomes unavailable. The active control plane remains hosted on the surviving node, allowing the cluster to remain functional within defined constraints.</p>
+</div>
+<div class="paragraph">
+<p>The automatic failure handling has the following sequence:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Detection: Corosync detects the failure.</p>
+<div class="paragraph">
+<p>The cluster framework registers that heartbeat signals from the peer node have ceased.</p>
+</div>
+</li>
+<li>
+<p>Isolation: STONITH fencing execution.</p>
+<div class="paragraph">
+<p>The surviving node uses the Redfish API to contact the baseboard management controller (BMC) of the failed node. It issues a power-off or reboot command to ensure the failed node is isolated. This prevents a <code>split-brain</code> scenario where the isolated node continues running containers locally while OpenShift Container Platform attempts to reschedule those same workloads onto healthy nodes, ensuring that stateful pods, routing services, and storage volumes maintain a single, valid owner.</p>
+</div>
+<div class="paragraph">
+<p>If the Shoot The Other Node In The Head (STONITH) fencing operation fails, the surviving node cannot safely assume control of cluster resources. In this case, an administrator must manually power off the failed hardware before the cluster can recover.</p>
+</div>
+</li>
+<li>
+<p>Quorum Adjustment: etcd transits to single-member operation.</p>
+<div class="paragraph">
+<p>The etcd Operator demotes the etcd member of the failed node to a non-voting learner. The surviving member operates as the sole voter, maintaining quorum. etcd continues to operate with a single voting member, maintaining a valid quorum so that the Kubernetes API remains accessible.</p>
+</div>
+</li>
+<li>
+<p>Scheduling: Node status transitions to <code>NotReady</code>.</p>
+<div class="paragraph">
+<p>When a node fails, Kubernetes updates its status, and affected workloads lose redundancy. On a live cluster, <code>DaemonSet</code> pods remain <code>Running</code> and <code>Deployment</code> pods display a <code>Terminating</code> status. However, because the unreachable kubelet cannot process the deletion, these <code>Deployment</code> pods technically remain in a Running API phase and are only rescheduled if surviving nodes have available resources and clear anti-affinity rules.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="pacemaker-and-fencing-behavior-during-degraded-operation_operating-a-degraded-tnf"><a class="anchor" href="#pacemaker-and-fencing-behavior-during-degraded-operation_operating-a-degraded-tnf"></a>Pacemaker and fencing behavior during degraded operation</h3>
+<div class="paragraph _abstract">
+<p>During degraded operation, the Pacemaker cluster manager transitions from a distributed coordination model to a localized enforcement structure on the surviving node.</p>
+</div>
+<div class="paragraph">
+<p>Degraded cluster operations include the following structural behaviors:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The surviving node remains <code>ONLINE</code> and continues managing etcd, kubelet, and Shoot The Other Node In The Head (STONITH) fence devices.</p>
+</li>
+<li>
+<p>The failed node is reported as <code>OFFLINE</code> or <code>UNCLEAN OFFLINE</code>, depending on whether the shutdown was clean.</p>
+</li>
+<li>
+<p>Fencing devices remain enabled. The STONITH device for the failed node is still available on the surviving node. However, the STONITH device for the surviving node cannot be used because the node that would trigger it is offline.</p>
+</li>
+<li>
+<p>Pacemaker does not attempt to restart resources on the failed node or migrate resources to it.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Mutual fencing protection is unavailable during degraded operations. Fencing actions cannot execute against the surviving node because the communication and execution paths from the peer node are offline.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="automatic-node-tainting-tnf_operating-a-degraded-tnf"><a class="anchor" href="#automatic-node-tainting-tnf_operating-a-degraded-tnf"></a>Automatic node tainting in a two-node OpenShift cluster with fencing</h3>
+<div class="paragraph _abstract">
+<p>In a two-node OpenShift Container Platform cluster with fencing (TNF) your applications recover quickly from node failures without manual intervention by using the automatic node tainting mechanism.</p>
+</div>
+<div class="paragraph">
+<p>When a node fails, the automatic tainting mechanism immediately evicts workloads to the surviving node, reducing failover time significantly.</p>
+</div>
+<div class="paragraph">
+<p>This mechanism is built into the deployment, requires no configuration, cannot be disabled, and applies exclusively to control plane nodes in a two-node topology.</p>
+</div>
+<div class="paragraph">
+<p>You do not need to take any action for this automation to run. However, you can observe its activity during a fencing event. You can view the applied taint and annotation immediately after a node is fenced by running the following command:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get node &lt;node_name&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Persistent volumes and Deployment pods become eligible for rescheduling much sooner than they would normally.</p>
+</div>
+<div class="paragraph">
+<p>You can inspect the local logs on each control plane node by using the <code>journalctl</code> tool by filtering for the following tags:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>taint-fenced-node</code></p>
+</li>
+<li>
+<p><code>untaint-fenced-node</code></p>
+</li>
+<li>
+<p><code>tnf-taint-alert</code></p>
+</li>
+<li>
+<p><code>tnf-untaint-alert</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="cluster-operator-stability-during-degraded-operation_operating-a-degraded-tnf"><a class="anchor" href="#cluster-operator-stability-during-degraded-operation_operating-a-degraded-tnf"></a>Cluster operator stability during degraded operation</h3>
+<div class="paragraph _abstract">
+<p>OpenShift Container Platform cluster Operators maintain control plane stability and API availability when a two-node OpenShift cluster with fencing (TNF) enters a degraded state.</p>
+</div>
+<div class="paragraph">
+<p>During degraded operations, cluster Operator conditions exhibit the following behaviors:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Most Operators maintain an <code>Available=True</code> condition, ensuring that core API functionality remains accessible.</p>
+</li>
+<li>
+<p>The following Operators transition to a <code>Degraded=True</code> condition because only one of the two expected control plane instances is operational:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>etcd</code></p>
+</li>
+<li>
+<p><code>kube-apiserver</code></p>
+</li>
+<li>
+<p><code>kube-controller-manager</code></p>
+</li>
+<li>
+<p><code>kube-scheduler</code></p>
+</li>
+<li>
+<p><code>machine-config</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Specific Operators might exhibit a <code>Progressing=True</code> condition during reconciliation routines that require data from both infrastructure nodes. This condition resolves when the second node returns to an online state.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Unexpected or cascading Operator failures must not occur during degraded operation. If they do, investigate the issue as a potential bug.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="capabilities-during-degraded-tnf-operation_operating-a-degraded-tnf"><a class="anchor" href="#capabilities-during-degraded-tnf-operation_operating-a-degraded-tnf"></a>Capabilities during degraded TNF operation</h3>
+<div class="paragraph _abstract">
+<p>When a two-node OpenShift cluster with fencing (TNF) cluster is operating in a degraded state, some of the cluster capabilities are still available.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Cluster capabilities during degraded operation</caption>
+<colgroup>
+<col style="width: 75%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Capability</th>
+<th class="tableblock halign-left valign-top">Available</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes API server (read and write)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Workloads on the surviving node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scheduling new workloads to the surviving node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">etcd (single-member quorum)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster monitoring and alerting</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ingress (single endpoint)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Existing certificates</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Static pod restarts using existing configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">etcd redundancy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fencing of the surviving node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster upgrades</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">etcd CA rotation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MachineConfig</code> object changes that require a node reboot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Workloads or storage tied exclusively to the failed node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="prohibited-operations-during-degraded-tnf-operation_operating-a-degraded-tnf"><a class="anchor" href="#prohibited-operations-during-degraded-tnf-operation_operating-a-degraded-tnf"></a>Prohibited operations during degraded TNF operation</h3>
+<div class="paragraph _abstract">
+<p>You must not perform certain administrative operations while a two-node OpenShift cluster with fencing (TNF) is in a degraded state. Attempting these operations can leave the cluster in a state that is more difficult to recover from than the original degraded state.</p>
+</div>
+<div class="paragraph">
+<p>Do not perform the following operations while the cluster is degraded:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Cluster upgrades</dt>
+<dd>
+<p>Do not initiate a cluster upgrade while the cluster is degraded. The upgrade process requires rolling out new configurations to both control plane nodes. With one node unavailable, configuration rollouts cannot complete. The cluster stalls in a partially upgraded state, which is more difficult to recover from than the original degraded state.</p>
+<div class="paragraph">
+<p>Do not initiate any upgrade before restoring the second node. If you cannot restore the second node, replace it.</p>
+</div>
+</dd>
+<dt class="hdlist1">etcd certificate authority (CA) rotation</dt>
+<dd>
+<p>Do not initiate etcd CA rotation while the cluster is degraded. The etcd CA rotation requires distributing new trust bundles to both control plane nodes and converging a new static pod revision on each. With one node down, bundle distribution cannot complete and the revision cannot advance.</p>
+<div class="paragraph">
+<p>As a result, a new signer CA may be created, but downstream certificates such as peer, serving, and client certificates are not regenerated by using the new CA. The cluster appears to have partially rotated, but the rotation is incomplete.</p>
+</div>
+</dd>
+</dl>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not delete the etcd signer secret while the cluster is degraded. Doing so triggers a new CA creation, but the downstream certificates cannot be regenerated. The <code>kube-apiserver</code> eventually loses trust in etcd, resulting in permanent control plane failure that cannot be recovered.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Certificate validity operations</dt>
+<dd>
+<p>Individual leaf certificate regeneration, for example an etcd serving certificate for the surviving node, does work during degraded operation because it uses the existing signer rather than a new one.</p>
+<div class="paragraph">
+<p>Existing etcd certificates remain valid during degraded operation. Certificate validity periods are approximately five years for peer, serving certificates, and signer CA.</p>
+</div>
+</dd>
+<dt class="hdlist1"><code>MachineConfig</code> object updates</dt>
+<dd>
+<p><code>MachineConfig</code> object changes that require a node reboot are not applied during degraded operation. The primary <code>MachineConfigPool</code> resource has a <code>maxUnavailable</code> setting, which defaults to <code>1</code>. The unavailable node already counts against this budget. Because the budget is fully consumed, the Machine Config Operator does not proceed with updates that might require draining and rebooting the surviving node. New <code>MachineConfig</code> resources are accepted, but the <code>MachineConfigPool</code> resource update does not progress.</p>
+<div class="paragraph">
+<p>Queued <code>MachineConfig</code> object changes are applied after the second node is restored and the cluster exits degraded mode.</p>
+</div>
+</dd>
+<dt class="hdlist1">Pod disruption budget (PDB) enforcement</dt>
+<dd>
+<p><code>PodDisruptionBudget</code> (PDB) enforcement continues during degraded operation. Eviction requests that might violate <code>minAvailable</code> or <code>maxUnavailable</code> policies are rejected. Administrative operations involving pod eviction, such as node drains, might be blocked.</p>
+<div class="paragraph">
+<p>Do not bypass PDBs during degraded operation. Forcing evictions might remove the last running instance of critical services.</p>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="recovering-a-failed-tnf-node_operating-a-degraded-tnf"><a class="anchor" href="#recovering-a-failed-tnf-node_operating-a-degraded-tnf"></a>Recovering a failed TNF node</h3>
+<div class="paragraph _abstract">
+<p>Recovery is automatic when the failed node is powered on and rejoins the network.
+Degraded operation is a temporary state.</p>
+</div>
+<div class="paragraph">
+<p>Restore the failed node as soon as possible to regain fault tolerance, fencing protection, and the ability to perform upgrades and maintenance. If the original node cannot be recovered, replace it.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>A two-node OpenShift cluster with fencing (TNF) running on a single node indefinitely is at risk of experiencing the following issues:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Complete cluster loss if the surviving node fails</p>
+</li>
+<li>
+<p>Inability to apply security updates or upgrades</p>
+</li>
+<li>
+<p>Certificate expiration if the cluster remains degraded beyond certificate validity periods</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Power on the failed node and verify network connectivity on all three network planes before the node can fully rejoin the cluster.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>BMC or management network: Ensure that the peer node must reach the BMC address of the failed node. Without BMC connectivity, fencing cannot protect the cluster if a subsequent failure occurs.</p>
+</li>
+<li>
+<p>Cluster network: Ensure that there is bilateral connectivity between nodes for Corosync membership  (ports 5405 to 5407), Pacemaker management (port 2224), and etcd replication (ports 2379, 2380).</p>
+</li>
+<li>
+<p>Kubernetes API: Ensure that the recovering node can reach the API server (port 6443).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Wait for Pacemaker to re-establish communication. Corosync detects the returning node and Pacemaker marks it as <code>ONLINE</code>. Pacemaker then starts managed resources, including kubelet and etcd, on the returning node.</p>
+</li>
+<li>
+<p>Wait for etcd to re-join the cluster. The returning member first rejoins as a learner (non-voting), receives a data snapshot, and replicates the log from the surviving member. After it has caught up, it is promoted to a voting member, and the cluster returns to two-member quorum.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>This process typically takes about 15 to 25 minutes.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Verify that the node transitions to <code>Ready</code> status by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get nodes</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Verify that cluster Operators have cleared their degraded conditions by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get co</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>After recovery, confirm the following conditions:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Both nodes show <code>Ready</code> status by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get nodes</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output is similar to the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">oc get nodes
+NAME                                                   STATUS   ROLES                         AGE    VERSION
+e920t-01.cluster1.metal-platform.eng.rdu2.redhat.com   Ready    control-plane,master,worker   5d1h   v1.36.3
+e920t-02.cluster1.metal-platform.eng.rdu2.redhat.com   Ready    control-plane,master,worker   5d1h   v1.36.3</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify that the etcd Operator no longer reports <code>Degraded=True</code> by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get co etcd</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output is similar to the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">NAME   VERSION       AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
+etcd   4.22.0-rc.3   True        False         False      5d1h</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify that both fencing devices are operational.</p>
+</li>
+<li>
+<p>Queued MachineConfig changes, upgrades, and certificate rotations can proceed.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tnf-day-2-tasks_operating-a-degraded-tnf"><a class="anchor" href="#tnf-day-2-tasks_operating-a-degraded-tnf"></a>Day-2 tasks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To update a TNF cluster, see <a href="../installing_tnf/updating-tnf.html#updating-tnf">Updating a two-node OpenShift cluster with fencing</a>. To adjust fencing timeouts and retries, see <a href="../installing_tnf/tuning-fencing-parameters-tnf.html#tuning-fencing-parameters-tnf">Tuning the fencing parameters for a two-node OpenShift cluster with fencing</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="fencing-credential-management_operating-a-degraded-tnf"><a class="anchor" href="#fencing-credential-management_operating-a-degraded-tnf"></a>Fencing credential management</h3>
+<div class="paragraph _abstract">
+<p>You must provide Baseboard Management Controller (BMC) connection details for each control plane node in a two-node OpenShift Container Platform cluster with fencing. Pacemaker stores the Redfish API endpoint, username, and password information in the fencing configuration.</p>
+</div>
+<div class="paragraph">
+<p>When a node becomes unresponsive and fails its health checks, Pacemaker connects to the BMC of a node by using the stored credentials to power off or isolate the node.
+This isolation prevents the unresponsive node from continuing to serve requests while the remaining node manages the cluster.</p>
+</div>
+<div class="paragraph">
+<p>In earlier versions of OpenShift Container Platform, Pacemaker identified fencing credentials only by hostname. When a hostname was changed after initial cluster installation through DNS reconfiguration or system renaming, the fencing mechanism could not locate the correct credentials.
+Because of this, Pacemaker could not access the BMC for that node, and if the node became unresponsive, Pacemaker could not fence it, risking data corruption and cluster unavailability.</p>
+</div>
+<div class="paragraph">
+<p>Additionally, updating credentials across the cluster required manual configuration changes that were complex and error-prone.
+You had to manually verify and reconfigure credentials, leaving room for inconsistencies.</p>
+</div>
+<div class="paragraph">
+<p>You can identify fencing credentials by using MAC address or hostname in the <code>install-config.yaml</code> file. MAC addresses are stable hardware identifiers that do not change when the hostname is modified after installation. To use MAC-based identification, specify the <code>macAddress</code> field instead of <code>hostname</code> in the fencing credentials section of the <code>install-config.yaml</code> file. The MAC address must belong to an OS-visible, non-loopback network interface on the target control plane node, for example, the boot NIC, not the BMC management interface. You must provide at least one of <code>hostname</code> or <code>macAddress</code> for each credential entry. If both are specified, <code>hostname</code> takes precedence.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="updating-fencing-credentials-script_operating-a-degraded-tnf"><a class="anchor" href="#updating-fencing-credentials-script_operating-a-degraded-tnf"></a>Update fencing credentials by using the script</h3>
+<div class="paragraph _abstract">
+<p>You can use the credential update script to simplify updating Baseboard Management Controller (BMC) credentials for fencing in a two-node OpenShift Container Platform cluster.
+The script handles credential updates automatically, eliminating error-prone manual configuration.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrative access to the control plane nodes.</p>
+</li>
+<li>
+<p>You have necessary permissions to run the credential update script.</p>
+</li>
+<li>
+<p>You have the new BMC credentials for the fencing devices, including the Redfish API endpoint, username, and password.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Log in to a control plane node with SSH by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>ssh core@&lt;control_plane_node_ip&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>&lt;control_plane_node_ip&gt;</code> with the IP address of your control plane node.</p>
+</div>
+</li>
+<li>
+<p>Run the credential update script on the control plane node by using the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">#</span><span class="w"> </span>./etc/kubernetes/static-pod-resources/etcd-certs/configmaps/etcd-scripts/update-fencing-credentials.sh</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Enter your new BMC credentials for each prompt and proceed to the next node when directed.</p>
+<div class="paragraph">
+<p>The script prompts you to enter the Redfish API endpoint, BMC username, and BMC password for each node.</p>
+</div>
+</li>
+<li>
+<p>Check the script output to confirm successful completion:</p>
+<div class="paragraph">
+<p>The script displays a completion message and reports any errors that occurred during the update process.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Check that the credential update script completed without errors in its output.</p>
+</li>
+<li>
+<p>Check that all Pacemaker resources are in a <code>Started</code> state with no authentication errors:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>pcs status</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Check that the <code>openshift-etcd</code> secret exists and has a recent timestamp:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get secret <span class="nt">-n</span> openshift-etcd</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Troubleshooting</div>
+<ol class="arabic">
+<li>
+<p>Check the script output for specific error messages related to credential format or BMC connectivity.</p>
+</li>
+<li>
+<p>Verify that the new BMC credentials are correct and that the Redfish API endpoint is reachable from the control plane nodes.</p>
+</li>
+<li>
+<p>Contact your infrastructure team or Red Hat support for assistance if the script fails repeatedly.</p>
+</li>
+<li>
+<p>Provide the script output and any relevant Pacemaker logs that are available by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span><span class="nb">sudo </span>journalctl <span class="nt">-u</span> pacemaker</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Next steps</div>
+<ul>
+<li>
+<p>Monitor the cluster for several hours to confirm that Pacemaker can successfully authenticate with the BMC using the new credentials.</p>
+</li>
+<li>
+<p>If a node becomes unresponsive and requires fencing, verify that Pacemaker can power off or isolate the node without credential-related errors.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1 _additional-resources">
+<h2 id="additional-resources_operating-a-degraded-tnf"><a class="anchor" href="#additional-resources_operating-a-degraded-tnf"></a>Additional resources</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../installing_tnf/diagnosing-tnf.html#diagnosing-tnf">Diagnosing a two-node OpenShift cluster with fencing</a></p>
+</li>
+<li>
+<p><a href="../installing_tnf/install-post-tnf.html#installing-post-tnf">Troubleshooting and recovering a two-node OpenShift cluster with fencing</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-enterprise';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.net/content/img/Logo-Red_Hat-OpenShift-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+              <p class="text-nowrap">Copyright © 2026 Red Hat, Inc.</p>
+            </div>
+
+
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                    <a id="teconsent"></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+<div id="consent_blackbar" style="z-index: 100; position: fixed"></div>
+
+
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>
