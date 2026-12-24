@@ -380,6 +380,63 @@
 <dd>
 <p>When you use an LACP bond, set the LACP rate to <code>fast</code> (<code>lacp_rate=fast</code>), so that the bond sends link aggregation control protocol data units (LACPDUs) every second instead of every 30 seconds. With the default <code>slow</code> rate, a single NIC failure can take longer to detect than the Corosync token timeout. Corosync then declares the node unreachable before the bond fails over, and Pacemaker fences a healthy node.</p>
 </dd>
+<dt class="hdlist1">LACP bond and switch settings</dt>
+<dd>
+<p>Configure the bond on the node and the port channel on the switch separately. The node and the switch must agree on the LACP rate. The hashing setting is a node-side parameter, and the switch hashing policy is vendor-specific.</p>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. LACP settings for a two-node cluster with fencing</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Where</th>
+<th class="tableblock halign-left valign-top">Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Node bond</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><code>mode=802.3ad</code></p>
+</li>
+<li>
+<p><code>lacp_rate=fast</code></p>
+</li>
+<li>
+<p><code>xmit_hash_policy=encap3+4</code></p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Switch port channel</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Dynamic (active) LACP</p>
+</li>
+<li>
+<p>Fast (short) LACP timer, to match <code>lacp_rate=fast</code></p>
+</li>
+<li>
+<p>The same MTU, VLAN configuration, speed, and duplex on all member ports</p>
+</li>
+<li>
+<p>A vendor-supported LAG hashing policy that suits your network topology</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>xmit_hash_policy=encap3+4</code> is a Linux bonding parameter, so you configure it on the node. It is not a universal switch command. The bond uses it to select a member NIC for each outgoing flow, based on the inner IP addresses and TCP or UDP ports of supported encapsulated traffic. A single TCP connection does not use every NIC, but independent flows are distributed across the bond members.</p>
+</div>
+</dd>
 <dt class="hdlist1">MC-LAG inter-switch link</dt>
 <dd>
 <p>The two TOR switches are connected by an MC-LAG link that allows them to present a single logical interface to each bonded NIC pair. This provides redundancy at the switch level.</p>
@@ -424,7 +481,7 @@
 <p>The BMC and management plane carries fencing traffic. Each node sends Redfish power commands to the BMC of its peer node to fence it during a failure.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1. BMC and management plane requirements</caption>
+<caption class="title">Table 2. BMC and management plane requirements</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 75%;">
@@ -479,7 +536,7 @@
 </table>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 2. Pacemaker cluster communication plane requirements</caption>
+<caption class="title">Table 3. Pacemaker cluster communication plane requirements</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 75%;">
@@ -524,7 +581,7 @@
 <p>The application and Kubernetes API plane carries external traffic into the cluster.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 3. Application and Kubernetes API plane requirements</caption>
+<caption class="title">Table 4. Application and Kubernetes API plane requirements</caption>
 <colgroup>
 <col style="width: 25%;">
 <col style="width: 75%;">
@@ -681,7 +738,17 @@
 <h2 id="two-node-ingress-lb-configuration_networking-tnf"><a class="anchor" href="#two-node-ingress-lb-configuration_networking-tnf"></a>Configuring an Ingress load balancer for a two-node cluster with fencing</h2>
 <div class="sectionbody">
 <div class="paragraph _abstract">
-<p>You must configure an external Ingress load balancer (LB) before you install a two-node OpenShift cluster with fencing. The Ingress LB forwards external application traffic to the Ingress Controller pods that run on the control plane nodes. Both nodes can actively receive traffic.</p>
+<p>An external load balancer (LB) forwards external API and application traffic to both control plane nodes. Both nodes can actively receive traffic.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>On the <code>baremetal</code> platform, the cluster uses the API and Ingress virtual IP addresses (VIPs) by default, so an external load balancer is optional. To use your own load balancer instead, set <code>platform.baremetal.loadBalancer.type</code> to <code>UserManaged</code> in the <code>install-config.yaml</code> file.</p>
+</li>
+<li>
+<p>On the <code>none</code> platform, you must configure an external load balancer before you install the cluster.</p>
+</li>
+</ul>
 </div>
 <div class="ulist">
 <div class="title">Prerequisites</div>
@@ -696,7 +763,7 @@
 <p>You created DNS records for <code>api.&lt;cluster_name&gt;.&lt;base_domain&gt;</code> and <code>*.apps.&lt;cluster_name&gt;.&lt;base_domain&gt;</code>.</p>
 </li>
 <li>
-<p>You have an external load balancer that supports health checks on endpoints.</p>
+<p>You have a load balancer that supports health checks on endpoints.</p>
 </li>
 </ul>
 </div>
